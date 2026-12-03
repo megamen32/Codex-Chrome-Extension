@@ -2,11 +2,25 @@
 
 > **OpenAI Codex / ChatGPT Browser Agent** — полный реверс-инжиниринг Chrome-расширения для управления браузером через AI. Анализ двух версий: **Codex v1.1.5** (popup-based) и **ChatGPT v1.2.27203.26575** (side panel + Playwright-based).
 
+> ⚠️ В `extension/` сейчас лежит более новая официальная сборка **ChatGPT 1.26.1130.10935** с патчем `key` — см. [INSTALL.md](INSTALL.md). Описание ниже написано по старым версиям и сохранено как исследование.
+
 **📖 [English version](README.en.md)**
 
 ## Что это
 
 Chrome-расширение от OpenAI, позволяющее AI-агенту (Codex / ChatGPT) управлять вашим браузером: кликать, печатать, скроллить, переходить по ссылкам, делать скриншоты и выполнять JavaScript. Расширение недоступно в Europe, но его можно установить вручную.
+
+## 📦 Текущая сборка и релизы
+
+В `extension/` лежит официальная сборка **ChatGPT 1.26.1130.10935** (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269…`) с одним патчем: в `manifest.json` добавлен `key`, чтобы распакованная установка получала канонический ID. Он нужен в двух местах сразу — native host'у `com.openai.codexextension` (другой ID он не принимает) и side panel: `chatgpt.com` отдаёт `frame-ancestors` только для канонического ID, иначе панель показывает заблокированный фрейм.
+
+| Релиз | Что внутри | Артефакты |
+|---|---|---|
+| **v1.26.1130.10935** | ChatGPT 1.26.1130.10935 + `key` | ZIP |
+| v2.1.1.1 | Codex 1.1.5 + `key` + `font-src data:` | ZIP, CRX |
+| v1.1.5 | оригинальный Codex + официальный CRX | ZIP, CRX |
+
+Почему в новом релизе нет CRX и как ставить — в [INSTALL.md](INSTALL.md).
 
 ## ⚡ Что нового в ChatGPT v1.2.27203.26575 (vs Codex v1.1.5)
 
@@ -187,24 +201,33 @@ extension/
 
 ```
 Codex-Chrome-Extension/
-├── extension/                          # Оригинальные файлы расширения (как есть)
-│   ├── manifest.json                   # Manifest V3
-│   ├── background.js                   # Service Worker (~229 KB, минифицирован)
-│   ├── popup.html                      # Popup страница
+├── extension/                          # Текущая сборка: ChatGPT 1.26.1130.10935 (patched)
+│   ├── manifest.json                   # Manifest V3 + key (канонический ID)
+│   ├── background.js                   # Service Worker (~873 KB, минифицирован)
+│   ├── codex-work-sidepanel.html       # Side panel
+│   ├── microphone-permission.html      # Диктовка
+│   ├── js-kernel.html                  # sandbox-страницы js-kernel
+│   ├── js-kernel-host.html
+│   ├── js-kernel-offscreen.html
+│   ├── browser-accessibility.wasm      # ~13 MB
 │   ├── content-scripts/
-│   │   └── codex.js                    # Content Script (~25 KB, минифицирован)
-│   ├── chunks/
-│   │   └── popup-CTe__03-.js          # Popup JS (React 19 + Tailwind 4)
-│   ├── assets/
-│   │   └── popup-DzS88qVA.css         # Popup CSS
+│   │   ├── codex.js                    # основной content script
+│   │   ├── chatgpt-website.js          # для chatgpt.com
+│   │   ├── codex-work-preload.js       # MAIN world
+│   │   ├── side-chat-tab-mentions.js   # ISOLATED world
+│   │   └── foreign-frame-monitor.js
+│   ├── chunks/                         # ~25 чанков (js-kernel, sentry, routing-middleware…)
+│   ├── assets/                         # CSS панели/микрофона + zxing_reader wasm
+│   ├── codex/
+│   │   └── build-info.json             # sha сборки, store_id, extension_id
 │   ├── images/
-│   │   ├── icon16/32/48/128.png        # Иконки расширения
-│   │   └── cursor-chat.png            # Курсор агента
+│   │   ├── icon16/32/48/128.png, app-icon.png
+│   │   └── cursor-chat.png             # Курсор агента
 │   └── _metadata/
-│       └── verified_contents.json      # SHA-256 treehash подписи
+│       └── verified_contents.json      # SHA-256 treehash (от официальной сборки)
 │
 └── deobfuscated/
-    └── codex-readable.js              # Content Script (~850 строк, полностью читаемый)
+    └── codex-readable.js              # Content Script старой Codex v1.1.5 (~850 строк, читаемый)
 ```
 
 ## 🧠 70+ команд управления браузером
@@ -394,6 +417,8 @@ font-src 'self' https://cdn.openai.com
 
 Только localhost. Никаких сторонних подключений.
 
+> Это CSP старых сборок (Codex v1.1.5). В текущей сборке 1.26.1130.10935 она шире: `script-src 'self' 'wasm-unsafe-eval'`, `connect-src` с localhost и доменами OpenAI (`chatgpt.com`, `auth.openai.com`, `api.openai.com`, Sentry, S3-бакеты), `font-src 'self' https://cdn.openai.com`, плюс отдельный `sandbox` для `js-kernel.html`.
+
 ---
 
 ## 🔧 Технологии
@@ -411,15 +436,17 @@ font-src 'self' https://cdn.openai.com
 
 ## ⚠️ Как установить (Europe)
 
-1. Скачайте **ZIP-архив** из [Releases](https://github.com/megamen32/Codex-Chrome-Extension/releases)
-2. Распакуйте архив в любую папку
+Актуальная сборка — **ChatGPT 1.26.1130.10935**. Подробности и диагностика — в [INSTALL.md](INSTALL.md).
+
+1. Скачайте `codex-chrome-extension-1.26.1130.10935.zip` из [Releases](https://github.com/megamen32/Codex-Chrome-Extension/releases)
+2. Распакуйте архив в любую папку (файлы расширения лежат в корне архива)
 3. Откройте `chrome://extensions/`
 4. Включите **Developer mode** (в правом верхнем углу)
-5. Нажмите **Load unpacked**
-6. Выберите распакованную папку `extension`
-7. Скачайте и установите **Codex Desktop App** от OpenAI
-8. В Codex: **Settings → Computer use → Any App** — включить
-9. В Codex: **Settings → Computer use → Google Chrome** — включить
+5. Нажмите **Load unpacked** и выберите распакованную папку
+6. Проверьте, что ID карточки — `hehggadaopoacecdllhhajmbjkdcmajg`
+7. Установите и запустите **ChatGPT Desktop App**; side panel — `Cmd+Shift+Period`
+
+Перед установкой удалите старые копии с тем же ID — официальное расширение из Chrome Web Store и распакованные сборки прошлых релизов: Chrome не загрузит два расширения с одинаковым ID.
 
 ## Лицензия
 

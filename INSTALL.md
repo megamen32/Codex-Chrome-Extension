@@ -1,105 +1,74 @@
-# Quick install — Codex Chrome Extension v2.1.1.1 (patched)
+# Quick install — ChatGPT Chrome Extension v1.26.1130.10935 (patched)
 
-This release includes two patches over the upstream v1.1.5 source in this repo:
+The extension in this release is the current official **ChatGPT** build — `1.26.1130.10935`, store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269fb8565f43195055c6fb6d334d57d4dd4` — with **one patch**:
 
-1. **`key` field in `manifest.json`** — extension registers as the canonical ID `hehggadaopoacecdllhhajmbjkdcmajg`. This is what the `com.openai.codexextension` native host (bundled with the ChatGPT desktop app) trusts. Without this, Chrome gives the unpacked extension a path-derived ID like `edlflcfhnonnngjgcmblgeehjdiimimf` and the host refuses the connection.
-2. **CSP `font-src` now allows `data:` URIs** — fixes the "Loading the font … violates the following Content Security Policy directive" error in the side panel (it tries to load an inline base64 woff2).
+1. **`key` field in `manifest.json`** — an unpacked install registers as the canonical ID `hehggadaopoacecdllhhajmbjkdcmajg`.
+
+The `font-src data:` patch from v2.1.1.1 is **not** needed here: every `@font-face` rule in this build loads fonts from `https://cdn.openai.com` (already allowed by the manifest CSP), and nothing in the bundle references a `data:` font.
 
 ---
 
-## Which artifact should I download?
+## Why the canonical ID is required
 
-| Artifact | When to use it | ID you'll get |
+Two independent reasons, both observed:
+
+1. **Native host.** `com.openai.codexextension` (bundled with the ChatGPT desktop app) only talks to extensions listed in its `allowed_origins`, which by default contains just the canonical ID. Without `key`, Chrome derives the ID from the folder path (for example `ohnehpiidplolcocafgmfjoahmbbcpdm`) and the host refuses the connection: "Native transport disconnected."
+2. **Side panel.** The panel embeds `https://chatgpt.com/` in an iframe, and chatgpt.com answers with `frame-ancestors 'self' chrome-extension://hehggadaopoacecdllhhajmbjkdcmajg …`. Under any other ID the panel fails with:
+   `Framing 'https://chatgpt.com/' violates the following Content Security Policy directive: "frame-ancestors …"`.
+
+---
+
+## Artifact
+
+| Artifact | Install | ID you get |
 |---|---|---|
-| `codex-chrome-extension-2.1.1.1.zip` | **Recommended.** Load unpacked via `chrome://extensions`. | `hehggadaopoacecdllhhajmbjkdcmajg` (canonical — native host accepts out of the box) |
-| `codex-chrome-extension-2.1.1.1.crx` | Drag-and-drop install. | Random ID per build (e.g. `afbfhjhlemoflmkkjmhobocmopjkioid`). You'll need to add this ID to the native host's `allowed_origins` (see below). |
+| `codex-chrome-extension-1.26.1130.10935.zip` | **Load unpacked** (`chrome://extensions`) | `hehggadaopoacecdllhhajmbjkdcmajg` (canonical) |
 
-**Why the difference?** A CRX's ID is derived from the **private key used to sign it**. The public key (in the manifest's `key` field) is for unpacked installs. We have the public key, not the developer's private key — so the CRX we build has a random ID, but the ZIP preserves the canonical ID via the manifest.
-
-**If you need a CRX with the official ID**, you'll need the developer's private key (we don't have it; OpenAI does). Alternatively, the build script and the `key` field in the manifest make it trivial to sign your own CRX with a different key + update native host config.
+**Why no CRX?** A CRX's ID comes from the private key that signs it. We have OpenAI's public key (the `key` field above, taken from the official CRX3 header) but not the private one, so any CRX we build gets a different ID — and in this build a non-canonical ID doesn't merely need a native host edit, it also breaks the side panel (point 2 above). A self-signed CRX would be a broken artifact, so only the ZIP is published.
 
 ---
 
-## Install flow A — ZIP (recommended, official ID, no extra config)
+## Install
 
-1. Download `codex-chrome-extension-2.1.1.1.zip` from the [release page](https://github.com/megamen32/Codex-Chrome-Extension/releases/tag/v2.1.1.1).
-2. Extract the ZIP to a folder you'll keep around (e.g. `~/Codex-extension/extension`).
-3. Open `chrome://extensions/` in Chrome.
-4. Toggle **Developer mode** on (top-right corner).
-5. Click **Load unpacked** → select the extracted `extension/` folder.
-6. On the new extension card, confirm the ID is `hehggadaopoacecdllhhajmbjkdcmajg`. (If it's a long random string, the `key` field didn't survive extraction — re-download.)
-7. Install / launch the **ChatGPT desktop app** (`/Applications/ChatGPT.app` on macOS).
-8. Open the side panel: `Cmd+Shift+Period` on macOS, or the toolbar icon. Native transport should connect.
+1. Download `codex-chrome-extension-1.26.1130.10935.zip` from the [release page](https://github.com/megamen32/Codex-Chrome-Extension/releases/tag/v1.26.1130.10935).
+2. Extract it to a folder you'll keep around (e.g. `~/Codex-extension/`). The archive holds the extension files at its root: `manifest.json`, `background.js`, `chunks/`, …
+3. Open `chrome://extensions/` and enable **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the extracted folder.
+5. Check the card: the ID must be `hehggadaopoacecdllhhajmbjkdcmajg`. A long random string means the `key` field didn't survive — re-download.
+6. Launch the **ChatGPT desktop app** (`/Applications/ChatGPT.app` on macOS) and open the side panel: `Cmd+Shift+Period` on macOS, or the toolbar icon.
 
-**Native host config is already correct** because the extension's ID is in the default `allowed_origins` of `com.openai.codexextension`. No edits needed.
+### Remove older copies first
 
----
+Chrome refuses to load two extensions with the same ID, and this build registers as the canonical one. Remove these before step 3:
 
-## Install flow B — CRX (drag-and-drop, requires native host edit)
-
-1. Download `codex-chrome-extension-2.1.1.1.crx` from the release.
-2. Open `chrome://extensions/` → toggle Developer mode on.
-3. **Drag the .crx file onto the page** (or rename to `.zip` and use "Load unpacked" — same result).
-4. Chrome will install it with a new random ID. **Copy the ID** shown on the card (it'll look like `afbfhjhlemoflmkkjmhobocmopjkioid`).
-5. Edit the native host manifest to add the new ID to `allowed_origins`:
-
-   **macOS:** `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.openai.codexextension.json`
-   **Linux:** `~/.config/google-chrome/NativeMessagingHosts/com.openai.codexextension.json`
-   **Windows:** `%APPDATA%\Google\Chrome\User Data\Default\NativeMessagingHosts\com.openai.codexextension.json` (or `HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.openai.codexextension` registry key — file-based is easier)
-
-   The file looks like this:
-   ```json
-   {
-     "allowed_origins": [
-       "chrome-extension://hehggadaopoacecdllhhajmbjkdcmajg/"
-     ],
-     "description": "ChatGPT Chrome native messaging host",
-     "name": "com.openai.codexextension",
-     "path": "/Users/user/.codex/plugins/cache/openai-bundled/chrome/latest/extension-host/macos/arm64/ChatGPT for Chrome",
-     "type": "stdio"
-   }
-   ```
-
-   Add your CRX's ID as a new entry, e.g.:
-   ```json
-   "allowed_origins": [
-     "chrome-extension://hehggadaopoacecdllhhajmbjkdcmajg/",
-     "chrome-extension://afbfhjhlemoflmkkjmhobocmopjkioid/"
-   ]
-   ```
-
-   **CLI shortcut (macOS):**
-   ```bash
-   NEW_ID="afbfhjhlemoflmkkjmhobocmopjkioid"  # from chrome://extensions
-   F="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.openai.codexextension.json"
-   python3 -c "
-   import json
-   p = '$F'
-   d = json.load(open(p))
-   origin = 'chrome-extension://$NEW_ID/'
-   if origin not in d['allowed_origins']:
-       d['allowed_origins'].append(origin)
-       with open(p,'w') as f:
-           json.dump(d, f, indent=2)
-       print(f'Added {origin}')
-   else:
-       print(f'{origin} already present')
-   "
-   ```
-6. **Quit and reopen the ChatGPT desktop app** (it caches the native host config at startup).
-7. Open the side panel.
+- the official extension installed from the Chrome Web Store;
+- any unpacked copy from an earlier release (`v2.1.1.1`, `v1.1.5`);
+- leftovers such as `~/Downloads/hehggadaopoacecdllhhajmbjkdcmajg*/` or `~/Documents/chrome-plugins/codexnew/`.
 
 ---
 
-## Uninstall old copies first
+## Native host
 
-If you already have the Codex/ChatGPT extension loaded unpacked from any of these locations:
-- `~/Downloads/hehggadaopoacecdllhhajmbjkdcmajg/`
-- `~/Downloads/hehggadaopoacecdllhhajmbjkdcmajg (1)/`
-- `~/Downloads/hehggadaopoacecdllhhajmbjkdcmajg (2)/`
-- `~/Documents/chrome-plugins/codexnew/`
+The host manifest is installed by the ChatGPT desktop app. With the canonical ID no edits are needed — `allowed_origins` already contains it.
 
-**Remove them from `chrome://extensions` first**. Chrome refuses to load two extensions with the same ID, and the new ZIP will also register as `hehggadaopoacecdllhhajmbjkdcmajg` (via the manifest's `key` field).
+- **macOS:** `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.openai.codexextension.json`
+- **Linux:** `~/.config/google-chrome/NativeMessagingHosts/com.openai.codexextension.json`
+- **Windows:** `%APPDATA%\Google\Chrome\User Data\Default\NativeMessagingHosts\com.openai.codexextension.json` (or the `HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.openai.codexextension` registry key)
+
+If the file is missing, launch ChatGPT.app once so it registers the host. If the app is already running, restart it — it reads the manifest at startup.
+
+---
+
+## What was verified
+
+Chrome for Testing 156.0.8078.47 (macOS, arm64), unpacked install of the release ZIP:
+
+- the extension loads; `chrome://extensions` reports `ENABLED` with no `manifestErrors` and no `runtimeErrors`;
+- the ID is `hehggadaopoacecdllhhajmbjkdcmajg`; the service worker answers `chrome.runtime.getManifest()` with `name: ChatGPT`, `version: 1.26.1130.10935`;
+- the side panel page loads with no CSP violations and no console errors;
+- the same build **without** the `key` patch loads under a path-derived ID, and its side panel fails with the `frame-ancestors` violation above.
+
+Not covered by these checks: the native transport itself (it needs the ChatGPT desktop app with its host registered) and CRX installation — no CRX is published.
 
 ---
 
@@ -107,37 +76,28 @@ If you already have the Codex/ChatGPT extension loaded unpacked from any of thes
 
 ### "Native transport disconnected"
 The native host rejected the connection. Either:
-- Your extension ID is not in `allowed_origins` of `com.openai.codexextension.json`
-- The desktop app isn't running (open ChatGPT.app)
-- The desktop app is running an old version (restart it to re-read the manifest)
-
-### "Loading the font … violates CSP"
-You installed the upstream v1.1.5 build, not v2.1.1.1. Re-download from the release.
-
-### "Manifest file is missing or unreadable"
-You pointed Chrome at the ZIP file instead of the extracted `extension/` folder. Unzip first.
+- the extension ID is not in `allowed_origins` of `com.openai.codexextension.json` (should not happen with the canonical ID);
+- the desktop app isn't running — open ChatGPT.app;
+- the desktop app is running an old version — restart it to re-read the manifest;
+- the host manifest isn't registered at all — see "Native host" above.
 
 ### Extension ID is a long random string, not `hehggadaopoacecdllhhajmbjkdcmajg`
-- For ZIP install: `key` field didn't survive extraction. Re-download.
-- For CRX install: this is expected — the CRX has a random ID. See flow B step 5.
+The `key` field didn't survive extraction. Re-download the ZIP and extract it again.
 
-### Where is `com.openai.codexextension.json`?
-The native host manifest is installed by the ChatGPT desktop app at first launch. If it's missing, run ChatGPT.app once to create it. The path depends on your OS:
-- **macOS:** `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.openai.codexextension.json`
-- **Linux:** `~/.config/google-chrome/NativeMessagingHosts/com.openai.codexextension.json`
-- **Windows:** registry-based; see Chromium docs on native messaging
+### "Manifest file is missing or unreadable"
+You pointed Chrome at the ZIP file instead of the extracted folder. Unzip first.
 
-### Multiple extension IDs in `allowed_origins`?
-That's fine. The host accepts any extension whose ID is in the list. You can leave both `hehgg…` and the CRX's random ID there.
+### Side panel shows a blocked frame / CSP `frame-ancestors` error
+The running extension is not the canonical ID. Check the ID on the extension card; it must be `hehggadaopoacecdllhhajmbjkdcmajg`.
+
+### "Loading the font … violates CSP"
+You installed an older build (v1.1.5 / v2.1.1.1). This build loads fonts from `cdn.openai.com` only, so the error should not appear.
 
 ---
 
-## Why the patches exist
+## Previous releases
 
-`com.openai.codexextension` (the native host bundled with ChatGPT.app) only talks to extensions whose ID is in its `allowed_origins`. By default that's just `hehggadaopoacecdllhhajmbjkdcmajg` (the official Codex extension on the Chrome Web Store). When you load the unpacked extension WITHOUT a `key` field, Chrome derives an ID from the absolute path of the folder, which is something like `edlflcfhnonnngjgcmblgeehjdiimimf` — and the host refuses the connection with "Native transport disconnected."
+- **v2.1.1.1** — Codex 1.1.5 + `key` + `font-src data:` (ZIP and CRX).
+- **v1.1.5** — the original Codex extension, including the official CRX.
 
-Setting `"key"` in `manifest.json` tells Chrome "use THIS public key to derive the ID instead" — which produces the canonical `hehgg…` ID. The patch is one line, but it's the difference between "extension works" and "extension loads but does nothing."
-
-The CSP `font-src` patch is a separate issue: the side panel uses an inline base64 woff2 font that the default `font-src 'self' https://cdn.openai.com` policy blocks. Adding `data:` whitelists it.
-
-See [README.en.md](README.en.md) for the full architecture / protocol details.
+See [README.en.md](README.en.md) and [README.md](README.md) for the reverse-engineering write-up (written against the older Codex builds).
