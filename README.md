@@ -2,7 +2,7 @@
 
 > **OpenAI Codex / ChatGPT Browser Agent** — полный реверс-инжиниринг Chrome-расширения для управления браузером через AI. Анализ двух версий: **Codex v1.1.5** (popup-based) и **ChatGPT v1.2.27203.26575** (side panel + Playwright-based).
 
-> ⚠️ В `extension/` сейчас лежит более новая официальная сборка **ChatGPT 1.26.1130.10935** с патчем `key` — см. [INSTALL.md](INSTALL.md). Описание ниже написано по старым версиям и сохранено как исследование.
+> ⚠️ В `extension/` сейчас лежит более новая официальная сборка **ChatGPT** с патчем `key` — см. [INSTALL.md](INSTALL.md). Описание ниже написано по старым версиям и сохранено как исследование.
 
 **📖 [English version](README.en.md)**
 
@@ -10,9 +10,10 @@
 
 Chrome-расширение от OpenAI, позволяющее AI-агенту (Codex / ChatGPT) управлять вашим браузером: кликать, печатать, скроллить, переходить по ссылкам, делать скриншоты и выполнять JavaScript. Расширение недоступно в Europe, но его можно установить вручную.
 
+<!-- auto:current-build -->
 ## 📦 Текущая сборка и релизы
 
-В `extension/` лежит официальная сборка **ChatGPT 1.26.1130.10935** (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269…`) с одним патчем: в `manifest.json` добавлен `key`, чтобы распакованная установка получала канонический ID. Он нужен в двух местах сразу — native host'у `com.openai.codexextension` (другой ID он не принимает) и side panel: `chatgpt.com` отдаёт `frame-ancestors` только для канонического ID, иначе панель показывает заблокированный фрейм.
+В `extension/` лежит официальная сборка **ChatGPT 1.26.1130.10935** (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269f…`) с патчем `key` — распакованная установка получает канонический ID. Он нужен в двух местах сразу: native host'у `com.openai.codexextension` (другой ID он не принимает) и side panel — `chatgpt.com` отдаёт `frame-ancestors` только для канонического ID, иначе панель показывает заблокированный фрейм.
 
 | Релиз | Что внутри | Артефакты |
 |---|---|---|
@@ -20,7 +21,8 @@ Chrome-расширение от OpenAI, позволяющее AI-агенту 
 | v2.1.1.1 | Codex 1.1.5 + `key` + `font-src data:` | ZIP, CRX |
 | v1.1.5 | оригинальный Codex + официальный CRX | ZIP, CRX |
 
-Почему в новом релизе нет CRX и как ставить — в [INSTALL.md](INSTALL.md).
+Почему в релизе нет CRX и как ставить — в [INSTALL.md](INSTALL.md).
+<!-- /auto:current-build -->
 
 ## ⚡ Что нового в ChatGPT v1.2.27203.26575 (vs Codex v1.1.5)
 

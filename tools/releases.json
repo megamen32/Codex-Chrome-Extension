@@ -1,0 +1,31 @@
+{
+  "current": {
+    "version": "1.26.1130.10935",
+    "tag": "v1.26.1130.10935",
+    "name": "ChatGPT",
+    "build_sha": "83bbe269fb8565f43195055c6fb6d334d57d4dd4",
+    "patches": ["key"],
+    "zip_sha256": "0e948c8480e2a4619f589571967268417500249276024007fcccba672261becb",
+    "verified": {
+      "browser": "Chrome/156.0.8078.47",
+      "unpatched_id": "ohnehpiidplolcocafgmfjoahmbbcpdm",
+      "unpatched_sidepanel_blocked": true
+    }
+  },
+  "history": [
+    {
+      "version": "2.1.1.1",
+      "tag": "v2.1.1.1",
+      "ru": "Codex 1.1.5 + `key` + `font-src data:`",
+      "en": "Codex 1.1.5 + `key` + `font-src data:`",
+      "artifacts": "ZIP, CRX"
+    },
+    {
+      "version": "1.1.5",
+      "tag": "v1.1.5",
+      "ru": "оригинальный Codex + официальный CRX",
+      "en": "original Codex + official CRX",
+      "artifacts": "ZIP, CRX"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > **OpenAI Codex Browser Agent v1.1.5** — Complete reverse engineering of the Chrome extension that allows AI agents to control your browser.
 
-> ⚠️ `extension/` now holds the newer official **ChatGPT 1.26.1130.10935** build with the `key` patch — see [INSTALL.md](INSTALL.md). The write-up below was written against the older builds and is kept as research.
+> ⚠️ `extension/` now holds the newer official **ChatGPT** build with the `key` patch — see [INSTALL.md](INSTALL.md). The write-up below was written against the older builds and is kept as research.
 
 **📖 [Русская версия](README.md)** | **📦 [Download ZIP from Releases](https://github.com/megamen32/Codex-Chrome-Extension/releases)**
 
@@ -10,9 +10,10 @@
 
 A Chrome extension by OpenAI that enables AI agents (Codex / ChatGPT with Computer Use) to control your browser: click, type, scroll, navigate, take screenshots, and execute JavaScript. The extension is **not available in Europe**, but can be installed manually by loading it as an unpacked extension.
 
+<!-- auto:current-build -->
 ## 📦 Current build and releases
 
-`extension/` contains the official **ChatGPT 1.26.1130.10935** build (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269…`) with a single patch: `key` added to `manifest.json`, so an unpacked install registers as the canonical ID. That ID is needed in two places at once — the `com.openai.codexextension` native host accepts no other ID, and the side panel embeds `https://chatgpt.com/`, which answers with `frame-ancestors` for the canonical ID only.
+`extension/` contains the official **ChatGPT 1.26.1130.10935** build (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269f…`) with the `key` patch — an unpacked install registers as the canonical ID. That ID is needed in two places at once: the `com.openai.codexextension` native host accepts no other ID, and the side panel embeds `https://chatgpt.com/`, which answers with `frame-ancestors` for the canonical ID only.
 
 | Release | Contents | Artifacts |
 |---|---|---|
@@ -20,7 +21,8 @@ A Chrome extension by OpenAI that enables AI agents (Codex / ChatGPT with Comput
 | v2.1.1.1 | Codex 1.1.5 + `key` + `font-src data:` | ZIP, CRX |
 | v1.1.5 | original Codex + official CRX | ZIP, CRX |
 
-Why the new release ships no CRX, and how to install — see [INSTALL.md](INSTALL.md).
+Why the release ships no CRX, and how to install — see [INSTALL.md](INSTALL.md).
+<!-- /auto:current-build -->
 
 ## Architecture
 

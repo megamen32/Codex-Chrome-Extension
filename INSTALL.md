@@ -1,10 +1,12 @@
+<!-- auto:header -->
 # Quick install — ChatGPT Chrome Extension v1.26.1130.10935 (patched)
 
-The extension in this release is the current official **ChatGPT** build — `1.26.1130.10935`, store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269fb8565f43195055c6fb6d334d57d4dd4` — with **one patch**:
+The extension in this release is the current official **ChatGPT** build — `1.26.1130.10935`, store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269fb8565f43195055c6fb6d334d57d4dd4` — with 1 patch:
 
 1. **`key` field in `manifest.json`** — an unpacked install registers as the canonical ID `hehggadaopoacecdllhhajmbjkdcmajg`.
 
-The `font-src data:` patch from v2.1.1.1 is **not** needed here: every `@font-face` rule in this build loads fonts from `https://cdn.openai.com` (already allowed by the manifest CSP), and nothing in the bundle references a `data:` font.
+The `font-src data:` patch from v2.1.1.1 is not applied here: the bundle references no `data:` font, so the manifest CSP is left untouched.
+<!-- /auto:header -->
 
 ---
 
@@ -20,9 +22,11 @@ Two independent reasons, both observed:
 
 ## Artifact
 
+<!-- auto:artifact -->
 | Artifact | Install | ID you get |
 |---|---|---|
 | `codex-chrome-extension-1.26.1130.10935.zip` | **Load unpacked** (`chrome://extensions`) | `hehggadaopoacecdllhhajmbjkdcmajg` (canonical) |
+<!-- /auto:artifact -->
 
 **Why no CRX?** A CRX's ID comes from the private key that signs it. We have OpenAI's public key (the `key` field above, taken from the official CRX3 header) but not the private one, so any CRX we build gets a different ID — and in this build a non-canonical ID doesn't merely need a native host edit, it also breaks the side panel (point 2 above). A self-signed CRX would be a broken artifact, so only the ZIP is published.
 
@@ -30,19 +34,21 @@ Two independent reasons, both observed:
 
 ## Install
 
+<!-- auto:install -->
 1. Download `codex-chrome-extension-1.26.1130.10935.zip` from the [release page](https://github.com/megamen32/Codex-Chrome-Extension/releases/tag/v1.26.1130.10935).
 2. Extract it to a folder you'll keep around (e.g. `~/Codex-extension/`). The archive holds the extension files at its root: `manifest.json`, `background.js`, `chunks/`, …
 3. Open `chrome://extensions/` and enable **Developer mode** (top-right corner).
 4. Click **Load unpacked** and select the extracted folder.
 5. Check the card: the ID must be `hehggadaopoacecdllhhajmbjkdcmajg`. A long random string means the `key` field didn't survive — re-download.
 6. Launch the **ChatGPT desktop app** (`/Applications/ChatGPT.app` on macOS) and open the side panel: `Cmd+Shift+Period` on macOS, or the toolbar icon.
+<!-- /auto:install -->
 
 ### Remove older copies first
 
-Chrome refuses to load two extensions with the same ID, and this build registers as the canonical one. Remove these before step 3:
+Chrome refuses to load two extensions with the same ID, and this build registers as the canonical one. Remove these before installing:
 
 - the official extension installed from the Chrome Web Store;
-- any unpacked copy from an earlier release (`v2.1.1.1`, `v1.1.5`);
+- any unpacked copy from an earlier release;
 - leftovers such as `~/Downloads/hehggadaopoacecdllhhajmbjkdcmajg*/` or `~/Documents/chrome-plugins/codexnew/`.
 
 ---
@@ -61,14 +67,16 @@ If the file is missing, launch ChatGPT.app once so it registers the host. If the
 
 ## What was verified
 
-Chrome for Testing 156.0.8078.47 (macOS, arm64), unpacked install of the release ZIP:
+<!-- auto:verified -->
+- the extension loads as `ENABLED` with no manifest errors and no runtime errors;
+- the ID is `hehggadaopoacecdllhhajmbjkdcmajg`, and the service worker answers `chrome.runtime.getManifest()` (`name: ChatGPT`, `version: 1.26.1130.10935`);
+- the side panel page loads with no CSP violations and no uncaught exceptions;
+- the same build **without** the `key` patch loads under a path-derived ID (`ohnehpiidplolcocafgmfjoahmbbcpdm`), and its side panel fails with the `frame-ancestors` violation above;
 
-- the extension loads; `chrome://extensions` reports `ENABLED` with no `manifestErrors` and no `runtimeErrors`;
-- the ID is `hehggadaopoacecdllhhajmbjkdcmajg`; the service worker answers `chrome.runtime.getManifest()` with `name: ChatGPT`, `version: 1.26.1130.10935`;
-- the side panel page loads with no CSP violations and no console errors;
-- the same build **without** the `key` patch loads under a path-derived ID, and its side panel fails with the `frame-ancestors` violation above.
+Checked in Chrome/156.0.8078.47 on the ZIP of this release, extracted into a scratch copy — Chrome deletes `_metadata/` when it loads an unpacked extension, so the packaged tree is never the one that gets loaded.
 
-Not covered by these checks: the native transport itself (it needs the ChatGPT desktop app with its host registered) and CRX installation — no CRX is published.
+Not covered: the native transport itself — it needs the ChatGPT desktop app with its native host registered.
+<!-- /auto:verified -->
 
 ---
 
@@ -91,13 +99,15 @@ You pointed Chrome at the ZIP file instead of the extracted folder. Unzip first.
 The running extension is not the canonical ID. Check the ID on the extension card; it must be `hehggadaopoacecdllhhajmbjkdcmajg`.
 
 ### "Loading the font … violates CSP"
-You installed an older build (v1.1.5 / v2.1.1.1). This build loads fonts from `cdn.openai.com` only, so the error should not appear.
+You installed an older build (v1.1.5 / v2.1.1.1). Current builds load fonts from `cdn.openai.com` only, so the error should not appear.
 
 ---
 
 ## Previous releases
 
-- **v2.1.1.1** — Codex 1.1.5 + `key` + `font-src data:` (ZIP and CRX).
-- **v1.1.5** — the original Codex extension, including the official CRX.
+<!-- auto:previous -->
+- **v2.1.1.1** — Codex 1.1.5 + `key` + `font-src data:` (ZIP, CRX).
+- **v1.1.5** — original Codex + official CRX (ZIP, CRX).
+<!-- /auto:previous -->
 
 See [README.en.md](README.en.md) and [README.md](README.md) for the reverse-engineering write-up (written against the older Codex builds).

@@ -1,0 +1,102 @@
+name: store-update
+
+# Дешёвая проверка: один HEAD-запрос к сервису обновлений Chrome Web Store.
+# Полный поток (скачивание CRX, патч, проверка в браузере, релиз) запускается
+# только если версия в магазине новее той, что лежит в репозитории.
+# По расписанию поток публикует сам; ручной запуск по умолчанию — dry-run.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Только проверить, ничего не публиковать"
+        type: boolean
+        default: true
+      force:
+        description: "Прогнать полный поток, даже если версия не новее (только с dry_run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Только ветка main
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::публикация выполняется только из main, сейчас ${{ github.ref }}"
+            exit 1
+          fi
+
+      - name: Проверить версию в магазине
+        id: check
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python3 tools/store_update.py check --force --github-output "$GITHUB_OUTPUT"
+          else
+            python3 tools/store_update.py check --github-output "$GITHUB_OUTPUT"
+          fi
+
+      - name: Зависимости
+        if: steps.check.outputs.available == 'true'
+        run: pip install --disable-pip-version-check cryptography websocket-client
+
+      - name: Chrome for Testing
+        if: steps.check.outputs.available == 'true'
+        run: |
+          npx --yes @puppeteer/browsers install chrome@stable --path "$HOME/cft"
+          CHROME_BIN="$(find "$HOME/cft" -type f -name chrome -perm -u+x | head -1)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+
+      - name: Скачать, пропатчить, проверить и опубликовать
+        if: steps.check.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Раннер — эфемерная VM: песочница Chrome здесь не нужна, а без флага
+          # headless-старт иногда падает на user namespaces.
+          CDP_NO_SANDBOX: "1"
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          # --keep-work: рабочий каталог нужен шагу с артефактом при сбое.
+          ARGS=(--work "$RUNNER_TEMP/store-update" --keep-work)
+          if [ "$FORCE" = "true" ]; then
+            if [ "$DRY_RUN" != "true" ]; then
+              echo "::error::force без dry_run запрещён: это публикует релиз уже выпущенной версии"
+              exit 1
+            fi
+            ARGS+=(--force)
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/store_update.py apply --dry-run "${ARGS[@]}"
+          else
+            python3 tools/store_update.py apply --publish "${ARGS[@]}"
+          fi
+
+      - name: Сохранить рабочие файлы при сбое
+        if: failure() && steps.check.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-update-debug
+          path: ${{ runner.temp }}/store-update
+          if-no-files-found: ignore
