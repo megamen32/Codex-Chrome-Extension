@@ -1,3 +1,4 @@
 codex-chrome-extension-v1.1.5.zip
 .pem
 dist/
+.DS_Store
