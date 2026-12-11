@@ -13,11 +13,12 @@ Chrome-расширение от OpenAI, позволяющее AI-агенту 
 <!-- auto:current-build -->
 ## 📦 Текущая сборка и релизы
 
-В `extension/` лежит официальная сборка **ChatGPT 1.26.1130.10935** (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269f…`) с патчем `key` — распакованная установка получает канонический ID. Он нужен в двух местах сразу: native host'у `com.openai.codexextension` (другой ID он не принимает) и side panel — `chatgpt.com` отдаёт `frame-ancestors` только для канонического ID, иначе панель показывает заблокированный фрейм.
+В `extension/` лежит официальная сборка **ChatGPT 1.26.1207.11233** (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `c724bfd64…`) с патчем `key` — распакованная установка получает канонический ID. Он нужен в двух местах сразу: native host'у `com.openai.codexextension` (другой ID он не принимает) и side panel — `chatgpt.com` отдаёт `frame-ancestors` только для канонического ID, иначе панель показывает заблокированный фрейм.
 
 | Релиз | Что внутри | Артефакты |
 |---|---|---|
-| **v1.26.1130.10935** | ChatGPT 1.26.1130.10935 + `key` | ZIP |
+| **v1.26.1207.11233** | ChatGPT 1.26.1207.11233 + `key` | ZIP |
+| v1.26.1130.10935 | ChatGPT 1.26.1130.10935 + `key` | ZIP |
 | v2.1.1.1 | Codex 1.1.5 + `key` + `font-src data:` | ZIP, CRX |
 | v1.1.5 | оригинальный Codex + официальный CRX | ZIP, CRX |
 

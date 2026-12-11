@@ -13,11 +13,12 @@ A Chrome extension by OpenAI that enables AI agents (Codex / ChatGPT with Comput
 <!-- auto:current-build -->
 ## 📦 Current build and releases
 
-`extension/` contains the official **ChatGPT 1.26.1130.10935** build (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269f…`) with the `key` patch — an unpacked install registers as the canonical ID. That ID is needed in two places at once: the `com.openai.codexextension` native host accepts no other ID, and the side panel embeds `https://chatgpt.com/`, which answers with `frame-ancestors` for the canonical ID only.
+`extension/` contains the official **ChatGPT 1.26.1207.11233** build (store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `c724bfd64…`) with the `key` patch — an unpacked install registers as the canonical ID. That ID is needed in two places at once: the `com.openai.codexextension` native host accepts no other ID, and the side panel embeds `https://chatgpt.com/`, which answers with `frame-ancestors` for the canonical ID only.
 
 | Release | Contents | Artifacts |
 |---|---|---|
-| **v1.26.1130.10935** | ChatGPT 1.26.1130.10935 + `key` | ZIP |
+| **v1.26.1207.11233** | ChatGPT 1.26.1207.11233 + `key` | ZIP |
+| v1.26.1130.10935 | ChatGPT 1.26.1130.10935 + `key` | ZIP |
 | v2.1.1.1 | Codex 1.1.5 + `key` + `font-src data:` | ZIP, CRX |
 | v1.1.5 | original Codex + official CRX | ZIP, CRX |
 

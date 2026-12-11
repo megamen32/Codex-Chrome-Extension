@@ -1,18 +1,27 @@
 {
   "current": {
-    "version": "1.26.1130.10935",
-    "tag": "v1.26.1130.10935",
+    "version": "1.26.1207.11233",
+    "tag": "v1.26.1207.11233",
     "name": "ChatGPT",
-    "build_sha": "83bbe269fb8565f43195055c6fb6d334d57d4dd4",
-    "patches": ["key"],
-    "zip_sha256": "0e948c8480e2a4619f589571967268417500249276024007fcccba672261becb",
+    "build_sha": "c724bfd647b74d6b66e1f041c4237b28b26d9c48",
+    "patches": [
+      "key"
+    ],
+    "zip_sha256": "1f6a0c75a9ca1fba56dce13df46a6add9815aa9a4b7fe9d05b7bfbf96cd2a983",
     "verified": {
-      "browser": "Chrome/156.0.8078.47",
-      "unpatched_id": "ohnehpiidplolcocafgmfjoahmbbcpdm",
+      "browser": "Chrome/159.0.8154.59",
+      "unpatched_id": "mdoopcbfioihcpinpmfakbhcdhhlpepn",
       "unpatched_sidepanel_blocked": true
     }
   },
   "history": [
+    {
+      "version": "1.26.1130.10935",
+      "tag": "v1.26.1130.10935",
+      "ru": "ChatGPT 1.26.1130.10935 + `key`",
+      "en": "ChatGPT 1.26.1130.10935 + `key`",
+      "artifacts": "ZIP"
+    },
     {
       "version": "2.1.1.1",
       "tag": "v2.1.1.1",

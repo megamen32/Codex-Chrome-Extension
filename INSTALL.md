@@ -1,7 +1,7 @@
 <!-- auto:header -->
-# Quick install — ChatGPT Chrome Extension v1.26.1130.10935 (patched)
+# Quick install — ChatGPT Chrome Extension v1.26.1207.11233 (patched)
 
-The extension in this release is the current official **ChatGPT** build — `1.26.1130.10935`, store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `83bbe269fb8565f43195055c6fb6d334d57d4dd4` — with 1 patch:
+The extension in this release is the current official **ChatGPT** build — `1.26.1207.11233`, store ID `hehggadaopoacecdllhhajmbjkdcmajg`, build sha `c724bfd647b74d6b66e1f041c4237b28b26d9c48` — with 1 patch:
 
 1. **`key` field in `manifest.json`** — an unpacked install registers as the canonical ID `hehggadaopoacecdllhhajmbjkdcmajg`.
 
@@ -25,7 +25,7 @@ Two independent reasons, both observed:
 <!-- auto:artifact -->
 | Artifact | Install | ID you get |
 |---|---|---|
-| `codex-chrome-extension-1.26.1130.10935.zip` | **Load unpacked** (`chrome://extensions`) | `hehggadaopoacecdllhhajmbjkdcmajg` (canonical) |
+| `codex-chrome-extension-1.26.1207.11233.zip` | **Load unpacked** (`chrome://extensions`) | `hehggadaopoacecdllhhajmbjkdcmajg` (canonical) |
 <!-- /auto:artifact -->
 
 **Why no CRX?** A CRX's ID comes from the private key that signs it. We have OpenAI's public key (the `key` field above, taken from the official CRX3 header) but not the private one, so any CRX we build gets a different ID — and in this build a non-canonical ID doesn't merely need a native host edit, it also breaks the side panel (point 2 above). A self-signed CRX would be a broken artifact, so only the ZIP is published.
@@ -35,7 +35,7 @@ Two independent reasons, both observed:
 ## Install
 
 <!-- auto:install -->
-1. Download `codex-chrome-extension-1.26.1130.10935.zip` from the [release page](https://github.com/megamen32/Codex-Chrome-Extension/releases/tag/v1.26.1130.10935).
+1. Download `codex-chrome-extension-1.26.1207.11233.zip` from the [release page](https://github.com/megamen32/Codex-Chrome-Extension/releases/tag/v1.26.1207.11233).
 2. Extract it to a folder you'll keep around (e.g. `~/Codex-extension/`). The archive holds the extension files at its root: `manifest.json`, `background.js`, `chunks/`, …
 3. Open `chrome://extensions/` and enable **Developer mode** (top-right corner).
 4. Click **Load unpacked** and select the extracted folder.
@@ -69,11 +69,11 @@ If the file is missing, launch ChatGPT.app once so it registers the host. If the
 
 <!-- auto:verified -->
 - the extension loads as `ENABLED` with no manifest errors and no runtime errors;
-- the ID is `hehggadaopoacecdllhhajmbjkdcmajg`, and the service worker answers `chrome.runtime.getManifest()` (`name: ChatGPT`, `version: 1.26.1130.10935`);
+- the ID is `hehggadaopoacecdllhhajmbjkdcmajg`, and the service worker answers `chrome.runtime.getManifest()` (`name: ChatGPT`, `version: 1.26.1207.11233`);
 - the side panel page loads with no CSP violations and no uncaught exceptions;
-- the same build **without** the `key` patch loads under a path-derived ID (`ohnehpiidplolcocafgmfjoahmbbcpdm`), and its side panel fails with the `frame-ancestors` violation above;
+- the same build **without** the `key` patch loads under a path-derived ID (`mdoopcbfioihcpinpmfakbhcdhhlpepn`), and its side panel fails with the `frame-ancestors` violation above;
 
-Checked in Chrome/156.0.8078.47 on the ZIP of this release, extracted into a scratch copy — Chrome deletes `_metadata/` when it loads an unpacked extension, so the packaged tree is never the one that gets loaded.
+Checked in Chrome/159.0.8154.59 on the ZIP of this release, extracted into a scratch copy — Chrome deletes `_metadata/` when it loads an unpacked extension, so the packaged tree is never the one that gets loaded.
 
 Not covered: the native transport itself — it needs the ChatGPT desktop app with its native host registered.
 <!-- /auto:verified -->
@@ -106,6 +106,7 @@ You installed an older build (v1.1.5 / v2.1.1.1). Current builds load fonts from
 ## Previous releases
 
 <!-- auto:previous -->
+- **v1.26.1130.10935** — ChatGPT 1.26.1130.10935 + `key` (ZIP).
 - **v2.1.1.1** — Codex 1.1.5 + `key` + `font-src data:` (ZIP, CRX).
 - **v1.1.5** — original Codex + official CRX (ZIP, CRX).
 <!-- /auto:previous -->
