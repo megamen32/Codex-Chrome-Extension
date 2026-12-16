@@ -7,7 +7,7 @@
 		});
 		return t || Qt(a, Symbol.toStringTag, { value: "Module" }), a;
 	};
-	const Vd = (e) => {
+	const Wd = (e) => {
 		if (e === null) return null;
 		if (typeof e == "string" || typeof e == "boolean") return e;
 		if (typeof e == "number") return Number.isFinite(e) ? e : void 0;
@@ -16,13 +16,13 @@
 			const t = e.valueOf();
 			return Number.isFinite(t) ? t : void 0;
 		}
-	}, Wd = (e) => typeof e == "number" && Number.isInteger(e) && e > 0, ea = (e, t) => {
-		if (!Wd(t)) return e;
+	}, zd = (e) => typeof e == "number" && Number.isInteger(e) && e > 0, ea = (e, t) => {
+		if (!zd(t)) return e;
 		const a = t;
 		if (e.length <= a) return e;
 		const r = e.length - a;
 		return \`\${e.slice(0, a)}[truncated \${r} chars]\`;
-	}, zd = (e, t) => {
+	}, Hd = (e, t) => {
 		switch (e.type) {
 			case "function": return e;
 			case "error":
@@ -35,8 +35,8 @@
 				value: ea(e.value, t)
 			};
 		}
-	}, Hd = async (e, t, a) => {
-		const { displayImage: r, displayValue: i } = e;
+	}, Gd = async (e, t, a) => {
+		const { displayImage: r, displayValue: s } = e;
 		let o = null;
 		try {
 			if (t instanceof Uint8Array) {
@@ -51,7 +51,7 @@
 				value: void 0
 			};
 			else {
-				const c = Vd(t);
+				const c = Wd(t);
 				c !== void 0 && (o = {
 					type: "value",
 					value: c
@@ -70,10 +70,10 @@
 				value: String(c)
 			};
 		}
-		o && await i(zd(o, a));
+		o && await s(Hd(o, a));
 	};
-	function Gd({ displayBridge: e, displayTruncateMaxChars: t }) {
-		return (a) => Hd(e, a, t);
+	function Jd({ displayBridge: e, displayTruncateMaxChars: t }) {
+		return (a) => Gd(e, a, t);
 	}
 	var h = class {
 		constructor(e, t, a) {
@@ -90,33 +90,33 @@
 		}
 	}, R;
 	(function(e) {
-		e.assertEqual = (i) => {};
-		function t(i) {}
+		e.assertEqual = (s) => {};
+		function t(s) {}
 		e.assertIs = t;
-		function a(i) {
+		function a(s) {
 			throw new Error();
 		}
-		e.assertNever = a, e.arrayToEnum = (i) => {
+		e.assertNever = a, e.arrayToEnum = (s) => {
 			const o = {};
-			for (const c of i) o[c] = c;
+			for (const c of s) o[c] = c;
 			return o;
-		}, e.getValidEnumValues = (i) => {
-			const o = e.objectKeys(i).filter((l) => typeof i[i[l]] != "number"), c = {};
-			for (const l of o) c[l] = i[l];
+		}, e.getValidEnumValues = (s) => {
+			const o = e.objectKeys(s).filter((l) => typeof s[s[l]] != "number"), c = {};
+			for (const l of o) c[l] = s[l];
 			return e.objectValues(c);
-		}, e.objectValues = (i) => e.objectKeys(i).map(function(o) {
-			return i[o];
-		}), e.objectKeys = typeof Object.keys == "function" ? (i) => Object.keys(i) : (i) => {
+		}, e.objectValues = (s) => e.objectKeys(s).map(function(o) {
+			return s[o];
+		}), e.objectKeys = typeof Object.keys == "function" ? (s) => Object.keys(s) : (s) => {
 			const o = [];
-			for (const c in i) Object.prototype.hasOwnProperty.call(i, c) && o.push(c);
+			for (const c in s) Object.prototype.hasOwnProperty.call(s, c) && o.push(c);
 			return o;
-		}, e.find = (i, o) => {
-			for (const c of i) if (o(c)) return c;
-		}, e.isInteger = typeof Number.isInteger == "function" ? (i) => Number.isInteger(i) : (i) => typeof i == "number" && Number.isFinite(i) && Math.floor(i) === i;
-		function r(i, o = " | ") {
-			return i.map((c) => typeof c == "string" ? \`'\${c}'\` : c).join(o);
+		}, e.find = (s, o) => {
+			for (const c of s) if (o(c)) return c;
+		}, e.isInteger = typeof Number.isInteger == "function" ? (s) => Number.isInteger(s) : (s) => typeof s == "number" && Number.isFinite(s) && Math.floor(s) === s;
+		function r(s, o = " | ") {
+			return s.map((c) => typeof c == "string" ? \`'\${c}'\` : c).join(o);
 		}
-		e.joinValues = r, e.jsonStringifyReplacer = (i, o) => typeof o == "bigint" ? o.toString() : o;
+		e.joinValues = r, e.jsonStringifyReplacer = (s, o) => typeof o == "bigint" ? o.toString() : o;
 	})(R || (R = {}));
 	var ta;
 	(function(e) {
@@ -125,7 +125,7 @@
 			...a
 		});
 	})(ta || (ta = {}));
-	const _ = R.arrayToEnum([
+	const y = R.arrayToEnum([
 		"string",
 		"nan",
 		"number",
@@ -148,15 +148,15 @@
 		"set"
 	]), J = (e) => {
 		switch (typeof e) {
-			case "undefined": return _.undefined;
-			case "string": return _.string;
-			case "number": return Number.isNaN(e) ? _.nan : _.number;
-			case "boolean": return _.boolean;
-			case "function": return _.function;
-			case "bigint": return _.bigint;
-			case "symbol": return _.symbol;
-			case "object": return Array.isArray(e) ? _.array : e === null ? _.null : e.then && typeof e.then == "function" && e.catch && typeof e.catch == "function" ? _.promise : typeof Map < "u" && e instanceof Map ? _.map : typeof Set < "u" && e instanceof Set ? _.set : typeof Date < "u" && e instanceof Date ? _.date : _.object;
-			default: return _.unknown;
+			case "undefined": return y.undefined;
+			case "string": return y.string;
+			case "number": return Number.isNaN(e) ? y.nan : y.number;
+			case "boolean": return y.boolean;
+			case "function": return y.function;
+			case "bigint": return y.bigint;
+			case "symbol": return y.symbol;
+			case "object": return Array.isArray(e) ? y.array : e === null ? y.null : e.then && typeof e.then == "function" && e.catch && typeof e.catch == "function" ? y.promise : typeof Map < "u" && e instanceof Map ? y.map : typeof Set < "u" && e instanceof Set ? y.set : typeof Date < "u" && e instanceof Date ? y.date : y.object;
+			default: return y.unknown;
 		}
 	}, m = R.arrayToEnum([
 		"invalid_type",
@@ -176,7 +176,7 @@
 		"not_multiple_of",
 		"not_finite"
 	]);
-	var Z = class Bd extends Error {
+	var Z = class jd extends Error {
 		get errors() {
 			return this.issues;
 		}
@@ -192,10 +192,10 @@
 		format(t) {
 			const a = t || function(o) {
 				return o.message;
-			}, r = { _errors: [] }, i = (o) => {
-				for (const c of o.issues) if (c.code === "invalid_union") c.unionErrors.map(i);
-				else if (c.code === "invalid_return_type") i(c.returnTypeError);
-				else if (c.code === "invalid_arguments") i(c.argumentsError);
+			}, r = { _errors: [] }, s = (o) => {
+				for (const c of o.issues) if (c.code === "invalid_union") c.unionErrors.map(s);
+				else if (c.code === "invalid_return_type") s(c.returnTypeError);
+				else if (c.code === "invalid_arguments") s(c.argumentsError);
 				else if (c.path.length === 0) r._errors.push(a(c));
 				else {
 					let l = r, p = 0;
@@ -205,10 +205,10 @@
 					}
 				}
 			};
-			return i(this), r;
+			return s(this), r;
 		}
 		static assert(t) {
-			if (!(t instanceof Bd)) throw new Error(\`Not a ZodError: \${t}\`);
+			if (!(t instanceof jd)) throw new Error(\`Not a ZodError: \${t}\`);
 		}
 		toString() {
 			return this.message;
@@ -221,10 +221,10 @@
 		}
 		flatten(t = (a) => a.message) {
 			const a = {}, r = [];
-			for (const i of this.issues) if (i.path.length > 0) {
-				const o = i.path[0];
-				a[o] = a[o] || [], a[o].push(t(i));
-			} else r.push(t(i));
+			for (const s of this.issues) if (s.path.length > 0) {
+				const o = s.path[0];
+				a[o] = a[o] || [], a[o].push(t(s));
+			} else r.push(t(s));
 			return {
 				formErrors: r,
 				fieldErrors: a
@@ -239,7 +239,7 @@
 		let a;
 		switch (e.code) {
 			case m.invalid_type:
-				e.received === _.undefined ? a = "Required" : a = \`Expected \${e.expected}, received \${e.received}\`;
+				e.received === y.undefined ? a = "Required" : a = \`Expected \${e.expected}, received \${e.received}\`;
 				break;
 			case m.invalid_literal:
 				a = \`Invalid literal value, expected \${JSON.stringify(e.expected, R.jsonStringifyReplacer)}\`;
@@ -290,19 +290,19 @@
 		}
 		return { message: a };
 	};
-	let Jd = le;
+	let Kd = le;
 	function Xe() {
-		return Jd;
+		return Kd;
 	}
 	const Qe = (e) => {
-		const { data: t, path: a, errorMaps: r, issueData: i } = e, o = [...a, ...i.path || []], c = {
-			...i,
+		const { data: t, path: a, errorMaps: r, issueData: s } = e, o = [...a, ...s.path || []], c = {
+			...s,
 			path: o
 		};
-		if (i.message !== void 0) return {
-			...i,
+		if (s.message !== void 0) return {
+			...s,
 			path: o,
-			message: i.message
+			message: s.message
 		};
 		let l = "";
 		const p = r.filter((f) => !!f).slice().reverse();
@@ -311,12 +311,12 @@
 			defaultError: l
 		}).message;
 		return {
-			...i,
+			...s,
 			path: o,
 			message: l
 		};
 	};
-	function y(e, t) {
+	function _(e, t) {
 		const a = Xe(), r = Qe({
 			issueData: t,
 			data: e.data,
@@ -326,11 +326,11 @@
 				e.schemaErrorMap,
 				a,
 				a === le ? void 0 : le
-			].filter((i) => !!i)
+			].filter((s) => !!s)
 		});
 		e.common.issues.push(r);
 	}
-	var N = class jd {
+	var N = class Ld {
 		constructor() {
 			this.value = "valid";
 		}
@@ -342,9 +342,9 @@
 		}
 		static mergeArray(t, a) {
 			const r = [];
-			for (const i of a) {
-				if (i.status === "aborted") return x;
-				i.status === "dirty" && t.dirty(), r.push(i.value);
+			for (const s of a) {
+				if (s.status === "aborted") return x;
+				s.status === "dirty" && t.dirty(), r.push(s.value);
 			}
 			return {
 				status: t.value,
@@ -353,21 +353,21 @@
 		}
 		static async mergeObjectAsync(t, a) {
 			const r = [];
-			for (const i of a) {
-				const o = await i.key, c = await i.value;
+			for (const s of a) {
+				const o = await s.key, c = await s.value;
 				r.push({
 					key: o,
 					value: c
 				});
 			}
-			return jd.mergeObjectSync(t, r);
+			return Ld.mergeObjectSync(t, r);
 		}
 		static mergeObjectSync(t, a) {
 			const r = {};
-			for (const i of a) {
-				const { key: o, value: c } = i;
+			for (const s of a) {
+				const { key: o, value: c } = s;
 				if (o.status === "aborted" || c.status === "aborted") return x;
-				o.status === "dirty" && t.dirty(), c.status === "dirty" && t.dirty(), o.value !== "__proto__" && (typeof c.value < "u" || i.alwaysSet) && (r[o.value] = c.value);
+				o.status === "dirty" && t.dirty(), c.status === "dirty" && t.dirty(), o.value !== "__proto__" && (typeof c.value < "u" || s.alwaysSet) && (r[o.value] = c.value);
 			}
 			return {
 				status: t.value,
@@ -411,17 +411,17 @@
 	};
 	function $(e) {
 		if (!e) return {};
-		const { errorMap: t, invalid_type_error: a, required_error: r, description: i } = e;
+		const { errorMap: t, invalid_type_error: a, required_error: r, description: s } = e;
 		if (t && (a || r)) throw new Error(\`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.\`);
 		return t ? {
 			errorMap: t,
-			description: i
+			description: s
 		} : {
 			errorMap: (c, l) => {
 				const { message: p } = e;
 				return c.code === "invalid_enum_value" ? { message: p ?? l.defaultError } : typeof l.data > "u" ? { message: p ?? r ?? l.defaultError } : c.code !== "invalid_type" ? { message: l.defaultError } : { message: p ?? a ?? l.defaultError };
 			},
-			description: i
+			description: s
 		};
 	}
 	var k = class {
@@ -544,8 +544,8 @@
 		}
 		refine(e, t) {
 			const a = (r) => typeof t == "string" || typeof t > "u" ? { message: t } : typeof t == "function" ? t(r) : t;
-			return this._refinement((r, i) => {
-				const o = e(r), c = () => i.addIssue({
+			return this._refinement((r, s) => {
+				const o = e(r), c = () => s.addIssue({
 					code: m.custom,
 					...a(r)
 				});
@@ -652,192 +652,192 @@
 			return this.safeParse(null).success;
 		}
 	};
-	const Kd = /^c[^\\s-]{8,}$/i, Yd = /^[0-9a-z]+$/, Xd = /^[0-9A-HJKMNP-TV-Z]{26}$/i, Qd = /^[0-9a-fA-F]{8}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{12}$/i, el = /^[a-z0-9_-]{21}$/i, tl = /^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]*$/, al = /^[-+]?P(?!$)(?:(?:[-+]?\\d+Y)|(?:[-+]?\\d+[.,]\\d+Y$))?(?:(?:[-+]?\\d+M)|(?:[-+]?\\d+[.,]\\d+M$))?(?:(?:[-+]?\\d+W)|(?:[-+]?\\d+[.,]\\d+W$))?(?:(?:[-+]?\\d+D)|(?:[-+]?\\d+[.,]\\d+D$))?(?:T(?=[\\d+-])(?:(?:[-+]?\\d+H)|(?:[-+]?\\d+[.,]\\d+H$))?(?:(?:[-+]?\\d+M)|(?:[-+]?\\d+[.,]\\d+M$))?(?:[-+]?\\d+(?:[.,]\\d+)?S)?)??$/, rl = /^(?!\\.)(?!.*\\.\\.)([A-Z0-9_'+\\-\\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$/i, sl = "^(\\\\p{Extended_Pictographic}|\\\\p{Emoji_Component})+$";
+	const Yd = /^c[^\\s-]{8,}$/i, Xd = /^[0-9a-z]+$/, Qd = /^[0-9A-HJKMNP-TV-Z]{26}$/i, el = /^[0-9a-fA-F]{8}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{12}$/i, tl = /^[a-z0-9_-]{21}$/i, al = /^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]*$/, rl = /^[-+]?P(?!$)(?:(?:[-+]?\\d+Y)|(?:[-+]?\\d+[.,]\\d+Y$))?(?:(?:[-+]?\\d+M)|(?:[-+]?\\d+[.,]\\d+M$))?(?:(?:[-+]?\\d+W)|(?:[-+]?\\d+[.,]\\d+W$))?(?:(?:[-+]?\\d+D)|(?:[-+]?\\d+[.,]\\d+D$))?(?:T(?=[\\d+-])(?:(?:[-+]?\\d+H)|(?:[-+]?\\d+[.,]\\d+H$))?(?:(?:[-+]?\\d+M)|(?:[-+]?\\d+[.,]\\d+M$))?(?:[-+]?\\d+(?:[.,]\\d+)?S)?)??$/, sl = /^(?!\\.)(?!.*\\.\\.)([A-Z0-9_'+\\-\\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\\-]*\\.)+[A-Z]{2,}$/i, il = "^(\\\\p{Extended_Pictographic}|\\\\p{Emoji_Component})+$";
 	let et;
-	const il = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, nl = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\/(3[0-2]|[12]?[0-9])$/, ol = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/, cl = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, dl = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/, ll = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/, ia = "((\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\\\d|30)|(02)-(0[1-9]|1\\\\d|2[0-8])))", ul = new RegExp(\`^\${ia}$\`);
+	const nl = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, ol = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\/(3[0-2]|[12]?[0-9])$/, cl = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/, dl = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, ll = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/, ul = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/, ia = "((\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\\\d|30)|(02)-(0[1-9]|1\\\\d|2[0-8])))", hl = new RegExp(\`^\${ia}$\`);
 	function na(e) {
 		let t = "[0-5]\\\\d";
 		e.precision ? t = \`\${t}\\\\.\\\\d{\${e.precision}}\` : e.precision == null && (t = \`\${t}(\\\\.\\\\d+)?\`);
 		const a = e.precision ? "+" : "?";
 		return \`([01]\\\\d|2[0-3]):[0-5]\\\\d(:\${t})\${a}\`;
 	}
-	function hl(e) {
+	function ml(e) {
 		return new RegExp(\`^\${na(e)}$\`);
 	}
-	function ml(e) {
+	function pl(e) {
 		let t = \`\${ia}T\${na(e)}\`;
 		const a = [];
 		return a.push(e.local ? "Z?" : "Z"), e.offset && a.push("([+-]\\\\d{2}:?\\\\d{2})"), t = \`\${t}(\${a.join("|")})\`, new RegExp(\`^\${t}$\`);
 	}
-	function pl(e, t) {
-		return !!((t === "v4" || !t) && il.test(e) || (t === "v6" || !t) && ol.test(e));
-	}
 	function fl(e, t) {
-		if (!tl.test(e)) return !1;
+		return !!((t === "v4" || !t) && nl.test(e) || (t === "v6" || !t) && cl.test(e));
+	}
+	function _l(e, t) {
+		if (!al.test(e)) return !1;
 		try {
 			const [a] = e.split(".");
 			if (!a) return !1;
-			const r = a.replace(/-/g, "+").replace(/_/g, "/").padEnd(a.length + (4 - a.length % 4) % 4, "="), i = JSON.parse(atob(r));
-			return !(typeof i != "object" || i === null || "typ" in i && i?.typ !== "JWT" || !i.alg || t && i.alg !== t);
+			const r = a.replace(/-/g, "+").replace(/_/g, "/").padEnd(a.length + (4 - a.length % 4) % 4, "="), s = JSON.parse(atob(r));
+			return !(typeof s != "object" || s === null || "typ" in s && s?.typ !== "JWT" || !s.alg || t && s.alg !== t);
 		} catch {
 			return !1;
 		}
 	}
 	function yl(e, t) {
-		return !!((t === "v4" || !t) && nl.test(e) || (t === "v6" || !t) && cl.test(e));
+		return !!((t === "v4" || !t) && ol.test(e) || (t === "v6" || !t) && dl.test(e));
 	}
 	var xe = class ve extends k {
 		_parse(t) {
-			if (this._def.coerce && (t.data = String(t.data)), this._getType(t) !== _.string) {
-				const i = this._getOrReturnCtx(t);
-				return y(i, {
+			if (this._def.coerce && (t.data = String(t.data)), this._getType(t) !== y.string) {
+				const s = this._getOrReturnCtx(t);
+				return _(s, {
 					code: m.invalid_type,
-					expected: _.string,
-					received: i.parsedType
+					expected: y.string,
+					received: s.parsedType
 				}), x;
 			}
 			const a = new N();
 			let r;
-			for (const i of this._def.checks) if (i.kind === "min") t.data.length < i.value && (r = this._getOrReturnCtx(t, r), y(r, {
+			for (const s of this._def.checks) if (s.kind === "min") t.data.length < s.value && (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.too_small,
-				minimum: i.value,
+				minimum: s.value,
 				type: "string",
 				inclusive: !0,
 				exact: !1,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "max") t.data.length > i.value && (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "max") t.data.length > s.value && (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.too_big,
-				maximum: i.value,
+				maximum: s.value,
 				type: "string",
 				inclusive: !0,
 				exact: !1,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "length") {
-				const o = t.data.length > i.value, c = t.data.length < i.value;
-				(o || c) && (r = this._getOrReturnCtx(t, r), o ? y(r, {
+			else if (s.kind === "length") {
+				const o = t.data.length > s.value, c = t.data.length < s.value;
+				(o || c) && (r = this._getOrReturnCtx(t, r), o ? _(r, {
 					code: m.too_big,
-					maximum: i.value,
+					maximum: s.value,
 					type: "string",
 					inclusive: !0,
 					exact: !0,
-					message: i.message
-				}) : c && y(r, {
+					message: s.message
+				}) : c && _(r, {
 					code: m.too_small,
-					minimum: i.value,
+					minimum: s.value,
 					type: "string",
 					inclusive: !0,
 					exact: !0,
-					message: i.message
+					message: s.message
 				}), a.dirty());
-			} else if (i.kind === "email") rl.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			} else if (s.kind === "email") sl.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "email",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "emoji") et || (et = new RegExp(sl, "u")), et.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "emoji") et || (et = new RegExp(il, "u")), et.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "emoji",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "uuid") Qd.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "uuid") el.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "uuid",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "nanoid") el.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "nanoid") tl.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "nanoid",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "cuid") Kd.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "cuid") Yd.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "cuid",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "cuid2") Yd.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "cuid2") Xd.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "cuid2",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "ulid") Xd.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else if (s.kind === "ulid") Qd.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "ulid",
 				code: m.invalid_string,
-				message: i.message
+				message: s.message
 			}), a.dirty());
-			else if (i.kind === "url") try {
+			else if (s.kind === "url") try {
 				new URL(t.data);
 			} catch {
-				r = this._getOrReturnCtx(t, r), y(r, {
+				r = this._getOrReturnCtx(t, r), _(r, {
 					validation: "url",
 					code: m.invalid_string,
-					message: i.message
+					message: s.message
 				}), a.dirty();
 			}
-			else i.kind === "regex" ? (i.regex.lastIndex = 0, i.regex.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+			else s.kind === "regex" ? (s.regex.lastIndex = 0, s.regex.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "regex",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty())) : i.kind === "trim" ? t.data = t.data.trim() : i.kind === "includes" ? t.data.includes(i.value, i.position) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty())) : s.kind === "trim" ? t.data = t.data.trim() : s.kind === "includes" ? t.data.includes(s.value, s.position) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
 				validation: {
-					includes: i.value,
-					position: i.position
+					includes: s.value,
+					position: s.position
 				},
-				message: i.message
-			}), a.dirty()) : i.kind === "toLowerCase" ? t.data = t.data.toLowerCase() : i.kind === "toUpperCase" ? t.data = t.data.toUpperCase() : i.kind === "startsWith" ? t.data.startsWith(i.value) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "toLowerCase" ? t.data = t.data.toLowerCase() : s.kind === "toUpperCase" ? t.data = t.data.toUpperCase() : s.kind === "startsWith" ? t.data.startsWith(s.value) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
-				validation: { startsWith: i.value },
-				message: i.message
-			}), a.dirty()) : i.kind === "endsWith" ? t.data.endsWith(i.value) || (r = this._getOrReturnCtx(t, r), y(r, {
+				validation: { startsWith: s.value },
+				message: s.message
+			}), a.dirty()) : s.kind === "endsWith" ? t.data.endsWith(s.value) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
-				validation: { endsWith: i.value },
-				message: i.message
-			}), a.dirty()) : i.kind === "datetime" ? ml(i).test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				validation: { endsWith: s.value },
+				message: s.message
+			}), a.dirty()) : s.kind === "datetime" ? pl(s).test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
 				validation: "datetime",
-				message: i.message
-			}), a.dirty()) : i.kind === "date" ? ul.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "date" ? hl.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
 				validation: "date",
-				message: i.message
-			}), a.dirty()) : i.kind === "time" ? hl(i).test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "time" ? ml(s).test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.invalid_string,
 				validation: "time",
-				message: i.message
-			}), a.dirty()) : i.kind === "duration" ? al.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "duration" ? rl.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "duration",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : i.kind === "ip" ? pl(t.data, i.version) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "ip" ? fl(t.data, s.version) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "ip",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : i.kind === "jwt" ? fl(t.data, i.alg) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "jwt" ? _l(t.data, s.alg) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "jwt",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : i.kind === "cidr" ? yl(t.data, i.version) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "cidr" ? yl(t.data, s.version) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "cidr",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : i.kind === "base64" ? dl.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "base64" ? ll.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "base64",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : i.kind === "base64url" ? ll.test(t.data) || (r = this._getOrReturnCtx(t, r), y(r, {
+				message: s.message
+			}), a.dirty()) : s.kind === "base64url" ? ul.test(t.data) || (r = this._getOrReturnCtx(t, r), _(r, {
 				validation: "base64url",
 				code: m.invalid_string,
-				message: i.message
-			}), a.dirty()) : R.assertNever(i);
+				message: s.message
+			}), a.dirty()) : R.assertNever(s);
 			return {
 				status: a.value,
 				value: t.data
 			};
 		}
 		_regex(t, a, r) {
-			return this.refinement((i) => t.test(i), {
+			return this.refinement((s) => t.test(s), {
 				validation: a,
 				code: m.invalid_string,
 				...w.errToObj(r)
@@ -1101,52 +1101,52 @@
 		coerce: e?.coerce ?? !1,
 		...$(e)
 	});
-	function _l(e, t) {
-		const a = (e.toString().split(".")[1] || "").length, r = (t.toString().split(".")[1] || "").length, i = a > r ? a : r;
-		return Number.parseInt(e.toFixed(i).replace(".", "")) % Number.parseInt(t.toFixed(i).replace(".", "")) / 10 ** i;
+	function bl(e, t) {
+		const a = (e.toString().split(".")[1] || "").length, r = (t.toString().split(".")[1] || "").length, s = a > r ? a : r;
+		return Number.parseInt(e.toFixed(s).replace(".", "")) % Number.parseInt(t.toFixed(s).replace(".", "")) / 10 ** s;
 	}
 	var tt = class Gt extends k {
 		constructor() {
 			super(...arguments), this.min = this.gte, this.max = this.lte, this.step = this.multipleOf;
 		}
 		_parse(t) {
-			if (this._def.coerce && (t.data = Number(t.data)), this._getType(t) !== _.number) {
-				const i = this._getOrReturnCtx(t);
-				return y(i, {
+			if (this._def.coerce && (t.data = Number(t.data)), this._getType(t) !== y.number) {
+				const s = this._getOrReturnCtx(t);
+				return _(s, {
 					code: m.invalid_type,
-					expected: _.number,
-					received: i.parsedType
+					expected: y.number,
+					received: s.parsedType
 				}), x;
 			}
 			let a;
 			const r = new N();
-			for (const i of this._def.checks) i.kind === "int" ? R.isInteger(t.data) || (a = this._getOrReturnCtx(t, a), y(a, {
+			for (const s of this._def.checks) s.kind === "int" ? R.isInteger(t.data) || (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.invalid_type,
 				expected: "integer",
 				received: "float",
-				message: i.message
-			}), r.dirty()) : i.kind === "min" ? (i.inclusive ? t.data < i.value : t.data <= i.value) && (a = this._getOrReturnCtx(t, a), y(a, {
+				message: s.message
+			}), r.dirty()) : s.kind === "min" ? (s.inclusive ? t.data < s.value : t.data <= s.value) && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.too_small,
-				minimum: i.value,
+				minimum: s.value,
 				type: "number",
-				inclusive: i.inclusive,
+				inclusive: s.inclusive,
 				exact: !1,
-				message: i.message
-			}), r.dirty()) : i.kind === "max" ? (i.inclusive ? t.data > i.value : t.data >= i.value) && (a = this._getOrReturnCtx(t, a), y(a, {
+				message: s.message
+			}), r.dirty()) : s.kind === "max" ? (s.inclusive ? t.data > s.value : t.data >= s.value) && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.too_big,
-				maximum: i.value,
+				maximum: s.value,
 				type: "number",
-				inclusive: i.inclusive,
+				inclusive: s.inclusive,
 				exact: !1,
-				message: i.message
-			}), r.dirty()) : i.kind === "multipleOf" ? _l(t.data, i.value) !== 0 && (a = this._getOrReturnCtx(t, a), y(a, {
+				message: s.message
+			}), r.dirty()) : s.kind === "multipleOf" ? bl(t.data, s.value) !== 0 && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.not_multiple_of,
-				multipleOf: i.value,
-				message: i.message
-			}), r.dirty()) : i.kind === "finite" ? Number.isFinite(t.data) || (a = this._getOrReturnCtx(t, a), y(a, {
+				multipleOf: s.value,
+				message: s.message
+			}), r.dirty()) : s.kind === "finite" ? Number.isFinite(t.data) || (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.not_finite,
-				message: i.message
-			}), r.dirty()) : R.assertNever(i);
+				message: s.message
+			}), r.dirty()) : R.assertNever(s);
 			return {
 				status: r.value,
 				value: t.data
@@ -1164,14 +1164,14 @@
 		lt(t, a) {
 			return this.setLimit("max", t, !1, w.toString(a));
 		}
-		setLimit(t, a, r, i) {
+		setLimit(t, a, r, s) {
 			return new Gt({
 				...this._def,
 				checks: [...this._def.checks, {
 					kind: t,
 					value: a,
 					inclusive: r,
-					message: w.toString(i)
+					message: w.toString(s)
 				}]
 			});
 		}
@@ -1283,26 +1283,26 @@
 			} catch {
 				return this._getInvalidInput(t);
 			}
-			if (this._getType(t) !== _.bigint) return this._getInvalidInput(t);
+			if (this._getType(t) !== y.bigint) return this._getInvalidInput(t);
 			let a;
 			const r = new N();
-			for (const i of this._def.checks) i.kind === "min" ? (i.inclusive ? t.data < i.value : t.data <= i.value) && (a = this._getOrReturnCtx(t, a), y(a, {
+			for (const s of this._def.checks) s.kind === "min" ? (s.inclusive ? t.data < s.value : t.data <= s.value) && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.too_small,
 				type: "bigint",
-				minimum: i.value,
-				inclusive: i.inclusive,
-				message: i.message
-			}), r.dirty()) : i.kind === "max" ? (i.inclusive ? t.data > i.value : t.data >= i.value) && (a = this._getOrReturnCtx(t, a), y(a, {
+				minimum: s.value,
+				inclusive: s.inclusive,
+				message: s.message
+			}), r.dirty()) : s.kind === "max" ? (s.inclusive ? t.data > s.value : t.data >= s.value) && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.too_big,
 				type: "bigint",
-				maximum: i.value,
-				inclusive: i.inclusive,
-				message: i.message
-			}), r.dirty()) : i.kind === "multipleOf" ? t.data % i.value !== BigInt(0) && (a = this._getOrReturnCtx(t, a), y(a, {
+				maximum: s.value,
+				inclusive: s.inclusive,
+				message: s.message
+			}), r.dirty()) : s.kind === "multipleOf" ? t.data % s.value !== BigInt(0) && (a = this._getOrReturnCtx(t, a), _(a, {
 				code: m.not_multiple_of,
-				multipleOf: i.value,
-				message: i.message
-			}), r.dirty()) : R.assertNever(i);
+				multipleOf: s.value,
+				message: s.message
+			}), r.dirty()) : R.assertNever(s);
 			return {
 				status: r.value,
 				value: t.data
@@ -1310,9 +1310,9 @@
 		}
 		_getInvalidInput(t) {
 			const a = this._getOrReturnCtx(t);
-			return y(a, {
+			return _(a, {
 				code: m.invalid_type,
-				expected: _.bigint,
+				expected: y.bigint,
 				received: a.parsedType
 			}), x;
 		}
@@ -1328,14 +1328,14 @@
 		lt(t, a) {
 			return this.setLimit("max", t, !1, w.toString(a));
 		}
-		setLimit(t, a, r, i) {
+		setLimit(t, a, r, s) {
 			return new Jt({
 				...this._def,
 				checks: [...this._def.checks, {
 					kind: t,
 					value: a,
 					inclusive: r,
-					message: w.toString(i)
+					message: w.toString(s)
 				}]
 			});
 		}
@@ -1403,11 +1403,11 @@
 	});
 	var rt = class extends k {
 		_parse(e) {
-			if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== _.boolean) {
+			if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== y.boolean) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.boolean,
+					expected: y.boolean,
 					received: t.parsedType
 				}), x;
 			}
@@ -1419,41 +1419,41 @@
 		coerce: e?.coerce || !1,
 		...$(e)
 	});
-	var st = class Ld extends k {
+	var st = class qd extends k {
 		_parse(t) {
-			if (this._def.coerce && (t.data = new Date(t.data)), this._getType(t) !== _.date) {
-				const i = this._getOrReturnCtx(t);
-				return y(i, {
+			if (this._def.coerce && (t.data = new Date(t.data)), this._getType(t) !== y.date) {
+				const s = this._getOrReturnCtx(t);
+				return _(s, {
 					code: m.invalid_type,
-					expected: _.date,
-					received: i.parsedType
+					expected: y.date,
+					received: s.parsedType
 				}), x;
 			}
-			if (Number.isNaN(t.data.getTime())) return y(this._getOrReturnCtx(t), { code: m.invalid_date }), x;
+			if (Number.isNaN(t.data.getTime())) return _(this._getOrReturnCtx(t), { code: m.invalid_date }), x;
 			const a = new N();
 			let r;
-			for (const i of this._def.checks) i.kind === "min" ? t.data.getTime() < i.value && (r = this._getOrReturnCtx(t, r), y(r, {
+			for (const s of this._def.checks) s.kind === "min" ? t.data.getTime() < s.value && (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.too_small,
-				message: i.message,
+				message: s.message,
 				inclusive: !0,
 				exact: !1,
-				minimum: i.value,
+				minimum: s.value,
 				type: "date"
-			}), a.dirty()) : i.kind === "max" ? t.data.getTime() > i.value && (r = this._getOrReturnCtx(t, r), y(r, {
+			}), a.dirty()) : s.kind === "max" ? t.data.getTime() > s.value && (r = this._getOrReturnCtx(t, r), _(r, {
 				code: m.too_big,
-				message: i.message,
+				message: s.message,
 				inclusive: !0,
 				exact: !1,
-				maximum: i.value,
+				maximum: s.value,
 				type: "date"
-			}), a.dirty()) : R.assertNever(i);
+			}), a.dirty()) : R.assertNever(s);
 			return {
 				status: a.value,
 				value: new Date(t.data.getTime())
 			};
 		}
 		_addCheck(t) {
-			return new Ld({
+			return new qd({
 				...this._def,
 				checks: [...this._def.checks, t]
 			});
@@ -1491,11 +1491,11 @@
 	});
 	var it = class extends k {
 		_parse(e) {
-			if (this._getType(e) !== _.symbol) {
+			if (this._getType(e) !== y.symbol) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.symbol,
+					expected: y.symbol,
 					received: t.parsedType
 				}), x;
 			}
@@ -1508,11 +1508,11 @@
 	});
 	var Te = class extends k {
 		_parse(e) {
-			if (this._getType(e) !== _.undefined) {
+			if (this._getType(e) !== y.undefined) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.undefined,
+					expected: y.undefined,
 					received: t.parsedType
 				}), x;
 			}
@@ -1525,11 +1525,11 @@
 	});
 	var $e = class extends k {
 		_parse(e) {
-			if (this._getType(e) !== _.null) {
+			if (this._getType(e) !== y.null) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.null,
+					expected: y.null,
 					received: t.parsedType
 				}), x;
 			}
@@ -1567,9 +1567,9 @@
 	var K = class extends k {
 		_parse(e) {
 			const t = this._getOrReturnCtx(e);
-			return y(t, {
+			return _(t, {
 				code: m.invalid_type,
-				expected: _.never,
+				expected: y.never,
 				received: t.parsedType
 			}), x;
 		}
@@ -1580,11 +1580,11 @@
 	});
 	var ot = class extends k {
 		_parse(e) {
-			if (this._getType(e) !== _.undefined) {
+			if (this._getType(e) !== y.undefined) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.void,
+					expected: y.void,
 					received: t.parsedType
 				}), x;
 			}
@@ -1597,40 +1597,40 @@
 	});
 	var ne = class Ke extends k {
 		_parse(t) {
-			const { ctx: a, status: r } = this._processInputParams(t), i = this._def;
-			if (a.parsedType !== _.array) return y(a, {
+			const { ctx: a, status: r } = this._processInputParams(t), s = this._def;
+			if (a.parsedType !== y.array) return _(a, {
 				code: m.invalid_type,
-				expected: _.array,
+				expected: y.array,
 				received: a.parsedType
 			}), x;
-			if (i.exactLength !== null) {
-				const c = a.data.length > i.exactLength.value, l = a.data.length < i.exactLength.value;
-				(c || l) && (y(a, {
+			if (s.exactLength !== null) {
+				const c = a.data.length > s.exactLength.value, l = a.data.length < s.exactLength.value;
+				(c || l) && (_(a, {
 					code: c ? m.too_big : m.too_small,
-					minimum: l ? i.exactLength.value : void 0,
-					maximum: c ? i.exactLength.value : void 0,
+					minimum: l ? s.exactLength.value : void 0,
+					maximum: c ? s.exactLength.value : void 0,
 					type: "array",
 					inclusive: !0,
 					exact: !0,
-					message: i.exactLength.message
+					message: s.exactLength.message
 				}), r.dirty());
 			}
-			if (i.minLength !== null && a.data.length < i.minLength.value && (y(a, {
+			if (s.minLength !== null && a.data.length < s.minLength.value && (_(a, {
 				code: m.too_small,
-				minimum: i.minLength.value,
+				minimum: s.minLength.value,
 				type: "array",
 				inclusive: !0,
 				exact: !1,
-				message: i.minLength.message
-			}), r.dirty()), i.maxLength !== null && a.data.length > i.maxLength.value && (y(a, {
+				message: s.minLength.message
+			}), r.dirty()), s.maxLength !== null && a.data.length > s.maxLength.value && (_(a, {
 				code: m.too_big,
-				maximum: i.maxLength.value,
+				maximum: s.maxLength.value,
 				type: "array",
 				inclusive: !0,
 				exact: !1,
-				message: i.maxLength.message
-			}), r.dirty()), a.common.async) return Promise.all([...a.data].map((c, l) => i.type._parseAsync(new U(a, c, a.path, l)))).then((c) => N.mergeArray(r, c));
-			const o = [...a.data].map((c, l) => i.type._parseSync(new U(a, c, a.path, l)));
+				message: s.maxLength.message
+			}), r.dirty()), a.common.async) return Promise.all([...a.data].map((c, l) => s.type._parseAsync(new U(a, c, a.path, l)))).then((c) => N.mergeArray(r, c));
+			const o = [...a.data].map((c, l) => s.type._parseSync(new U(a, c, a.path, l)));
 			return N.mergeArray(r, o);
 		}
 		get element() {
@@ -1704,19 +1704,19 @@
 			}, this._cached;
 		}
 		_parse(t) {
-			if (this._getType(t) !== _.object) {
+			if (this._getType(t) !== y.object) {
 				const p = this._getOrReturnCtx(t);
-				return y(p, {
+				return _(p, {
 					code: m.invalid_type,
-					expected: _.object,
+					expected: y.object,
 					received: p.parsedType
 				}), x;
 			}
-			const { status: a, ctx: r } = this._processInputParams(t), { shape: i, keys: o } = this._getCached(), c = [];
+			const { status: a, ctx: r } = this._processInputParams(t), { shape: s, keys: o } = this._getCached(), c = [];
 			if (!(this._def.catchall instanceof K && this._def.unknownKeys === "strip")) for (const p in r.data) o.includes(p) || c.push(p);
 			const l = [];
 			for (const p of o) {
-				const f = i[p], C = r.data[p];
+				const f = s[p], C = r.data[p];
 				l.push({
 					key: {
 						status: "valid",
@@ -1738,7 +1738,7 @@
 						value: r.data[f]
 					}
 				});
-				else if (p === "strict") c.length > 0 && (y(r, {
+				else if (p === "strict") c.length > 0 && (_(r, {
 					code: m.unrecognized_keys,
 					keys: c
 				}), a.dirty());
@@ -1778,8 +1778,8 @@
 				...this._def,
 				unknownKeys: "strict",
 				...t !== void 0 ? { errorMap: (a, r) => {
-					const i = this._def.errorMap?.(a, r).message ?? r.defaultError;
-					return a.code === "unrecognized_keys" ? { message: w.errToObj(t).message ?? i } : { message: i };
+					const s = this._def.errorMap?.(a, r).message ?? r.defaultError;
+					return a.code === "unrecognized_keys" ? { message: w.errToObj(t).message ?? s } : { message: s };
 				} } : {}
 			});
 		}
@@ -1846,8 +1846,8 @@
 		partial(t) {
 			const a = {};
 			for (const r of R.objectKeys(this.shape)) {
-				const i = this.shape[r];
-				t && !t[r] ? a[r] = i : a[r] = i.optional();
+				const s = this.shape[r];
+				t && !t[r] ? a[r] = s : a[r] = s.optional();
 			}
 			return new q({
 				...this._def,
@@ -1858,9 +1858,9 @@
 			const a = {};
 			for (const r of R.objectKeys(this.shape)) if (t && !t[r]) a[r] = this.shape[r];
 			else {
-				let i = this.shape[r];
-				for (; i instanceof H;) i = i._def.innerType;
-				a[r] = i;
+				let s = this.shape[r];
+				for (; s instanceof H;) s = s._def.innerType;
+				a[r] = s;
 			}
 			return new q({
 				...this._def,
@@ -1893,16 +1893,16 @@
 	var ke = class extends k {
 		_parse(e) {
 			const { ctx: t } = this._processInputParams(e), a = this._def.options;
-			function r(i) {
-				for (const c of i) if (c.result.status === "valid") return c.result;
-				for (const c of i) if (c.result.status === "dirty") return t.common.issues.push(...c.ctx.common.issues), c.result;
-				const o = i.map((c) => new Z(c.ctx.common.issues));
-				return y(t, {
+			function r(s) {
+				for (const c of s) if (c.result.status === "valid") return c.result;
+				for (const c of s) if (c.result.status === "dirty") return t.common.issues.push(...c.ctx.common.issues), c.result;
+				const o = s.map((c) => new Z(c.ctx.common.issues));
+				return _(t, {
 					code: m.invalid_union,
 					unionErrors: o
 				}), x;
 			}
-			if (t.common.async) return Promise.all(a.map(async (i) => {
+			if (t.common.async) return Promise.all(a.map(async (s) => {
 				const o = {
 					...t,
 					common: {
@@ -1912,7 +1912,7 @@
 					parent: null
 				};
 				return {
-					result: await i._parseAsync({
+					result: await s._parseAsync({
 						data: t.data,
 						path: t.path,
 						parent: o
@@ -1921,7 +1921,7 @@
 				};
 			})).then(r);
 			{
-				let i;
+				let s;
 				const o = [];
 				for (const l of a) {
 					const p = {
@@ -1937,14 +1937,14 @@
 						parent: p
 					});
 					if (f.status === "valid") return f;
-					f.status === "dirty" && !i && (i = {
+					f.status === "dirty" && !s && (s = {
 						result: f,
 						ctx: p
 					}), p.common.issues.length && o.push(p.common.issues);
 				}
-				if (i) return t.common.issues.push(...i.ctx.common.issues), i.result;
+				if (s) return t.common.issues.push(...s.ctx.common.issues), s.result;
 				const c = o.map((l) => new Z(l));
-				return y(t, {
+				return _(t, {
 					code: m.invalid_union,
 					unionErrors: c
 				}), x;
@@ -1960,15 +1960,15 @@
 		...$(t)
 	});
 	const W = (e) => e instanceof Ce ? W(e.schema) : e instanceof z ? W(e.innerType()) : e instanceof Ie ? [e.value] : e instanceof Pe ? e.options : e instanceof Ee ? R.objectValues(e.enum) : e instanceof Ae ? W(e._def.innerType) : e instanceof Te ? [void 0] : e instanceof $e ? [null] : e instanceof H ? [void 0, ...W(e.unwrap())] : e instanceof X ? [null, ...W(e.unwrap())] : e instanceof ca || e instanceof Me ? W(e.unwrap()) : e instanceof Oe ? W(e._def.innerType) : [];
-	var bl = class qd extends k {
+	var wl = class Zd extends k {
 		_parse(t) {
 			const { ctx: a } = this._processInputParams(t);
-			if (a.parsedType !== _.object) return y(a, {
+			if (a.parsedType !== y.object) return _(a, {
 				code: m.invalid_type,
-				expected: _.object,
+				expected: y.object,
 				received: a.parsedType
 			}), x;
-			const r = this.discriminator, i = a.data[r], o = this.optionsMap.get(i);
+			const r = this.discriminator, s = a.data[r], o = this.optionsMap.get(s);
 			return o ? a.common.async ? o._parseAsync({
 				data: a.data,
 				path: a.path,
@@ -1977,7 +1977,7 @@
 				data: a.data,
 				path: a.path,
 				parent: a
-			}) : (y(a, {
+			}) : (_(a, {
 				code: m.invalid_union_discriminator,
 				options: Array.from(this.optionsMap.keys()),
 				path: [r]
@@ -1993,20 +1993,20 @@
 			return this._def.optionsMap;
 		}
 		static create(t, a, r) {
-			const i = /* @__PURE__ */ new Map();
+			const s = /* @__PURE__ */ new Map();
 			for (const o of a) {
 				const c = W(o.shape[t]);
 				if (!c.length) throw new Error(\`A discriminator value for key \\\`\${t}\\\` could not be extracted from all schema options\`);
 				for (const l of c) {
-					if (i.has(l)) throw new Error(\`Discriminator property \${String(t)} has duplicate value \${String(l)}\`);
-					i.set(l, o);
+					if (s.has(l)) throw new Error(\`Discriminator property \${String(t)} has duplicate value \${String(l)}\`);
+					s.set(l, o);
 				}
 			}
-			return new qd({
+			return new Zd({
 				typeName: T.ZodDiscriminatedUnion,
 				discriminator: t,
 				options: a,
-				optionsMap: i,
+				optionsMap: s,
 				...$(r)
 			});
 		}
@@ -2017,8 +2017,8 @@
 			valid: !0,
 			data: e
 		};
-		if (a === _.object && r === _.object) {
-			const i = R.objectKeys(t), o = R.objectKeys(e).filter((l) => i.indexOf(l) !== -1), c = {
+		if (a === y.object && r === y.object) {
+			const s = R.objectKeys(t), o = R.objectKeys(e).filter((l) => s.indexOf(l) !== -1), c = {
 				...e,
 				...t
 			};
@@ -2031,32 +2031,32 @@
 				valid: !0,
 				data: c
 			};
-		} else if (a === _.array && r === _.array) {
+		} else if (a === y.array && r === y.array) {
 			if (e.length !== t.length) return { valid: !1 };
-			const i = [];
+			const s = [];
 			for (let o = 0; o < e.length; o++) {
 				const c = e[o], l = t[o], p = ct(c, l);
 				if (!p.valid) return { valid: !1 };
-				i.push(p.data);
+				s.push(p.data);
 			}
 			return {
 				valid: !0,
-				data: i
+				data: s
 			};
-		} else return a === _.date && r === _.date && +e == +t ? {
+		} else return a === y.date && r === y.date && +e == +t ? {
 			valid: !0,
 			data: e
 		} : { valid: !1 };
 	}
 	var Re = class extends k {
 		_parse(e) {
-			const { status: t, ctx: a } = this._processInputParams(e), r = (i, o) => {
-				if (aa(i) || aa(o)) return x;
-				const c = ct(i.value, o.value);
-				return c.valid ? ((ra(i) || ra(o)) && t.dirty(), {
+			const { status: t, ctx: a } = this._processInputParams(e), r = (s, o) => {
+				if (aa(s) || aa(o)) return x;
+				const c = ct(s.value, o.value);
+				return c.valid ? ((ra(s) || ra(o)) && t.dirty(), {
 					status: t.value,
 					value: c.data
-				}) : (y(a, { code: m.invalid_intersection_types }), x);
+				}) : (_(a, { code: m.invalid_intersection_types }), x);
 			};
 			return a.common.async ? Promise.all([this._def.left._parseAsync({
 				data: a.data,
@@ -2066,7 +2066,7 @@
 				data: a.data,
 				path: a.path,
 				parent: a
-			})]).then(([i, o]) => r(i, o)) : r(this._def.left._parseSync({
+			})]).then(([s, o]) => r(s, o)) : r(this._def.left._parseSync({
 				data: a.data,
 				path: a.path,
 				parent: a
@@ -2083,39 +2083,39 @@
 		typeName: T.ZodIntersection,
 		...$(a)
 	});
-	var Y = class Zd extends k {
+	var Y = class Ud extends k {
 		_parse(t) {
 			const { status: a, ctx: r } = this._processInputParams(t);
-			if (r.parsedType !== _.array) return y(r, {
+			if (r.parsedType !== y.array) return _(r, {
 				code: m.invalid_type,
-				expected: _.array,
+				expected: y.array,
 				received: r.parsedType
 			}), x;
-			if (r.data.length < this._def.items.length) return y(r, {
+			if (r.data.length < this._def.items.length) return _(r, {
 				code: m.too_small,
 				minimum: this._def.items.length,
 				inclusive: !0,
 				exact: !1,
 				type: "array"
 			}), x;
-			!this._def.rest && r.data.length > this._def.items.length && (y(r, {
+			!this._def.rest && r.data.length > this._def.items.length && (_(r, {
 				code: m.too_big,
 				maximum: this._def.items.length,
 				inclusive: !0,
 				exact: !1,
 				type: "array"
 			}), a.dirty());
-			const i = [...r.data].map((o, c) => {
+			const s = [...r.data].map((o, c) => {
 				const l = this._def.items[c] || this._def.rest;
 				return l ? l._parse(new U(r, o, r.path, c)) : null;
 			}).filter((o) => !!o);
-			return r.common.async ? Promise.all(i).then((o) => N.mergeArray(a, o)) : N.mergeArray(a, i);
+			return r.common.async ? Promise.all(s).then((o) => N.mergeArray(a, o)) : N.mergeArray(a, s);
 		}
 		get items() {
 			return this._def.items;
 		}
 		rest(t) {
-			return new Zd({
+			return new Ud({
 				...this._def,
 				rest: t
 			});
@@ -2130,7 +2130,7 @@
 			...$(t)
 		});
 	};
-	var wl = class Kt extends k {
+	var gl = class Kt extends k {
 		get keySchema() {
 			return this._def.keyType;
 		}
@@ -2139,18 +2139,18 @@
 		}
 		_parse(t) {
 			const { status: a, ctx: r } = this._processInputParams(t);
-			if (r.parsedType !== _.object) return y(r, {
+			if (r.parsedType !== y.object) return _(r, {
 				code: m.invalid_type,
-				expected: _.object,
+				expected: y.object,
 				received: r.parsedType
 			}), x;
-			const i = [], o = this._def.keyType, c = this._def.valueType;
-			for (const l in r.data) i.push({
+			const s = [], o = this._def.keyType, c = this._def.valueType;
+			for (const l in r.data) s.push({
 				key: o._parse(new U(r, l, r.path, l)),
 				value: c._parse(new U(r, r.data[l], r.path, l)),
 				alwaysSet: l in r.data
 			});
-			return r.common.async ? N.mergeObjectAsync(a, i) : N.mergeObjectSync(a, i);
+			return r.common.async ? N.mergeObjectAsync(a, s) : N.mergeObjectSync(a, s);
 		}
 		get element() {
 			return this._def.valueType;
@@ -2177,14 +2177,14 @@
 		}
 		_parse(e) {
 			const { status: t, ctx: a } = this._processInputParams(e);
-			if (a.parsedType !== _.map) return y(a, {
+			if (a.parsedType !== y.map) return _(a, {
 				code: m.invalid_type,
-				expected: _.map,
+				expected: y.map,
 				received: a.parsedType
 			}), x;
-			const r = this._def.keyType, i = this._def.valueType, o = [...a.data.entries()].map(([c, l], p) => ({
+			const r = this._def.keyType, s = this._def.valueType, o = [...a.data.entries()].map(([c, l], p) => ({
 				key: r._parse(new U(a, c, a.path, [p, "key"])),
-				value: i._parse(new U(a, l, a.path, [p, "value"]))
+				value: s._parse(new U(a, l, a.path, [p, "value"]))
 			}));
 			if (a.common.async) {
 				const c = /* @__PURE__ */ new Map();
@@ -2222,26 +2222,26 @@
 	var lt = class Yt extends k {
 		_parse(t) {
 			const { status: a, ctx: r } = this._processInputParams(t);
-			if (r.parsedType !== _.set) return y(r, {
+			if (r.parsedType !== y.set) return _(r, {
 				code: m.invalid_type,
-				expected: _.set,
+				expected: y.set,
 				received: r.parsedType
 			}), x;
-			const i = this._def;
-			i.minSize !== null && r.data.size < i.minSize.value && (y(r, {
+			const s = this._def;
+			s.minSize !== null && r.data.size < s.minSize.value && (_(r, {
 				code: m.too_small,
-				minimum: i.minSize.value,
+				minimum: s.minSize.value,
 				type: "set",
 				inclusive: !0,
 				exact: !1,
-				message: i.minSize.message
-			}), a.dirty()), i.maxSize !== null && r.data.size > i.maxSize.value && (y(r, {
+				message: s.minSize.message
+			}), a.dirty()), s.maxSize !== null && r.data.size > s.maxSize.value && (_(r, {
 				code: m.too_big,
-				maximum: i.maxSize.value,
+				maximum: s.maxSize.value,
 				type: "set",
 				inclusive: !0,
 				exact: !1,
-				message: i.maxSize.message
+				message: s.maxSize.message
 			}), a.dirty());
 			const o = this._def.valueType;
 			function c(p) {
@@ -2290,15 +2290,15 @@
 		typeName: T.ZodSet,
 		...$(t)
 	});
-	var gl = class Ye extends k {
+	var vl = class Ye extends k {
 		constructor() {
 			super(...arguments), this.validate = this.implement;
 		}
 		_parse(t) {
 			const { ctx: a } = this._processInputParams(t);
-			if (a.parsedType !== _.function) return y(a, {
+			if (a.parsedType !== y.function) return _(a, {
 				code: m.invalid_type,
-				expected: _.function,
+				expected: y.function,
 				received: a.parsedType
 			}), x;
 			function r(l, p) {
@@ -2317,7 +2317,7 @@
 					}
 				});
 			}
-			function i(l, p) {
+			function s(l, p) {
 				return Qe({
 					data: l,
 					path: a.path,
@@ -2341,7 +2341,7 @@
 						throw f.addIssue(r(p, M)), f;
 					}), E = await Reflect.apply(c, this, C);
 					return await l._def.returns._def.type.parseAsync(E, o).catch((M) => {
-						throw f.addIssue(i(E, M)), f;
+						throw f.addIssue(s(E, M)), f;
 					});
 				});
 			} else {
@@ -2350,7 +2350,7 @@
 					const f = l._def.args.safeParse(p, o);
 					if (!f.success) throw new Z([r(p, f.error)]);
 					const C = Reflect.apply(c, this, f.data), E = l._def.returns.safeParse(C, o);
-					if (!E.success) throw new Z([i(C, E.error)]);
+					if (!E.success) throw new Z([s(C, E.error)]);
 					return E.data;
 				});
 			}
@@ -2409,7 +2409,7 @@
 		_parse(e) {
 			if (e.data !== this._def.value) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					received: t.data,
 					code: m.invalid_literal,
 					expected: this._def.value
@@ -2440,7 +2440,7 @@
 		_parse(t) {
 			if (typeof t.data != "string") {
 				const a = this._getOrReturnCtx(t), r = this._def.values;
-				return y(a, {
+				return _(a, {
 					expected: R.joinValues(r),
 					received: a.parsedType,
 					code: m.invalid_type
@@ -2448,7 +2448,7 @@
 			}
 			if (this._cache || (this._cache = new Set(this._def.values)), !this._cache.has(t.data)) {
 				const a = this._getOrReturnCtx(t), r = this._def.values;
-				return y(a, {
+				return _(a, {
 					received: a.data,
 					code: m.invalid_enum_value,
 					options: r
@@ -2491,9 +2491,9 @@
 	var Ee = class extends k {
 		_parse(e) {
 			const t = R.getValidEnumValues(this._def.values), a = this._getOrReturnCtx(e);
-			if (a.parsedType !== _.string && a.parsedType !== _.number) {
+			if (a.parsedType !== y.string && a.parsedType !== y.number) {
 				const r = R.objectValues(t);
-				return y(a, {
+				return _(a, {
 					expected: R.joinValues(r),
 					received: a.parsedType,
 					code: m.invalid_type
@@ -2501,7 +2501,7 @@
 			}
 			if (this._cache || (this._cache = new Set(R.getValidEnumValues(this._def.values))), !this._cache.has(e.data)) {
 				const r = R.objectValues(t);
-				return y(a, {
+				return _(a, {
 					received: a.data,
 					code: m.invalid_enum_value,
 					options: r
@@ -2524,11 +2524,11 @@
 		}
 		_parse(e) {
 			const { ctx: t } = this._processInputParams(e);
-			return t.parsedType !== _.promise && t.common.async === !1 ? (y(t, {
+			return t.parsedType !== y.promise && t.common.async === !1 ? (_(t, {
 				code: m.invalid_type,
-				expected: _.promise,
+				expected: y.promise,
 				received: t.parsedType
-			}), x) : O((t.parsedType === _.promise ? t.data : Promise.resolve(t.data)).then((a) => this._def.type.parseAsync(a, {
+			}), x) : O((t.parsedType === y.promise ? t.data : Promise.resolve(t.data)).then((a) => this._def.type.parseAsync(a, {
 				path: t.path,
 				errorMap: t.common.contextualErrorMap
 			})));
@@ -2547,16 +2547,16 @@
 			return this._def.schema._def.typeName === T.ZodEffects ? this._def.schema.sourceType() : this._def.schema;
 		}
 		_parse(e) {
-			const { status: t, ctx: a } = this._processInputParams(e), r = this._def.effect || null, i = {
+			const { status: t, ctx: a } = this._processInputParams(e), r = this._def.effect || null, s = {
 				addIssue: (o) => {
-					y(a, o), o.fatal ? t.abort() : t.dirty();
+					_(a, o), o.fatal ? t.abort() : t.dirty();
 				},
 				get path() {
 					return a.path;
 				}
 			};
-			if (i.addIssue = i.addIssue.bind(i), r.type === "preprocess") {
-				const o = r.transform(a.data, i);
+			if (s.addIssue = s.addIssue.bind(s), r.type === "preprocess") {
+				const o = r.transform(a.data, s);
 				if (a.common.async) return Promise.resolve(o).then(async (c) => {
 					if (t.value === "aborted") return x;
 					const l = await this._def.schema._parseAsync({
@@ -2578,7 +2578,7 @@
 			}
 			if (r.type === "refinement") {
 				const o = (c) => {
-					const l = r.refinement(c, i);
+					const l = r.refinement(c, s);
 					if (a.common.async) return Promise.resolve(l);
 					if (l instanceof Promise) throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
 					return c;
@@ -2609,7 +2609,7 @@
 					parent: a
 				});
 				if (!se(o)) return x;
-				const c = r.transform(o.value, i);
+				const c = r.transform(o.value, s);
 				if (c instanceof Promise) throw new Error("Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.");
 				return {
 					status: t.value,
@@ -2619,7 +2619,7 @@
 				data: a.data,
 				path: a.path,
 				parent: a
-			}).then((o) => se(o) ? Promise.resolve(r.transform(o.value, i)).then((c) => ({
+			}).then((o) => se(o) ? Promise.resolve(r.transform(o.value, s)).then((c) => ({
 				status: t.value,
 				value: c
 			})) : x);
@@ -2642,7 +2642,7 @@
 	});
 	var H = class extends k {
 		_parse(e) {
-			return this._getType(e) === _.undefined ? O(void 0) : this._def.innerType._parse(e);
+			return this._getType(e) === y.undefined ? O(void 0) : this._def.innerType._parse(e);
 		}
 		unwrap() {
 			return this._def.innerType;
@@ -2655,7 +2655,7 @@
 	});
 	var X = class extends k {
 		_parse(e) {
-			return this._getType(e) === _.null ? O(null) : this._def.innerType._parse(e);
+			return this._getType(e) === y.null ? O(null) : this._def.innerType._parse(e);
 		}
 		unwrap() {
 			return this._def.innerType;
@@ -2670,7 +2670,7 @@
 		_parse(e) {
 			const { ctx: t } = this._processInputParams(e);
 			let a = t.data;
-			return t.parsedType === _.undefined && (a = this._def.defaultValue()), this._def.innerType._parse({
+			return t.parsedType === y.undefined && (a = this._def.defaultValue()), this._def.innerType._parse({
 				data: a,
 				path: t.path,
 				parent: t
@@ -2699,9 +2699,9 @@
 				path: a.path,
 				parent: { ...a }
 			});
-			return Se(r) ? r.then((i) => ({
+			return Se(r) ? r.then((s) => ({
 				status: "valid",
-				value: i.status === "valid" ? i.value : this._def.catchValue({
+				value: s.status === "valid" ? s.value : this._def.catchValue({
 					get error() {
 						return new Z(a.common.issues);
 					},
@@ -2729,11 +2729,11 @@
 	});
 	var ut = class extends k {
 		_parse(e) {
-			if (this._getType(e) !== _.nan) {
+			if (this._getType(e) !== y.nan) {
 				const t = this._getOrReturnCtx(e);
-				return y(t, {
+				return _(t, {
 					code: m.invalid_type,
-					expected: _.nan,
+					expected: y.nan,
 					received: t.parsedType
 				}), x;
 			}
@@ -2759,7 +2759,7 @@
 		unwrap() {
 			return this._def.type;
 		}
-	}, da = class Ud extends k {
+	}, da = class Fd extends k {
 		_parse(t) {
 			const { status: a, ctx: r } = this._processInputParams(t);
 			if (r.common.async) return (async () => {
@@ -2775,23 +2775,23 @@
 				});
 			})();
 			{
-				const i = this._def.in._parseSync({
+				const s = this._def.in._parseSync({
 					data: r.data,
 					path: r.path,
 					parent: r
 				});
-				return i.status === "aborted" ? x : i.status === "dirty" ? (a.dirty(), {
+				return s.status === "aborted" ? x : s.status === "dirty" ? (a.dirty(), {
 					status: "dirty",
-					value: i.value
+					value: s.value
 				}) : this._def.out._parseSync({
-					data: i.value,
+					data: s.value,
 					path: r.path,
 					parent: r
 				});
 			}
 		}
 		static create(t, a) {
-			return new Ud({
+			return new Fd({
 				in: t,
 				out: a,
 				typeName: T.ZodPipeline
@@ -2816,7 +2816,7 @@
 	(function(e) {
 		e.ZodString = "ZodString", e.ZodNumber = "ZodNumber", e.ZodNaN = "ZodNaN", e.ZodBigInt = "ZodBigInt", e.ZodBoolean = "ZodBoolean", e.ZodDate = "ZodDate", e.ZodSymbol = "ZodSymbol", e.ZodUndefined = "ZodUndefined", e.ZodNull = "ZodNull", e.ZodAny = "ZodAny", e.ZodUnknown = "ZodUnknown", e.ZodNever = "ZodNever", e.ZodVoid = "ZodVoid", e.ZodArray = "ZodArray", e.ZodObject = "ZodObject", e.ZodUnion = "ZodUnion", e.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", e.ZodIntersection = "ZodIntersection", e.ZodTuple = "ZodTuple", e.ZodRecord = "ZodRecord", e.ZodMap = "ZodMap", e.ZodSet = "ZodSet", e.ZodFunction = "ZodFunction", e.ZodLazy = "ZodLazy", e.ZodLiteral = "ZodLiteral", e.ZodEnum = "ZodEnum", e.ZodEffects = "ZodEffects", e.ZodNativeEnum = "ZodNativeEnum", e.ZodOptional = "ZodOptional", e.ZodNullable = "ZodNullable", e.ZodDefault = "ZodDefault", e.ZodCatch = "ZodCatch", e.ZodPromise = "ZodPromise", e.ZodBranded = "ZodBranded", e.ZodPipeline = "ZodPipeline", e.ZodReadonly = "ZodReadonly";
 	})(T || (T = {}));
-	const s = xe.create, d = tt.create;
+	const i = xe.create, d = tt.create;
 	ut.create;
 	at.create;
 	const S = rt.create;
@@ -2829,12 +2829,12 @@
 	ot.create;
 	const g = ne.create, n = B.create;
 	B.strictCreate;
-	const Q = ke.create, G = bl.create;
+	const Q = ke.create, G = wl.create;
 	Re.create;
-	const mt = Y.create, me = wl.create;
+	const mt = Y.create, me = gl.create;
 	dt.create;
 	lt.create;
-	gl.create;
+	vl.create;
 	Ce.create;
 	const v = Ie.create, b = Pe.create;
 	Ee.create;
@@ -2845,163 +2845,163 @@
 	z.createWithPreprocess;
 	da.create;
 	const ua = n({
-		id: s(),
-		description: s()
-	}), vl = n({
+		id: i(),
+		description: i()
+	}), Sl = n({
 		browser: g(ua).optional(),
 		tab: g(ua).optional()
-	}), Sl = b([
+	}), xl = b([
 		"iab",
 		"extension",
 		"cdp",
 		"mcpapps"
 	]), ha = n({
-		family: s().trim().min(1).optional(),
-		id: s(),
-		name: s(),
-		type: Sl,
-		profileName: s().optional(),
+		family: i().trim().min(1).optional(),
+		id: i(),
+		name: i(),
+		type: xl,
+		profileName: i().optional(),
 		metadata: n({
-			extensionInstanceId: s().optional(),
-			codexSessionId: s().optional()
+			extensionInstanceId: i().optional(),
+			codexSessionId: i().optional()
 		}).optional()
 	}), pt = ha.extend({
 		apiSupportOverrides: me(S()).optional(),
-		capabilities: vl
+		capabilities: Sl
 	});
-	var Tl = u({
+	var $l = u({
 		PayloadSchema: () => ma,
-		ResultSchema: () => $l,
+		ResultSchema: () => kl,
 		commandType: () => pa,
 		create: () => fa
 	});
-	const ma = n({}), $l = g(ha), pa = "list_browsers";
+	const ma = n({}), kl = g(ha), pa = "list_browsers";
 	function fa(e = {}) {
 		return new h(pa, ma, e);
 	}
-	var kl = u({
-		PayloadSchema: () => ya,
-		ResultSchema: () => Rl,
-		commandType: () => _a,
+	var Rl = u({
+		PayloadSchema: () => _a,
+		ResultSchema: () => Cl,
+		commandType: () => ya,
 		create: () => ba
 	});
-	const ya = n({ id: s() }), Rl = pt, _a = "get_browser";
+	const _a = n({ id: i() }), Cl = pt, ya = "get_browser";
 	function ba(e) {
-		return new h(_a, ya, e);
+		return new h(ya, _a, e);
 	}
-	var Cl = u({
+	var Il = u({
 		PayloadSchema: () => wa,
-		ResultSchema: () => Il,
+		ResultSchema: () => Pl,
 		commandType: () => ga,
 		create: () => va
 	});
-	const wa = n({}), Il = pt, ga = "get_default_browser";
+	const wa = n({}), Pl = pt, ga = "get_default_browser";
 	function va(e = {}) {
 		return new h(ga, wa, e);
 	}
-	var Pl = u({
+	var El = u({
 		PayloadSchema: () => Sa,
-		ResultSchema: () => El,
+		ResultSchema: () => Al,
 		commandType: () => xa,
 		create: () => Ta
 	});
-	const Sa = n({ name: s() }), El = s(), xa = "get_documentation";
+	const Sa = n({ name: i() }), Al = i(), xa = "get_documentation";
 	function Ta(e) {
 		return new h(xa, Sa, e);
 	}
-	var Al = u({
+	var Ol = u({
 		PayloadSchema: () => $a,
-		ResultSchema: () => Ol,
+		ResultSchema: () => Ml,
 		commandType: () => ka,
 		create: () => Ra
 	});
-	const $a = n({ browser_id: s() }), Ol = s(), ka = "get_browser_documentation";
+	const $a = n({ browser_id: i() }), Ml = i(), ka = "get_browser_documentation";
 	function Ra(e) {
 		return new h(ka, $a, e);
 	}
-	var Ml = u({
+	var Nl = u({
 		PayloadSchema: () => Ca,
-		ResultSchema: () => Nl,
+		ResultSchema: () => Dl,
 		commandType: () => Ia,
 		create: () => Pa
 	});
-	const Ca = n({ url: s().url() }), Nl = pt, Ia = "get_browser_for_url";
+	const Ca = n({ url: i().url() }), Dl = pt, Ia = "get_browser_for_url";
 	function Pa(e) {
 		return new h(Ia, Ca, e);
 	}
-	var Dl = u({
+	var Bl = u({
 		PayloadSchema: () => Na,
-		ResultSchema: () => Bl,
+		ResultSchema: () => jl,
 		WindowSelectionSchema: () => Oa,
 		commandType: () => Da,
 		create: () => Ba
 	});
 	const Ea = n({
 		newWindow: v(!0),
-		windowName: s().trim().min(1).max(80)
-	}), Aa = n({ windowId: s().min(1) }), Oa = Q([Ea.strict(), Aa.strict()]).optional(), Ma = { browser_id: s() }, Na = G("newWindow", [Ea.extend({
+		windowName: i().trim().min(1).max(80)
+	}), Aa = n({ windowId: i().min(1) }), Oa = Q([Ea.strict(), Aa.strict()]).optional(), Ma = { browser_id: i() }, Na = G("newWindow", [Ea.extend({
 		...Ma,
 		windowId: ht()
 	}), Aa.partial().extend({
 		...Ma,
 		newWindow: ht(),
 		windowName: ht()
-	})]), Bl = n({
-		id: s(),
-		windowId: s().optional()
+	})]), jl = n({
+		id: i(),
+		windowId: i().optional()
 	}), Da = "create_tab";
 	function Ba(e) {
 		return new h(Da, Na, e);
 	}
-	var jl = u({
+	var Ll = u({
 		PayloadSchema: () => ja,
-		ResultSchema: () => Ll,
+		ResultSchema: () => ql,
 		commandType: () => La,
 		create: () => ft
 	});
 	const ja = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Ll = n({
-		id: s(),
-		title: s().optional(),
-		url: s().optional()
+		browser_id: i(),
+		tab_id: i()
+	}), ql = n({
+		id: i(),
+		title: i().optional(),
+		url: i().optional()
 	}), La = "get_tab";
 	function ft(e) {
 		return new h(La, ja, e);
 	}
-	var ql = u({
+	var Zl = u({
 		PayloadSchema: () => qa,
-		ResultSchema: () => Zl,
+		ResultSchema: () => Ul,
 		commandType: () => Za,
 		create: () => Ua
 	});
 	const qa = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Zl = n({}), Za = "close_tab";
+		browser_id: i(),
+		tab_id: i()
+	}), Ul = n({}), Za = "close_tab";
 	function Ua(e) {
 		return new h(Za, qa, e);
 	}
-	var Ul = u({
+	var Fl = u({
 		MarkTabStatusSchema: () => Fa,
 		PayloadSchema: () => Va,
-		ResultSchema: () => Fl,
+		ResultSchema: () => Vl,
 		commandType: () => Wa,
 		create: () => za
 	});
 	const Fa = b(["handoff", "deliverable"]), Va = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		status: Fa
-	}), Fl = n({}), Wa = "mark_tab";
+	}), Vl = n({}), Wa = "mark_tab";
 	function za(e) {
 		return new h(Wa, Va, e);
 	}
-	var Vl = u({
+	var Wl = u({
 		PayloadSchema: () => Ja,
 		ReasonSchema: () => Ga,
-		ResultSchema: () => Wl,
+		ResultSchema: () => zl,
 		commandType: () => Ha,
 		create: () => Ka
 	});
@@ -3011,30 +3011,31 @@
 		"user_requested",
 		"other"
 	]), Ja = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		reason: Ga.optional()
-	}), Wl = n({
-		providerTabId: s().optional(),
-		browserWindowId: s().min(1).optional(),
+	}), zl = n({
+		providerTabId: i().optional(),
+		browserWindowId: i().min(1).optional(),
+		openerWindowId: i().min(1).optional(),
 		handoffAtMs: d().int().positive().optional()
 	});
 	function Ka(e) {
 		return new h(Ha, Ja, e);
 	}
-	const yt = G("kind", [n({
+	const _t = G("kind", [n({
 		kind: v("ax"),
-		snapshotId: s().min(1),
+		snapshotId: i().min(1),
 		elementIndex: d().int().nonnegative()
 	}), n({
 		kind: v("dom"),
-		snapshotId: s().min(1),
-		ref: s().min(1)
+		snapshotId: i().min(1),
+		ref: i().min(1)
 	})]), pe = n({
 		evidence: b(["siwc_marker_detected", "chatgpt_button_detected"]),
-		label: s().optional(),
+		label: i().optional(),
 		visibility: b(["rendered", "hidden"]),
-		target: yt
+		target: _t
 	}), Ne = G("status", [
 		n({
 			status: v("possible_matches"),
@@ -3048,40 +3049,43 @@
 			status: v("unavailable"),
 			reason: b(["page_changed", "observation_unavailable"])
 		})
-	]), Ya = n({ target: yt.optional() }), De = s().min(1).max(128).refine((e) => !/[^A-Za-z0-9_-]/.test(e)).optional(), zl = n({
+	]), Ya = n({ target: _t.optional() }), De = i().min(1).max(128).refine((e) => !/[^A-Za-z0-9_-]/.test(e)).optional(), Hl = n({
 		code: De,
 		recovery: b([
 			"retry",
 			"restart_sign_in",
 			"stop"
 		]),
-		message: s(),
+		message: i(),
 		request_id: De,
 		retryAtMs: d().int().nonnegative().safe().optional()
 	});
-	var Hl = u({
+	var Gl = u({
 		PayloadSchema: () => Qa,
-		ResultSchema: () => Gl,
+		ResultSchema: () => Jl,
 		commandType: () => Xa,
 		create: () => er
 	});
 	const Xa = "tab_siwc_authenticate", Qa = Ya.extend({
-		browser_id: s(),
-		tab_id: s()
-	}), Gl = G("status", [
+		browser_id: i(),
+		tab_id: i()
+	}), Jl = G("status", [
 		n({
 			status: v("initiated"),
-			authOrigin: s().url()
+			authOrigin: i().url()
 		}),
 		n({
 			status: v("reauthentication_required"),
-			message: s(),
+			message: i(),
 			request_id: De
+		}),
+		n({
+			status: v("target_unavailable"),
+			reason: b(["eligibility_timeout", "eligibility_http_error"]).optional()
 		}),
 		n({ status: b([
 			"unsupported",
 			"no_actionable_button",
-			"target_unavailable",
 			"page_changed",
 			"account_unavailable",
 			"account_changed",
@@ -3093,7 +3097,7 @@
 		]) }),
 		n({
 			status: v("grant_failed"),
-			error: zl.optional()
+			error: Hl.optional()
 		}),
 		n({
 			status: v("multiple_actionable_buttons"),
@@ -3103,37 +3107,37 @@
 	function er(e) {
 		return new h(Xa, Qa, e);
 	}
-	var Jl = u({
+	var Kl = u({
 		PayloadSchema: () => tr,
-		ResultSchema: () => Kl,
+		ResultSchema: () => Yl,
 		commandType: () => ar,
 		create: () => rr
 	});
 	const tr = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Kl = Ne, ar = "tab_siwc_detect";
+		browser_id: i(),
+		tab_id: i()
+	}), Yl = Ne, ar = "tab_siwc_detect";
 	function rr(e) {
 		return new h(ar, tr, e);
 	}
-	var Yl = u({
+	var Xl = u({
 		PayloadSchema: () => ir,
-		ResultSchema: () => Xl,
+		ResultSchema: () => Ql,
 		commandType: () => sr,
 		create: () => nr
 	});
 	const sr = "tab_siwc_inspect_outcome", ir = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Xl = G("status", [
+		browser_id: i(),
+		tab_id: i()
+	}), Ql = G("status", [
 		n({ status: b(["pending", "unknown"]) }),
 		n({
 			status: v("auth_page_ready"),
-			tabId: s()
+			tabId: i()
 		}),
 		n({
 			status: v("auth_error"),
-			tabId: s(),
+			tabId: i(),
 			httpStatus: d().int().min(400).max(599),
 			action: b([
 				"restart_sign_in",
@@ -3141,7 +3145,7 @@
 				"stop",
 				"handoff"
 			]),
-			message: s().optional(),
+			message: i().optional(),
 			request_id: De,
 			retryAtMs: d().int().nonnegative().safe().optional()
 		})
@@ -3149,67 +3153,67 @@
 	function nr(e) {
 		return new h(sr, ir, e);
 	}
-	var Ql = u({
+	var eu = u({
 		PayloadSchema: () => or,
-		ResultSchema: () => eu,
+		ResultSchema: () => tu,
 		commandType: () => cr,
-		create: () => tu
+		create: () => au
 	});
-	const or = n({ browser_id: s() }), eu = n({ display_truncate_max_chars: d().int().positive().optional() }), cr = "runtime_config";
-	function tu(e) {
+	const or = n({ browser_id: i() }), tu = n({ display_truncate_max_chars: d().int().positive().optional() }), cr = "runtime_config";
+	function au(e) {
 		return new h(cr, or, e);
 	}
-	var au = u({
+	var ru = u({
 		PayloadSchema: () => dr,
-		ResultSchema: () => ru,
+		ResultSchema: () => su,
 		commandType: () => lr,
 		create: () => ur
 	});
 	const dr = n({
-		browser_id: s(),
-		name: s()
-	}), ru = n({}), lr = "name_session";
+		browser_id: i(),
+		name: i()
+	}), su = n({}), lr = "name_session";
 	function ur(e) {
 		return new h(lr, dr, e);
 	}
-	var su = u({
+	var iu = u({
 		PayloadSchema: () => hr,
-		ResultSchema: () => iu,
+		ResultSchema: () => nu,
 		commandType: () => mr,
 		create: () => pr
 	});
-	const hr = n({ browser_id: s() }), iu = n({ id: s().optional() }), mr = "selected_tab";
+	const hr = n({ browser_id: i() }), nu = n({ id: i().optional() }), mr = "selected_tab";
 	function pr(e) {
 		return new h(mr, hr, e);
 	}
-	var nu = u({
+	var ou = u({
 		PayloadSchema: () => fr,
-		ResultSchema: () => ou,
-		commandType: () => yr,
-		create: () => _r
+		ResultSchema: () => cu,
+		commandType: () => _r,
+		create: () => yr
 	});
-	const fr = n({ browser_id: s() }), ou = n({ tabs: g(n({
-		id: s(),
-		providerTabId: s().optional(),
-		url: s().optional(),
-		title: s().optional()
-	})) }), yr = "list_tabs";
-	function _r(e) {
-		return new h(yr, fr, e);
+	const fr = n({ browser_id: i() }), cu = n({ tabs: g(n({
+		id: i(),
+		providerTabId: i().optional(),
+		url: i().optional(),
+		title: i().optional()
+	})) }), _r = "list_tabs";
+	function yr(e) {
+		return new h(_r, fr, e);
 	}
-	var cu = u({
+	var du = u({
 		PayloadSchema: () => br,
-		ResultSchema: () => du,
+		ResultSchema: () => lu,
 		commandType: () => wr,
 		create: () => gr
 	});
-	const br = n({ browser_id: s() }), du = n({ windows: g(n({
-		id: s(),
-		name: s().optional(),
+	const br = n({ browser_id: i() }), lu = n({ windows: g(n({
+		id: i(),
+		name: i().optional(),
 		tabs: g(n({
-			id: s().optional(),
-			title: s().optional(),
-			url: s().optional(),
+			id: i().optional(),
+			title: i().optional(),
+			url: i().optional(),
 			active: S(),
 			claimStatus: b([
 				"unclaimed",
@@ -3221,10 +3225,10 @@
 	function gr(e) {
 		return new h(wr, br, e);
 	}
-	var lu = u({
+	var uu = u({
 		ContentTypeSchema: () => vr,
 		PayloadSchema: () => Sr,
-		ResultSchema: () => uu,
+		ResultSchema: () => hu,
 		commandType: () => xr,
 		create: () => Tr
 	});
@@ -3233,216 +3237,216 @@
 		"text",
 		"domSnapshot"
 	]), Sr = n({
-		browser_id: s(),
-		urls: g(s()),
+		browser_id: i(),
+		urls: g(i()),
 		content_type: vr,
 		timeout_ms: d().int().positive().optional()
-	}), uu = n({ results: g(n({
-		url: s(),
-		title: s().nullable(),
-		content: s().nullable()
+	}), hu = n({ results: g(n({
+		url: i(),
+		title: i().nullable(),
+		content: i().nullable()
 	})) }), xr = "tabs_content";
 	function Tr(e) {
 		return new h(xr, Sr, e);
 	}
-	const hu = n({
+	const mu = n({
 		readOnlyHint: S().optional(),
 		untrustedContentHint: S().optional(),
 		consequentialHint: S().optional()
-	}), mu = n({
-		name: s(),
-		call_name: s(),
-		registration_id: s(),
-		title: s().optional(),
-		description: s().optional(),
+	}), pu = n({
+		name: i(),
+		call_name: i(),
+		registration_id: i(),
+		title: i().optional(),
+		description: i().optional(),
 		input_schema: F(),
-		annotations: hu.optional(),
-		origin: s().optional(),
-		pageUrl: s().optional()
+		annotations: mu.optional(),
+		origin: i().optional(),
+		pageUrl: i().optional()
 	});
-	var pu = u({
+	var fu = u({
 		PayloadSchema: () => $r,
 		ResultSchema: () => kr,
 		commandType: () => Rr,
 		create: () => Cr
 	});
 	const $r = n({
-		browser_id: s(),
-		tab_id: s()
-	}), kr = n({ tools: g(mu) }), Rr = "webmcp_list_tools";
+		browser_id: i(),
+		tab_id: i()
+	}), kr = n({ tools: g(pu) }), Rr = "webmcp_list_tools";
 	function Cr(e) {
 		return new h(Rr, $r, e);
 	}
-	var fu = u({
+	var _u = u({
 		PayloadSchema: () => Ir,
 		ResultSchema: () => yu,
 		commandType: () => Pr,
 		create: () => Er
 	});
 	const Ir = n({
-		browser_id: s(),
-		tab_id: s(),
-		tool_name: s(),
-		tool_description: s().optional(),
-		tool_origin: s().optional(),
-		tool_title: s().optional(),
-		registration_id: s(),
+		browser_id: i(),
+		tab_id: i(),
+		tool_name: i(),
+		tool_description: i().optional(),
+		tool_origin: i().optional(),
+		tool_title: i().optional(),
+		registration_id: i(),
 		input: F(),
 		timeout_ms: d().int().positive().optional()
 	}), yu = n({ result: F() }), Pr = "webmcp_invoke_tool";
 	function Er(e) {
 		return new h(Pr, Ir, e);
 	}
-	var _u = u({
+	var bu = u({
 		PayloadSchema: () => Ar,
-		ResultSchema: () => bu,
+		ResultSchema: () => wu,
 		commandType: () => Or,
 		create: () => Mr
 	});
 	const Ar = n({
-		browser_id: s(),
-		tab_id: s(),
-		url: s(),
+		browser_id: i(),
+		tab_id: i(),
+		url: i(),
 		prepare_accessibility: v(!0).optional()
-	}), bu = n({}), Or = "navigate_tab_url";
+	}), wu = n({}), Or = "navigate_tab_url";
 	function Mr(e) {
 		return new h(Or, Ar, e);
 	}
-	var wu = u({
+	var gu = u({
 		PayloadSchema: () => Nr,
-		ResultSchema: () => gu,
+		ResultSchema: () => vu,
 		commandType: () => Dr,
-		create: () => _t
+		create: () => yt
 	});
 	const Nr = n({
-		browser_id: s(),
-		tab_id: s()
-	}), gu = n({}), Dr = "navigate_tab_back";
-	function _t(e) {
+		browser_id: i(),
+		tab_id: i()
+	}), vu = n({}), Dr = "navigate_tab_back";
+	function yt(e) {
 		return new h(Dr, Nr, e);
 	}
-	var vu = u({
+	var Su = u({
 		PayloadSchema: () => Br,
-		ResultSchema: () => Su,
+		ResultSchema: () => xu,
 		commandType: () => jr,
 		create: () => bt
 	});
 	const Br = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Su = n({}), jr = "navigate_tab_forward";
+		browser_id: i(),
+		tab_id: i()
+	}), xu = n({}), jr = "navigate_tab_forward";
 	function bt(e) {
 		return new h(jr, Br, e);
 	}
-	var xu = u({
+	var Tu = u({
 		PayloadSchema: () => Lr,
-		ResultSchema: () => Tu,
+		ResultSchema: () => $u,
 		commandType: () => qr,
 		create: () => Zr
 	});
 	const Lr = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Tu = n({}), qr = "navigate_tab_reload";
+		browser_id: i(),
+		tab_id: i()
+	}), $u = n({}), qr = "navigate_tab_reload";
 	function Zr(e) {
 		return new h(qr, Lr, e);
 	}
-	var $u = u({
+	var ku = u({
 		PayloadSchema: () => Ur,
-		ResultSchema: () => ku,
+		ResultSchema: () => Ru,
 		commandType: () => Fr,
 		create: () => Vr
 	});
 	const Ur = n({
-		browser_id: s(),
-		tab_id: s()
-	}), ku = n({
-		id: s(),
-		title: s().optional(),
-		url: s().optional()
+		browser_id: i(),
+		tab_id: i()
+	}), Ru = n({
+		id: i(),
+		title: i().optional(),
+		url: i().optional()
 	}), Fr = "browser_user_claim_tab";
 	function Vr(e) {
 		return new h(Fr, Ur, e);
 	}
-	var Ru = u({
+	var Cu = u({
 		PayloadSchema: () => Wr,
 		ResultSchema: () => zr,
 		commandType: () => Hr,
 		create: () => Gr
 	});
 	const Wr = n({
-		browser_id: s(),
-		tab_id: s().optional()
+		browser_id: i(),
+		tab_id: i().optional()
 	}), zr = G("kind", [
 		n({
 			kind: v("library_file"),
-			libraryFileId: s().min(1),
-			fileId: s().min(1),
-			fileName: s(),
-			mimeType: s(),
-			title: s(),
-			url: s()
+			libraryFileId: i().min(1),
+			fileId: i().min(1),
+			fileName: i(),
+			mimeType: i(),
+			title: i(),
+			url: i()
 		}),
 		n({
 			kind: v("text"),
-			text: s(),
-			title: s(),
+			text: i(),
+			title: i(),
 			truncated: S(),
-			url: s()
+			url: i()
 		}),
 		n({
-			dataBase64: s(),
-			fileName: s(),
+			dataBase64: i(),
+			fileName: i(),
 			kind: v("document"),
-			mimeType: s(),
-			title: s(),
-			url: s()
+			mimeType: i(),
+			title: i(),
+			url: i()
 		})
 	]), Hr = "browser_user_get_tab_context";
 	function Gr(e) {
 		return new h(Hr, Wr, e);
 	}
-	var Cu = u({
+	var Iu = u({
 		PayloadSchema: () => Jr,
-		ResultSchema: () => Iu,
+		ResultSchema: () => Pu,
 		commandType: () => Kr,
 		create: () => Yr
 	});
-	const Jr = n({ browser_id: s() }), Iu = n({ tabs: g(n({
-		id: s(),
-		providerTabId: s().optional(),
-		title: s().optional(),
-		url: s().optional(),
-		lastOpened: s().optional(),
-		tabGroup: s().optional()
+	const Jr = n({ browser_id: i() }), Pu = n({ tabs: g(n({
+		id: i(),
+		providerTabId: i().optional(),
+		title: i().optional(),
+		url: i().optional(),
+		lastOpened: i().optional(),
+		tabGroup: i().optional()
 	})) }), Kr = "browser_user_open_tabs";
 	function Yr(e) {
 		return new h(Kr, Jr, e);
 	}
-	var Pu = u({
+	var Eu = u({
 		PayloadSchema: () => Xr,
-		ResultSchema: () => Eu,
+		ResultSchema: () => Au,
 		commandType: () => Qr,
 		create: () => es
 	});
 	const Xr = n({
-		browser_id: s(),
-		queries: g(s()).min(1).optional(),
+		browser_id: i(),
+		queries: g(i()).min(1).optional(),
 		limit: d().int().positive().optional(),
-		from: s().optional(),
-		to: s().optional()
-	}), Eu = n({ items: g(n({
-		url: s(),
-		title: s().optional(),
-		dateVisited: s()
+		from: i().optional(),
+		to: i().optional()
+	}), Au = n({ items: g(n({
+		url: i(),
+		title: i().optional(),
+		dateVisited: i()
 	})) }), Qr = "browser_user_history";
 	function es(e) {
 		return new h(Qr, Xr, e);
 	}
-	var Au = u({
+	var Ou = u({
 		LogLevelSchema: () => Be,
 		PayloadSchema: () => ts,
-		ResultSchema: () => Ou,
+		ResultSchema: () => Mu,
 		commandType: () => as,
 		create: () => rs
 	});
@@ -3453,25 +3457,25 @@
 		"warn",
 		"error"
 	]), ts = n({
-		browser_id: s(),
-		tab_id: s(),
-		filter: s().optional(),
+		browser_id: i(),
+		tab_id: i(),
+		filter: i().optional(),
 		levels: g(Be).optional(),
 		limit: d().int().positive().optional()
-	}), Ou = n({ logs: g(n({
+	}), Mu = n({ logs: g(n({
 		level: Be,
-		message: s(),
-		timestamp: s(),
-		url: s().optional()
+		message: i(),
+		timestamp: i(),
+		url: i().optional()
 	})) }), as = "tab_dev_logs";
 	function rs(e) {
 		return new h(as, ts, e);
 	}
-	var Mu = u({
+	var Nu = u({
 		JsDialogTypeSchema: () => ss,
 		PayloadSchema: () => ns,
 		ResultDialogSchema: () => is,
-		ResultSchema: () => Nu,
+		ResultSchema: () => Du,
 		commandType: () => os,
 		create: () => cs
 	});
@@ -3481,50 +3485,50 @@
 		"confirm",
 		"prompt"
 	]), is = n({
-		id: s(),
+		id: i(),
 		type: ss
 	}), ns = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Nu = n({ dialog: is.nullable() }), os = "tab_get_js_dialog";
+		browser_id: i(),
+		tab_id: i()
+	}), Du = n({ dialog: is.nullable() }), os = "tab_get_js_dialog";
 	function cs(e) {
 		return new h(os, ns, e);
 	}
-	var Du = u({
+	var Bu = u({
 		PayloadSchema: () => ds,
-		ResultSchema: () => Bu,
+		ResultSchema: () => ju,
 		commandType: () => ls,
 		create: () => je
 	});
 	const ds = n({
 		action: b(["accept", "dismiss"]),
-		browser_id: s(),
-		dialog_id: s(),
-		prompt_text: s().optional(),
-		tab_id: s()
-	}), Bu = n({}), ls = "tab_handle_js_dialog";
+		browser_id: i(),
+		dialog_id: i(),
+		prompt_text: i().optional(),
+		tab_id: i()
+	}), ju = n({}), ls = "tab_handle_js_dialog";
 	function je(e) {
 		return new h(ls, ds, e);
 	}
-	var ju = u({
+	var Lu = u({
 		PayloadSchema: () => us,
-		ResultSchema: () => Lu,
+		ResultSchema: () => qu,
 		commandType: () => hs,
 		create: () => ms
 	});
 	const us = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Lu = n({ path: s() }), hs = "tab_content_export";
+		browser_id: i(),
+		tab_id: i()
+	}), qu = n({ path: i() }), hs = "tab_content_export";
 	function ms(e) {
 		return new h(hs, us, e);
 	}
-	var qu = u({
+	var Zu = u({
 		GSuiteExportTypeSchema: () => ps,
 		PayloadSchema: () => fs,
-		ResultSchema: () => Zu,
-		commandType: () => ys,
-		create: () => _s
+		ResultSchema: () => Uu,
+		commandType: () => _s,
+		create: () => ys
 	});
 	const ps = b([
 		"pdf",
@@ -3534,71 +3538,71 @@
 		"docx",
 		"pptx"
 	]), fs = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		format: ps
-	}), Zu = n({ path: s() }), ys = "tab_content_export_gsuite";
-	function _s(e) {
-		return new h(ys, fs, e);
+	}), Uu = n({ path: i() }), _s = "tab_content_export_gsuite";
+	function ys(e) {
+		return new h(_s, fs, e);
 	}
-	var Uu = u({
+	var Fu = u({
 		PayloadSchema: () => bs,
-		ResultSchema: () => Fu,
+		ResultSchema: () => Vu,
 		commandType: () => ws,
 		create: () => gs
 	});
 	const bs = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Fu = Q([
-		n({ path: s() }),
+		browser_id: i(),
+		tab_id: i()
+	}), Vu = Q([
+		n({ path: i() }),
 		n({ status: v("ad_playing") }),
 		n({
 			status: v("login_required"),
-			message: s()
+			message: i()
 		})
 	]), ws = "tab_content_export_youtube_transcript";
 	function gs(e) {
 		return new h(ws, bs, e);
 	}
-	var Vu = u({
+	var Wu = u({
 		PayloadSchema: () => vs,
-		ResultSchema: () => Wu,
+		ResultSchema: () => zu,
 		commandType: () => Ss,
 		create: () => xs
 	});
 	const vs = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Wu = n({ text: s() }), Ss = "tab_clipboard_read_text";
+		browser_id: i(),
+		tab_id: i()
+	}), zu = n({ text: i() }), Ss = "tab_clipboard_read_text";
 	function xs(e) {
 		return new h(Ss, vs, e);
 	}
-	var zu = u({
+	var Hu = u({
 		PayloadSchema: () => Ts,
-		ResultSchema: () => Hu,
+		ResultSchema: () => Gu,
 		commandType: () => $s,
 		create: () => ks
 	});
 	const Ts = n({
-		browser_id: s(),
-		tab_id: s(),
-		text: s()
-	}), Hu = n({}), $s = "tab_clipboard_write_text";
+		browser_id: i(),
+		tab_id: i(),
+		text: i()
+	}), Gu = n({}), $s = "tab_clipboard_write_text";
 	function ks(e) {
 		return new h($s, Ts, e);
 	}
-	var Gu = u({
+	var Ju = u({
 		PayloadSchema: () => Rs,
-		ResultSchema: () => Yu,
+		ResultSchema: () => Xu,
 		commandType: () => Cs,
 		create: () => Is
 	});
-	const Ku = n({
+	const Yu = n({
 		entries: g(n({
-			mime_type: s(),
-			text: s().optional(),
-			base64: s().optional()
+			mime_type: i(),
+			text: i().optional(),
+			base64: i().optional()
 		}).superRefine((e, t) => {
 			e.text !== void 0 == (e.base64 !== void 0) && t.addIssue({
 				code: m.custom,
@@ -3611,23 +3615,23 @@
 			"attachment"
 		]).optional()
 	}), Rs = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Yu = n({ items: g(Ku) }), Cs = "tab_clipboard_read";
+		browser_id: i(),
+		tab_id: i()
+	}), Xu = n({ items: g(Yu) }), Cs = "tab_clipboard_read";
 	function Is(e) {
 		return new h(Cs, Rs, e);
 	}
-	var Xu = u({
+	var Qu = u({
 		PayloadSchema: () => Ps,
-		ResultSchema: () => th,
+		ResultSchema: () => ah,
 		commandType: () => Es,
 		create: () => As
 	});
-	const eh = n({
+	const th = n({
 		entries: g(n({
-			mime_type: s(),
-			text: s().optional(),
-			base64: s().optional()
+			mime_type: i(),
+			text: i().optional(),
+			base64: i().optional()
 		}).superRefine((e, t) => {
 			e.text !== void 0 == (e.base64 !== void 0) && t.addIssue({
 				code: m.custom,
@@ -3640,60 +3644,60 @@
 			"attachment"
 		]).optional()
 	}), Ps = n({
-		browser_id: s(),
-		tab_id: s(),
-		items: g(eh)
-	}), th = n({}), Es = "tab_clipboard_write";
+		browser_id: i(),
+		tab_id: i(),
+		items: g(th)
+	}), ah = n({}), Es = "tab_clipboard_write";
 	function As(e) {
 		return new h(Es, Ps, e);
 	}
-	var ah = u({
+	var rh = u({
 		PayloadSchema: () => Os,
-		ResultSchema: () => rh,
+		ResultSchema: () => sh,
 		commandType: () => Ms,
 		create: () => Ns
 	});
 	const Os = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		fullPage: S().optional(),
 		cropX: d().optional(),
 		cropY: d().optional(),
 		cropWidth: d().optional(),
 		cropHeight: d().optional()
-	}), rh = n({ data: s() }), Ms = "tab_screenshot";
+	}), sh = n({ data: i() }), Ms = "tab_screenshot";
 	function Ns(e) {
 		return new h(Ms, Os, e);
 	}
-	var sh = u({
+	var ih = u({
 		PayloadSchema: () => Ds,
-		ResultSchema: () => ih,
+		ResultSchema: () => nh,
 		commandType: () => Bs,
 		create: () => js
 	});
 	const Ds = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		content: b([
 			"axState",
 			"screenshot",
 			"axStateAndScreenshot"
 		]),
 		disable_diffing: S().optional()
-	}), ih = n({
-		state: s().optional(),
-		data: s().optional(),
-		screenshot_unavailable: s().optional(),
-		snapshotId: s().optional(),
+	}), nh = n({
+		state: i().optional(),
+		data: i().optional(),
+		screenshot_unavailable: i().optional(),
+		snapshotId: i().optional(),
 		siwc: Ne.optional()
 	}), Bs = "tab_ax_get_state";
 	function js(e) {
 		return new h(Bs, Ds, e);
 	}
-	var nh = u({
+	var oh = u({
 		ActionSchema: () => Ls,
 		PayloadSchema: () => qs,
-		ResultSchema: () => oh,
+		ResultSchema: () => ch,
 		commandType: () => Zs,
 		create: () => Us
 	});
@@ -3701,7 +3705,7 @@
 		n({
 			kind: v("paste"),
 			element_index: ee.nullable(),
-			text: s(),
+			text: i(),
 			format: b([
 				"text",
 				"md",
@@ -3720,7 +3724,7 @@
 				"m"
 			]).optional(),
 			click_count: d().int().positive().optional(),
-			key: s().optional(),
+			key: i().optional(),
 			duration: d().finite().min(0).max(30).optional()
 		}),
 		n({
@@ -3735,12 +3739,12 @@
 		n({
 			kind: v("perform_secondary_action"),
 			element_index: ee,
-			action: s()
+			action: i()
 		}),
 		n({
 			kind: v("press_key"),
 			element_index: ee.nullable(),
-			key: s(),
+			key: i(),
 			duration: d().finite().min(0).max(30).optional()
 		}),
 		n({
@@ -3761,9 +3765,9 @@
 		n({
 			kind: v("select_text"),
 			element_index: ee,
-			text: s(),
-			prefix: s().optional(),
-			suffix: s().optional(),
+			text: i(),
+			prefix: i().optional(),
+			suffix: i().optional(),
 			selection_type: b([
 				"text",
 				"cursor_before",
@@ -3773,283 +3777,283 @@
 		n({
 			kind: v("set_value"),
 			element_index: ee,
-			value: s()
+			value: i()
 		}),
 		n({
 			kind: v("type_text"),
 			element_index: ee.nullable(),
-			text: s()
+			text: i()
 		})
 	]), qs = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		action: Ls
-	}), oh = n({}), Zs = "tab_ax_action";
+	}), ch = n({}), Zs = "tab_ax_action";
 	function Us(e) {
 		return new h(Zs, qs, e);
 	}
-	var ch = u({
+	var dh = u({
 		PayloadSchema: () => Fs,
-		ResultSchema: () => dh,
+		ResultSchema: () => lh,
 		commandType: () => Vs,
 		create: () => Le
 	});
 	const Fs = n({
-		browser_id: s(),
-		selector: s().optional(),
+		browser_id: i(),
+		selector: i().optional(),
 		selector_mode: v("all").optional(),
-		tab_id: s(),
-		script: s(),
+		tab_id: i(),
+		script: i(),
 		timeout_ms: d().int().positive().optional()
-	}), dh = n({ value: F().optional() }), Vs = "playwright_evaluate";
+	}), lh = n({ value: F().optional() }), Vs = "playwright_evaluate";
 	function Le(e) {
 		return new h(Vs, Fs, e);
 	}
-	var lh = u({
+	var uh = u({
 		PayloadSchema: () => Ws,
-		ResultSchema: () => uh,
+		ResultSchema: () => hh,
 		commandType: () => zs,
 		create: () => Hs
 	});
 	const Ws = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
 		button: d().optional(),
-		keys: g(s()).optional()
-	}), uh = n({}), zs = "cua_click";
+		keys: g(i()).optional()
+	}), hh = n({}), zs = "cua_click";
 	function Hs(e) {
 		return new h(zs, Ws, e);
 	}
-	var hh = u({
+	var mh = u({
 		PayloadSchema: () => Gs,
-		ResultSchema: () => mh,
+		ResultSchema: () => ph,
 		commandType: () => Js,
 		create: () => Ks
 	});
 	const Gs = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
 		timeout_ms: d().int().positive().optional()
-	}), mh = n({}), Js = "cua_download_media";
+	}), ph = n({}), Js = "cua_download_media";
 	function Ks(e) {
 		return new h(Js, Gs, e);
 	}
-	var ph = u({
+	var fh = u({
 		PayloadSchema: () => Ys,
-		ResultSchema: () => fh,
+		ResultSchema: () => _h,
 		commandType: () => Xs,
 		create: () => Qs
 	});
 	const Ys = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
-		keys: g(s()).optional()
-	}), fh = n({}), Xs = "cua_double_click";
+		keys: g(i()).optional()
+	}), _h = n({}), Xs = "cua_double_click";
 	function Qs(e) {
 		return new h(Xs, Ys, e);
 	}
 	var yh = u({
 		PayloadSchema: () => vt,
-		ResultSchema: () => _h,
+		ResultSchema: () => bh,
 		commandType: () => ei,
 		create: () => ti
 	});
 	const vt = n({
-		browser_id: s(),
-		tab_id: s(),
-		keys: g(s()),
+		browser_id: i(),
+		tab_id: i(),
+		keys: g(i()),
 		duration: d().finite().min(0).max(30).optional()
-	}), _h = n({}), ei = "cua_keypress";
+	}), bh = n({}), ei = "cua_keypress";
 	function ti(e) {
 		return new h(ei, vt, e);
 	}
-	var bh = u({
+	var wh = u({
 		PayloadSchema: () => ai,
-		ResultSchema: () => wh,
+		ResultSchema: () => gh,
 		commandType: () => ri,
 		create: () => si
 	});
 	const ai = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		path: g(n({
 			x: d(),
 			y: d()
 		})),
-		keys: g(s()).optional()
-	}), wh = n({}), ri = "cua_drag";
+		keys: g(i()).optional()
+	}), gh = n({}), ri = "cua_drag";
 	function si(e) {
 		return new h(ri, ai, e);
 	}
-	var gh = u({
+	var vh = u({
 		PayloadSchema: () => ii,
-		ResultSchema: () => vh,
+		ResultSchema: () => Sh,
 		commandType: () => ni,
 		create: () => oi
 	});
 	const ii = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
-		keys: g(s()).optional()
-	}), vh = n({}), ni = "cua_move";
+		keys: g(i()).optional()
+	}), Sh = n({}), ni = "cua_move";
 	function oi(e) {
 		return new h(ni, ii, e);
 	}
-	var Sh = u({
+	var xh = u({
 		PayloadSchema: () => ci,
-		ResultSchema: () => xh,
+		ResultSchema: () => Th,
 		commandType: () => di,
 		create: () => li
 	});
 	const ci = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
 		scroll_x: d(),
 		scroll_y: d(),
-		keys: g(s()).optional()
-	}), xh = n({}), di = "cua_scroll";
+		keys: g(i()).optional()
+	}), Th = n({}), di = "cua_scroll";
 	function li(e) {
 		return new h(di, ci, e);
 	}
-	var Th = u({
+	var $h = u({
 		PayloadSchema: () => ui,
-		ResultSchema: () => $h,
+		ResultSchema: () => kh,
 		commandType: () => hi,
 		create: () => mi
 	});
 	const ui = n({
-		browser_id: s(),
-		tab_id: s(),
-		text: s()
-	}), $h = n({}), hi = "cua_type";
+		browser_id: i(),
+		tab_id: i(),
+		text: i()
+	}), kh = n({}), hi = "cua_type";
 	function mi(e) {
 		return new h(hi, ui, e);
 	}
-	const ce = s({
+	const ce = i({
 		required_error: "node_id is required",
 		invalid_type_error: "node_id must be a string"
 	}).min(1, "node_id must not be empty");
-	var kh = u({
+	var Rh = u({
 		DomNodeIdSchema: () => ce,
 		PayloadSchema: () => pi,
-		ResultSchema: () => Rh,
+		ResultSchema: () => Ch,
 		commandType: () => fi,
-		create: () => yi
+		create: () => _i
 	});
 	const pi = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		node_id: ce
-	}), Rh = n({}), fi = "dom_cua_click";
-	function yi(e) {
+	}), Ch = n({}), fi = "dom_cua_click";
+	function _i(e) {
 		return new h(fi, pi, e);
 	}
-	var Ch = u({
-		PayloadSchema: () => _i,
-		ResultSchema: () => Ih,
+	var Ih = u({
+		PayloadSchema: () => yi,
+		ResultSchema: () => Ph,
 		commandType: () => bi,
 		create: () => wi
 	});
-	const _i = n({
-		browser_id: s(),
-		tab_id: s(),
+	const yi = n({
+		browser_id: i(),
+		tab_id: i(),
 		node_id: ce,
 		timeout_ms: d().int().positive().optional()
-	}), Ih = n({}), bi = "dom_cua_download_media";
+	}), Ph = n({}), bi = "dom_cua_download_media";
 	function wi(e) {
-		return new h(bi, _i, e);
+		return new h(bi, yi, e);
 	}
-	var Ph = u({
+	var Eh = u({
 		PayloadSchema: () => gi,
-		ResultSchema: () => Eh,
+		ResultSchema: () => Ah,
 		commandType: () => vi,
 		create: () => Si
 	});
 	const gi = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		node_id: ce
-	}), Eh = n({}), vi = "dom_cua_double_click";
+	}), Ah = n({}), vi = "dom_cua_double_click";
 	function Si(e) {
 		return new h(vi, gi, e);
 	}
-	var Ah = u({
+	var Oh = u({
 		PayloadSchema: () => xi,
-		ResultSchema: () => Oh,
+		ResultSchema: () => Mh,
 		commandType: () => Ti,
 		create: () => $i
 	});
 	const xi = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Oh = F(), Ti = "dom_cua_get_visible_dom";
+		browser_id: i(),
+		tab_id: i()
+	}), Mh = F(), Ti = "dom_cua_get_visible_dom";
 	function $i(e) {
 		return new h(Ti, xi, e);
 	}
-	var Mh = u({
+	var Nh = u({
 		PayloadSchema: () => ki,
-		ResultSchema: () => Nh,
+		ResultSchema: () => Dh,
 		commandType: () => Ri,
 		create: () => Ci
 	});
 	const ki = n({
-		browser_id: s(),
-		tab_id: s(),
-		keys: g(s())
-	}), Nh = n({}), Ri = "dom_cua_keypress";
+		browser_id: i(),
+		tab_id: i(),
+		keys: g(i())
+	}), Dh = n({}), Ri = "dom_cua_keypress";
 	function Ci(e) {
 		return new h(Ri, ki, e);
 	}
-	var Dh = u({
+	var Bh = u({
 		PayloadSchema: () => Ii,
-		ResultSchema: () => Bh,
+		ResultSchema: () => jh,
 		commandType: () => Pi,
 		create: () => Ei
 	});
 	const Ii = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		scroll_x: d(),
 		scroll_y: d(),
 		node_id: ce.optional()
-	}), Bh = n({}), Pi = "dom_cua_scroll";
+	}), jh = n({}), Pi = "dom_cua_scroll";
 	function Ei(e) {
 		return new h(Pi, Ii, e);
 	}
-	var jh = u({
+	var Lh = u({
 		PayloadSchema: () => Ai,
-		ResultSchema: () => Lh,
+		ResultSchema: () => qh,
 		commandType: () => Oi,
 		create: () => Mi
 	});
 	const Ai = n({
-		browser_id: s(),
-		tab_id: s(),
-		text: s()
-	}), Lh = n({}), Oi = "dom_cua_type";
+		browser_id: i(),
+		tab_id: i(),
+		text: i()
+	}), qh = n({}), Oi = "dom_cua_type";
 	function Mi(e) {
 		return new h(Oi, Ai, e);
 	}
-	var qh = u({
+	var Zh = u({
 		PayloadSchema: () => Ni,
-		ResultSchema: () => Zh,
+		ResultSchema: () => Uh,
 		commandType: () => Di,
 		create: () => Bi
 	});
 	const Ni = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		modifiers: g(b([
 			"Alt",
 			"Control",
@@ -4064,20 +4068,20 @@
 		]).optional(),
 		force: S().optional(),
 		timeout_ms: d().int().positive().optional()
-	}), Zh = n({}), Di = "playwright_locator_click";
+	}), Uh = n({}), Di = "playwright_locator_click";
 	function Bi(e) {
 		return new h(Di, Ni, e);
 	}
-	var Uh = u({
+	var Fh = u({
 		PayloadSchema: () => ji,
-		ResultSchema: () => Fh,
+		ResultSchema: () => Vh,
 		commandType: () => Li,
 		create: () => qi
 	});
 	const ji = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		modifiers: g(b([
 			"Alt",
 			"Control",
@@ -4092,84 +4096,84 @@
 		]).optional(),
 		force: S().optional(),
 		timeout_ms: d().int().positive().optional()
-	}), Fh = n({}), Li = "playwright_locator_dblclick";
+	}), Vh = n({}), Li = "playwright_locator_dblclick";
 	function qi(e) {
 		return new h(Li, ji, e);
 	}
-	var Vh = u({
+	var Wh = u({
 		PayloadSchema: () => Zi,
-		ResultSchema: () => Wh,
+		ResultSchema: () => zh,
 		commandType: () => Ui,
 		create: () => Fi
 	});
 	const Zi = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		timeout_ms: d().int().positive().optional()
-	}), Wh = n({ path: s() }), Ui = "playwright_locator_download_media";
+	}), zh = n({ path: i() }), Ui = "playwright_locator_download_media";
 	function Fi(e) {
 		return new h(Ui, Zi, e);
 	}
-	var zh = u({
+	var Hh = u({
 		PayloadSchema: () => Vi,
-		ResultSchema: () => Hh,
+		ResultSchema: () => Gh,
 		commandType: () => Wi,
 		create: () => St
 	});
 	const Vi = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
-		value: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
+		value: i(),
 		replace: S(),
 		timeout_ms: d().int().positive().optional()
-	}), Hh = n({}), Wi = "playwright_locator_fill";
+	}), Gh = n({}), Wi = "playwright_locator_fill";
 	function St(e) {
 		return new h(Wi, Vi, e);
 	}
-	var Gh = u({
+	var Jh = u({
 		PayloadSchema: () => zi,
-		ResultSchema: () => Jh,
+		ResultSchema: () => Kh,
 		commandType: () => Hi,
 		create: () => Gi
 	});
 	const zi = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
-		value: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
+		value: i(),
 		timeout_ms: d().int().positive().optional()
-	}), Jh = n({}), Hi = "playwright_locator_press";
+	}), Kh = n({}), Hi = "playwright_locator_press";
 	function Gi(e) {
 		return new h(Hi, zi, e);
 	}
-	var Kh = u({
+	var Yh = u({
 		PayloadSchema: () => Ji,
-		ResultSchema: () => Yh,
+		ResultSchema: () => Xh,
 		commandType: () => Ki,
 		create: () => Yi
 	});
 	const Ji = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
-		value: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
+		value: i(),
 		timeout_ms: d().int().positive().optional()
-	}), Yh = n({}), Ki = "playwright_locator_press_sequentially";
+	}), Xh = n({}), Ki = "playwright_locator_press_sequentially";
 	function Yi(e) {
 		return new h(Ki, Ji, e);
 	}
-	var Xh = u({
+	var Qh = u({
 		PayloadSchema: () => Xi,
-		ResultSchema: () => Qh,
+		ResultSchema: () => em,
 		commandType: () => Qi,
 		create: () => en
 	});
 	const Xi = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		state: b([
 			"attached",
 			"detached",
@@ -4177,32 +4181,32 @@
 			"hidden"
 		]),
 		timeout_ms: d().int().positive().optional()
-	}), Qh = n({}), Qi = "playwright_locator_wait_for";
+	}), em = n({}), Qi = "playwright_locator_wait_for";
 	function en(e) {
 		return new h(Qi, Xi, e);
 	}
-	var em = u({
+	var tm = u({
 		PayloadSchema: () => tn,
-		ResultSchema: () => tm,
+		ResultSchema: () => am,
 		commandType: () => an,
 		create: () => xt
 	});
 	const tn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		include_diagnostics: S().optional(),
 		timeout_ms: d().int().positive().optional()
-	}), tm = n({
+	}), am = n({
 		count: d().int(),
 		diagnostics: n({
 			visibleCount: d().int(),
 			matches: g(n({
-				tag: s(),
-				role: s().nullable(),
-				type: s().nullable(),
-				ariaLabel: s().nullable(),
-				text: s(),
+				tag: i(),
+				role: i().nullable(),
+				type: i().nullable(),
+				ariaLabel: i().nullable(),
+				text: i(),
 				visible: S(),
 				disabled: S()
 			}))
@@ -4211,16 +4215,16 @@
 	function xt(e) {
 		return new h(an, tn, e);
 	}
-	var am = u({
+	var rm = u({
 		PayloadSchema: () => sn,
-		ResultSchema: () => rm,
+		ResultSchema: () => sm,
 		SelectOptionSchema: () => rn,
 		commandType: () => nn,
 		create: () => on
 	});
 	const rn = n({
-		value: s().optional(),
-		label: s().optional(),
+		value: i().optional(),
+		label: i().optional(),
 		index: d().int().nonnegative().optional()
 	}).superRefine((e, t) => {
 		e.value === void 0 && e.label === void 0 && e.index === void 0 && t.addIssue({
@@ -4228,166 +4232,166 @@
 			message: "Select option requires value, label, or index"
 		});
 	}), sn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		selections: g(rn).min(1),
 		timeout_ms: d().int().positive().optional()
-	}), rm = n({}), nn = "playwright_locator_select_option";
+	}), sm = n({}), nn = "playwright_locator_select_option";
 	function on(e) {
 		return new h(nn, sn, e);
 	}
-	var sm = u({
+	var im = u({
 		PayloadSchema: () => cn,
-		ResultSchema: () => im,
+		ResultSchema: () => nm,
 		commandType: () => dn,
 		create: () => ln
 	});
 	const cn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		checked: S(),
 		force: S().optional(),
 		timeout_ms: d().int().positive().optional()
-	}), im = n({}), dn = "playwright_locator_set_checked";
+	}), nm = n({}), dn = "playwright_locator_set_checked";
 	function ln(e) {
 		return new h(dn, cn, e);
 	}
-	var nm = u({
+	var om = u({
 		PayloadSchema: () => un,
-		ResultSchema: () => om,
+		ResultSchema: () => cm,
 		commandType: () => hn,
 		create: () => mn
 	});
 	const un = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s()
-	}), om = n({ value: S() }), hn = "playwright_locator_is_visible";
+		browser_id: i(),
+		tab_id: i(),
+		selector: i()
+	}), cm = n({ value: S() }), hn = "playwright_locator_is_visible";
 	function mn(e) {
 		return new h(hn, un, e);
 	}
-	var cm = u({
+	var dm = u({
 		PayloadSchema: () => pn,
-		ResultSchema: () => dm,
+		ResultSchema: () => lm,
 		commandType: () => fn,
-		create: () => yn
+		create: () => _n
 	});
 	const pn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s()
-	}), dm = n({ value: S() }), fn = "playwright_locator_is_enabled";
-	function yn(e) {
+		browser_id: i(),
+		tab_id: i(),
+		selector: i()
+	}), lm = n({ value: S() }), fn = "playwright_locator_is_enabled";
+	function _n(e) {
 		return new h(fn, pn, e);
 	}
-	var lm = u({
-		PayloadSchema: () => _n,
-		ResultSchema: () => um,
+	var um = u({
+		PayloadSchema: () => yn,
+		ResultSchema: () => hm,
 		commandType: () => bn,
 		create: () => wn
 	});
-	const _n = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+	const yn = n({
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		timeout_ms: d().int().positive().optional()
-	}), um = n({ values: g(s()) }), bn = "playwright_locator_all_text_contents";
+	}), hm = n({ values: g(i()) }), bn = "playwright_locator_all_text_contents";
 	function wn(e) {
-		return new h(bn, _n, e);
+		return new h(bn, yn, e);
 	}
-	var hm = u({
+	var mm = u({
 		PayloadSchema: () => gn,
-		ResultSchema: () => mm,
+		ResultSchema: () => pm,
 		commandType: () => vn,
 		create: () => Sn
 	});
 	const gn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		timeout_ms: d().int().positive().optional()
-	}), mm = n({ value: s().nullable() }), vn = "playwright_locator_text_content";
+	}), pm = n({ value: i().nullable() }), vn = "playwright_locator_text_content";
 	function Sn(e) {
 		return new h(vn, gn, e);
 	}
-	var pm = u({
+	var fm = u({
 		PayloadSchema: () => xn,
-		ResultSchema: () => fm,
+		ResultSchema: () => _m,
 		commandType: () => Tn,
 		create: () => $n
 	});
 	const xn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
 		timeout_ms: d().int().positive().optional()
-	}), fm = n({ value: s() }), Tn = "playwright_locator_inner_text";
+	}), _m = n({ value: i() }), Tn = "playwright_locator_inner_text";
 	function $n(e) {
 		return new h(Tn, xn, e);
 	}
 	var ym = u({
 		PayloadSchema: () => kn,
-		ResultSchema: () => _m,
+		ResultSchema: () => bm,
 		commandType: () => Rn,
 		create: () => Cn
 	});
 	const kn = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
-		name: s(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
+		name: i(),
 		timeout_ms: d().int().positive().optional()
-	}), _m = n({ value: s().nullable() }), Rn = "playwright_locator_get_attribute";
+	}), bm = n({ value: i().nullable() }), Rn = "playwright_locator_get_attribute";
 	function Cn(e) {
 		return new h(Rn, kn, e);
 	}
-	var bm = u({
+	var wm = u({
 		PayloadSchema: () => In,
-		ResultSchema: () => gm,
+		ResultSchema: () => vm,
 		commandType: () => Pn,
 		create: () => En
 	});
 	const In = n({
-		browser_id: s(),
-		tab_id: s(),
-		selector: s(),
-		relative_selector: s().optional(),
+		browser_id: i(),
+		tab_id: i(),
+		selector: i(),
+		relative_selector: i().optional(),
 		timeout_ms: d().int().positive().optional()
-	}), gm = n({ values: g(n({
-		attributes: me(s()),
-		inner_text: s(),
-		text_content: s().nullable()
+	}), vm = n({ values: g(n({
+		attributes: me(i()),
+		inner_text: i(),
+		text_content: i().nullable()
 	}).nullable()) }), Pn = "playwright_locator_read_all";
 	function En(e) {
 		return new h(Pn, In, e);
 	}
-	var vm = u({
+	var Sm = u({
 		PayloadSchema: () => An,
-		ResultSchema: () => xm,
+		ResultSchema: () => Tm,
 		commandType: () => On,
 		create: () => Mn
 	});
-	const Sm = b([
+	const xm = b([
 		"load",
 		"domcontentloaded",
 		"networkidle",
 		"commit"
 	]), An = n({
-		browser_id: s(),
-		tab_id: s(),
-		url: s(),
-		wait_until: Sm.optional(),
+		browser_id: i(),
+		tab_id: i(),
+		url: i(),
+		wait_until: xm.optional(),
 		timeout_ms: d().int().positive().optional()
-	}), xm = n({ url: s().optional() }), On = "playwright_wait_for_url";
+	}), Tm = n({ url: i().optional() }), On = "playwright_wait_for_url";
 	function Mn(e) {
 		return new h(On, An, e);
 	}
-	var Tm = u({
+	var $m = u({
 		LoadStateSchema: () => Nn,
 		PayloadSchema: () => Dn,
-		ResultSchema: () => $m,
+		ResultSchema: () => km,
 		commandType: () => Bn,
 		create: () => jn
 	});
@@ -4396,246 +4400,246 @@
 		"domcontentloaded",
 		"networkidle"
 	]), Dn = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		state: Nn.optional(),
 		timeout_ms: d().int().positive().optional()
-	}), $m = n({}), Bn = "playwright_wait_for_load_state";
+	}), km = n({}), Bn = "playwright_wait_for_load_state";
 	function jn(e) {
 		return new h(Bn, Dn, e);
 	}
-	var km = u({
+	var Rm = u({
 		PayloadSchema: () => Ln,
-		ResultSchema: () => Rm,
+		ResultSchema: () => Cm,
 		commandType: () => qn,
 		create: () => Zn
 	});
 	const Ln = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		timeout_ms: d().int().nonnegative()
-	}), Rm = n({}), qn = "playwright_wait_for_timeout";
+	}), Cm = n({}), qn = "playwright_wait_for_timeout";
 	function Zn(e) {
 		return new h(qn, Ln, e);
 	}
-	var Cm = u({
+	var Im = u({
 		PayloadSchema: () => Un,
-		ResultSchema: () => Im,
+		ResultSchema: () => Pm,
 		commandType: () => Fn,
 		create: () => Vn
 	});
 	const Un = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Im = n({
-		dom_snapshot: s(),
-		snapshotId: s().optional(),
+		browser_id: i(),
+		tab_id: i()
+	}), Pm = n({
+		dom_snapshot: i(),
+		snapshotId: i().optional(),
 		siwc: Ne.optional()
 	}), Fn = "playwright_dom_snapshot";
 	function Vn(e) {
 		return new h(Fn, Un, e);
 	}
-	var Pm = u({
+	var Em = u({
 		PayloadSchema: () => Wn,
-		ResultSchema: () => Mm,
+		ResultSchema: () => Nm,
 		commandType: () => zn,
 		create: () => Hn
 	});
-	const Em = n({
+	const Am = n({
 		x: d(),
 		y: d(),
 		width: d(),
 		height: d()
-	}), Am = n({
-		primary: s().nullable().optional(),
-		candidates: g(s()),
-		frameSelectors: g(s()).optional()
 	}), Om = n({
+		primary: i().nullable().optional(),
+		candidates: g(i()),
+		frameSelectors: g(i()).optional()
+	}), Mm = n({
 		nodeId: d().int().positive().nullable().optional(),
-		tagName: s(),
-		role: s().nullable().optional(),
-		visibleText: s().nullable().optional(),
-		ariaName: s().nullable().optional(),
-		testId: s().nullable().optional(),
-		boundingBox: Em.nullable().optional(),
-		preview: s(),
-		selector: Am
+		tagName: i(),
+		role: i().nullable().optional(),
+		visibleText: i().nullable().optional(),
+		ariaName: i().nullable().optional(),
+		testId: i().nullable().optional(),
+		boundingBox: Am.nullable().optional(),
+		preview: i(),
+		selector: Om
 	}), Wn = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
 		include_non_interactable: S().optional()
-	}), Mm = g(Om), zn = "playwright_element_info";
+	}), Nm = g(Mm), zn = "playwright_element_info";
 	function Hn(e) {
 		return new h(zn, Wn, e);
 	}
-	var Nm = u({
+	var Dm = u({
 		PayloadSchema: () => Gn,
-		ResultSchema: () => Dm,
+		ResultSchema: () => Bm,
 		commandType: () => Jn,
 		create: () => Kn
 	});
 	const Gn = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		x: d(),
 		y: d(),
 		include_non_interactable: S().optional()
-	}), Dm = n({ data: s() }), Jn = "playwright_element_screenshot";
+	}), Bm = n({ data: i() }), Jn = "playwright_element_screenshot";
 	function Kn(e) {
 		return new h(Jn, Gn, e);
 	}
-	var Bm = u({
+	var jm = u({
 		PayloadSchema: () => Yn,
-		ResultSchema: () => jm,
+		ResultSchema: () => Lm,
 		commandType: () => Xn,
 		create: () => Qn
 	});
 	const Yn = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		timeout_ms: d().int().positive().optional()
-	}), jm = n({ download_id: s() }), Xn = "playwright_wait_for_download";
+	}), Lm = n({ download_id: i() }), Xn = "playwright_wait_for_download";
 	function Qn(e) {
 		return new h(Xn, Yn, e);
 	}
-	var Lm = u({
+	var qm = u({
 		PayloadSchema: () => eo,
-		ResultSchema: () => qm,
+		ResultSchema: () => Zm,
 		commandType: () => to,
 		create: () => ao
 	});
 	const eo = n({
-		browser_id: s(),
-		tab_id: s(),
-		download_id: s(),
+		browser_id: i(),
+		tab_id: i(),
+		download_id: i(),
 		timeout_ms: d().int().positive().optional()
-	}), qm = n({ path: s().nullable() }), to = "playwright_download_path";
+	}), Zm = n({ path: i().nullable() }), to = "playwright_download_path";
 	function ao(e) {
 		return new h(to, eo, e);
 	}
-	var Zm = u({
+	var Um = u({
 		PayloadSchema: () => ro,
-		ResultSchema: () => Um,
+		ResultSchema: () => Fm,
 		commandType: () => so,
 		create: () => io
 	});
 	const ro = n({
-		browser_id: s(),
-		tab_id: s(),
+		browser_id: i(),
+		tab_id: i(),
 		timeout_ms: d().int().positive().optional()
-	}), Um = n({
-		file_chooser_id: s(),
+	}), Fm = n({
+		file_chooser_id: i(),
 		is_multiple: S()
 	}), so = "playwright_wait_for_file_chooser";
 	function io(e) {
 		return new h(so, ro, e);
 	}
-	var Fm = u({
+	var Vm = u({
 		PayloadSchema: () => no,
-		ResultSchema: () => Vm,
+		ResultSchema: () => Wm,
 		commandType: () => oo,
 		create: () => co
 	});
 	const no = n({
-		browser_id: s(),
-		tab_id: s(),
-		file_chooser_id: s(),
-		files: g(s()),
+		browser_id: i(),
+		tab_id: i(),
+		file_chooser_id: i(),
+		files: g(i()),
 		timeout_ms: d().int().positive().optional()
-	}), Vm = n({}), oo = "playwright_file_chooser_set_files";
+	}), Wm = n({}), oo = "playwright_file_chooser_set_files";
 	function co(e) {
 		return new h(oo, no, e);
 	}
-	var Wm = u({
+	var zm = u({
 		AtlasCommand: () => h,
-		BrowserUserClaimTab: () => $u,
-		BrowserUserGetTabContext: () => Ru,
-		BrowserUserHistory: () => Pu,
-		BrowserUserOpenTabs: () => Cu,
-		CloseTab: () => ql,
-		CreateTab: () => Dl,
-		CuaClick: () => lh,
-		CuaDoubleClick: () => ph,
-		CuaDownloadMedia: () => hh,
-		CuaDrag: () => bh,
+		BrowserUserClaimTab: () => ku,
+		BrowserUserGetTabContext: () => Cu,
+		BrowserUserHistory: () => Eu,
+		BrowserUserOpenTabs: () => Iu,
+		CloseTab: () => Zl,
+		CreateTab: () => Bl,
+		CuaClick: () => uh,
+		CuaDoubleClick: () => fh,
+		CuaDownloadMedia: () => mh,
+		CuaDrag: () => wh,
 		CuaKeypress: () => yh,
-		CuaMove: () => gh,
-		CuaScroll: () => Sh,
-		CuaType: () => Th,
-		DomCuaClick: () => kh,
-		DomCuaDoubleClick: () => Ph,
-		DomCuaDownloadMedia: () => Ch,
-		DomCuaGetVisibleDom: () => Ah,
-		DomCuaKeypress: () => Mh,
-		DomCuaScroll: () => Dh,
-		DomCuaType: () => jh,
-		GetBrowser: () => kl,
-		GetBrowserDocumentation: () => Al,
-		GetBrowserForUrl: () => Ml,
-		GetDefaultBrowser: () => Cl,
-		GetDocumentation: () => Pl,
-		GetTab: () => jl,
-		ListBrowserWindows: () => cu,
-		ListBrowsers: () => Tl,
-		ListTabs: () => nu,
-		ManualHandoff: () => Vl,
-		MarkTab: () => Ul,
-		NameSession: () => au,
-		NavigateTab: () => _u,
-		NavigateTabBack: () => wu,
-		NavigateTabForward: () => vu,
-		NavigateTabReload: () => xu,
-		PlaywrightDomSnapshot: () => Cm,
-		PlaywrightDownloadPath: () => Lm,
-		PlaywrightElementInfo: () => Pm,
-		PlaywrightElementScreenshot: () => Nm,
-		PlaywrightEvaluate: () => ch,
-		PlaywrightFileChooserSetFiles: () => Fm,
-		PlaywrightLocatorAllTextContents: () => lm,
-		PlaywrightLocatorClick: () => qh,
-		PlaywrightLocatorCount: () => em,
-		PlaywrightLocatorDblclick: () => Uh,
-		PlaywrightLocatorDownloadMedia: () => Vh,
-		PlaywrightLocatorFill: () => zh,
+		CuaMove: () => vh,
+		CuaScroll: () => xh,
+		CuaType: () => $h,
+		DomCuaClick: () => Rh,
+		DomCuaDoubleClick: () => Eh,
+		DomCuaDownloadMedia: () => Ih,
+		DomCuaGetVisibleDom: () => Oh,
+		DomCuaKeypress: () => Nh,
+		DomCuaScroll: () => Bh,
+		DomCuaType: () => Lh,
+		GetBrowser: () => Rl,
+		GetBrowserDocumentation: () => Ol,
+		GetBrowserForUrl: () => Nl,
+		GetDefaultBrowser: () => Il,
+		GetDocumentation: () => El,
+		GetTab: () => Ll,
+		ListBrowserWindows: () => du,
+		ListBrowsers: () => $l,
+		ListTabs: () => ou,
+		ManualHandoff: () => Wl,
+		MarkTab: () => Fl,
+		NameSession: () => ru,
+		NavigateTab: () => bu,
+		NavigateTabBack: () => gu,
+		NavigateTabForward: () => Su,
+		NavigateTabReload: () => Tu,
+		PlaywrightDomSnapshot: () => Im,
+		PlaywrightDownloadPath: () => qm,
+		PlaywrightElementInfo: () => Em,
+		PlaywrightElementScreenshot: () => Dm,
+		PlaywrightEvaluate: () => dh,
+		PlaywrightFileChooserSetFiles: () => Vm,
+		PlaywrightLocatorAllTextContents: () => um,
+		PlaywrightLocatorClick: () => Zh,
+		PlaywrightLocatorCount: () => tm,
+		PlaywrightLocatorDblclick: () => Fh,
+		PlaywrightLocatorDownloadMedia: () => Wh,
+		PlaywrightLocatorFill: () => Hh,
 		PlaywrightLocatorGetAttribute: () => ym,
-		PlaywrightLocatorInnerText: () => pm,
-		PlaywrightLocatorIsEnabled: () => cm,
-		PlaywrightLocatorIsVisible: () => nm,
-		PlaywrightLocatorPress: () => Gh,
-		PlaywrightLocatorPressSequentially: () => Kh,
-		PlaywrightLocatorReadAll: () => bm,
-		PlaywrightLocatorSelectOption: () => am,
-		PlaywrightLocatorSetChecked: () => sm,
-		PlaywrightLocatorTextContent: () => hm,
-		PlaywrightLocatorWaitFor: () => Xh,
-		PlaywrightWaitForDownload: () => Bm,
-		PlaywrightWaitForFileChooser: () => Zm,
-		PlaywrightWaitForLoadState: () => Tm,
-		PlaywrightWaitForTimeout: () => km,
-		PlaywrightWaitForURL: () => vm,
-		RuntimeConfig: () => Ql,
-		SelectedTab: () => su,
-		SiwcAuthenticate: () => Hl,
-		SiwcDetect: () => Jl,
-		SiwcInspectOutcome: () => Yl,
-		TabAxAction: () => nh,
-		TabAxGetState: () => sh,
-		TabClipboardRead: () => Gu,
-		TabClipboardReadText: () => Vu,
-		TabClipboardWrite: () => Xu,
-		TabClipboardWriteText: () => zu,
-		TabContentExport: () => ju,
-		TabContentExportGSuite: () => qu,
-		TabContentExportYouTubeTranscript: () => Uu,
-		TabDevLogs: () => Au,
-		TabGetJsDialog: () => Mu,
-		TabHandleJsDialog: () => Du,
-		TabScreenshot: () => ah,
-		TabsContent: () => lu,
-		WebMcpInvokeTool: () => fu,
-		WebMcpListTools: () => pu
+		PlaywrightLocatorInnerText: () => fm,
+		PlaywrightLocatorIsEnabled: () => dm,
+		PlaywrightLocatorIsVisible: () => om,
+		PlaywrightLocatorPress: () => Jh,
+		PlaywrightLocatorPressSequentially: () => Yh,
+		PlaywrightLocatorReadAll: () => wm,
+		PlaywrightLocatorSelectOption: () => rm,
+		PlaywrightLocatorSetChecked: () => im,
+		PlaywrightLocatorTextContent: () => mm,
+		PlaywrightLocatorWaitFor: () => Qh,
+		PlaywrightWaitForDownload: () => jm,
+		PlaywrightWaitForFileChooser: () => Um,
+		PlaywrightWaitForLoadState: () => $m,
+		PlaywrightWaitForTimeout: () => Rm,
+		PlaywrightWaitForURL: () => Sm,
+		RuntimeConfig: () => eu,
+		SelectedTab: () => iu,
+		SiwcAuthenticate: () => Gl,
+		SiwcDetect: () => Kl,
+		SiwcInspectOutcome: () => Xl,
+		TabAxAction: () => oh,
+		TabAxGetState: () => ih,
+		TabClipboardRead: () => Ju,
+		TabClipboardReadText: () => Wu,
+		TabClipboardWrite: () => Qu,
+		TabClipboardWriteText: () => Hu,
+		TabContentExport: () => Lu,
+		TabContentExportGSuite: () => Zu,
+		TabContentExportYouTubeTranscript: () => Fu,
+		TabDevLogs: () => Ou,
+		TabGetJsDialog: () => Nu,
+		TabHandleJsDialog: () => Bu,
+		TabScreenshot: () => rh,
+		TabsContent: () => uu,
+		WebMcpInvokeTool: () => _u,
+		WebMcpListTools: () => fu
 	}), lo = class {
 		#e;
 		#t;
@@ -4704,7 +4708,7 @@
 			if (e.id) return this.#t(e);
 		}
 		async list() {
-			return (await this.#r.send({ command: _r({ browser_id: this.#e }) })).tabs;
+			return (await this.#r.send({ command: yr({ browser_id: this.#e }) })).tabs;
 		}
 		async content(e) {
 			const t = Tr({
@@ -4724,7 +4728,7 @@
 			return this.#t(t);
 		}
 	};
-	const zm = () => \`req-\${Date.now().toString(16)}-\${Math.random().toString(16).slice(2)}\`, qe = (e) => {
+	const Hm = () => \`req-\${Date.now().toString(16)}-\${Math.random().toString(16).slice(2)}\`, qe = (e) => {
 		const t = atob(e), a = new Uint8Array(t.length);
 		for (let r = 0; r < t.length; r += 1) a[r] = t.charCodeAt(r);
 		return a;
@@ -4777,12 +4781,12 @@
 			return !1;
 		}
 	}
-	function yo(e) {
+	function _o(e) {
 		if (e == null || typeof e != "object") return !1;
 		const t = Object.getPrototypeOf(e);
 		return t === null || Object.getPrototypeOf(t) === null;
 	}
-	function Hm(e, t) {
+	function Gm(e, t) {
 		if (e == null || typeof e != "object") return !1;
 		try {
 			return "message" in e && e.message === t;
@@ -4800,17 +4804,17 @@
 		}
 		return {};
 	}
-	function ye(e, t) {
+	function _e(e, t) {
 		const a = e instanceof Error ? e.message : String(e), r = /* @__PURE__ */ new Error(\`\${a}
 \${t}\`);
 		return e instanceof Error && e.stack && (r.stack = \`\${r.name}: \${r.message}
 \${e.stack}\`), r;
 	}
-	function Gm(e, t) {
+	function Jm(e, t) {
 		const a = e instanceof Error ? e.message : String(e);
 		return /strict mode violation/i.test(a) ? "multiple_matches" : /intercept|receives pointer events/i.test(a) ? "intercepted" : t.matchCount === 0 ? "no_matches" : t.visibleCount === 0 ? "no_visible_match" : "action_failed";
 	}
-	function Jm(e, t) {
+	function Km(e, t) {
 		const a = bo(t);
 		if (typeof e == "string") {
 			if (e.length === 0) throw new Error("playwright.evaluate requires a pageFunction");
@@ -4825,10 +4829,10 @@ return (\${e});\`;
 \`);
 		throw new Error("playwright.evaluate requires a string or function");
 	}
-	function _o(e, t, a) {
-		const r = bo(t), i = a === "all" ? "locator.evaluateAll" : "locator.evaluate";
+	function yo(e, t, a) {
+		const r = bo(t), s = a === "all" ? "locator.evaluateAll" : "locator.evaluate";
 		if (typeof e == "string") {
-			if (e.length === 0) throw new Error(\`\${i} requires a pageFunction\`);
+			if (e.length === 0) throw new Error(\`\${s} requires a pageFunction\`);
 			return \`const arg = \${r};
 return (\${e});\`;
 		}
@@ -4838,7 +4842,7 @@ return (\${e});\`;
 			\`return await __playwrightEvaluate(\${a === "all" ? "elements" : "element"}, arg);\`
 		].join(\`
 \`);
-		throw new Error(\`\${i} requires a string or function\`);
+		throw new Error(\`\${s} requires a string or function\`);
 	}
 	function bo(e) {
 		if (e === void 0) return "undefined";
@@ -4846,7 +4850,7 @@ return (\${e});\`;
 			const t = JSON.stringify(e);
 			if (t !== void 0) return t;
 		} catch (t) {
-			throw ye(t, "playwright.evaluate arg must be JSON-serializable");
+			throw _e(t, "playwright.evaluate arg must be JSON-serializable");
 		}
 		throw new Error("playwright.evaluate arg must be JSON-serializable");
 	}
@@ -4858,7 +4862,7 @@ return (\${e});\`;
 			y: r
 		};
 	}
-	function Km(e) {
+	function Ym(e) {
 		const t = Array.isArray(e) ? e : [e];
 		if (!t.length) throw new Error("locator.selectOption requires at least one value");
 		return t.map((a) => {
@@ -4882,7 +4886,7 @@ return (\${e});\`;
 		});
 	}
 	const go = Symbol("browserAuthSelectorDetails");
-	var _e = class A {
+	var ye = class A {
 		#e;
 		#t;
 		#a;
@@ -4890,8 +4894,8 @@ return (\${e});\`;
 		#s;
 		#i;
 		#n;
-		constructor({ browserId: t, tabId: a, selector: r, transport: i, collectionReadCache: o, collectionReadIndex: c, collectionRelativeSelector: l }) {
-			this.#e = t, this.#t = a, this.#a = r, this.#r = i, this.#s = o, this.#i = c, this.#n = l;
+		constructor({ browserId: t, tabId: a, selector: r, transport: s, collectionReadCache: o, collectionReadIndex: c, collectionRelativeSelector: l }) {
+			this.#e = t, this.#t = a, this.#a = r, this.#r = s, this.#s = o, this.#i = c, this.#n = l;
 		}
 		static browserAuthSelector(t) {
 			return t[go]();
@@ -4942,14 +4946,14 @@ return (\${e});\`;
 			}
 		}
 		async selectOption(t, a) {
-			const r = I(a), i = Km(t);
+			const r = I(a), s = Ym(t);
 			try {
 				await this.#r.send({
 					command: on({
 						browser_id: this.#e,
 						tab_id: this.#t,
 						selector: this.#a,
-						selections: i,
+						selections: s,
 						...r
 					}),
 					timeoutMs: r.timeout_ms
@@ -4973,8 +4977,8 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				}), this.#s?.clear();
-			} catch (i) {
-				throw await this.actionError(i, "fill", \`locator.fill failed for selector \${this.#a}\`);
+			} catch (s) {
+				throw await this.actionError(s, "fill", \`locator.fill failed for selector \${this.#a}\`);
 			}
 		}
 		async type(t, a) {
@@ -4992,8 +4996,8 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				}), this.#s?.clear();
-			} catch (i) {
-				throw await this.actionError(i, "type", \`locator.type failed for selector \${this.#a}\`);
+			} catch (s) {
+				throw await this.actionError(s, "type", \`locator.type failed for selector \${this.#a}\`);
 			}
 		}
 		async pressSequentially(t, a = {}) {
@@ -5010,8 +5014,8 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				}), this.#s?.clear();
-			} catch (i) {
-				throw await this.actionError(i, "pressSequentially", \`locator.pressSequentially failed for selector \${this.#a}\`);
+			} catch (s) {
+				throw await this.actionError(s, "pressSequentially", \`locator.pressSequentially failed for selector \${this.#a}\`);
 			}
 		}
 		async press(t, a) {
@@ -5028,8 +5032,8 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				}), this.#s?.clear();
-			} catch (i) {
-				throw await this.actionError(i, "press", \`locator.press failed for selector \${this.#a}\`);
+			} catch (s) {
+				throw await this.actionError(s, "press", \`locator.press failed for selector \${this.#a}\`);
 			}
 		}
 		async setChecked(t, a = {}) {
@@ -5047,8 +5051,8 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				}), this.#s?.clear();
-			} catch (i) {
-				throw await this.actionError(i, "setChecked", \`locator.setChecked(\${t}) failed for selector \${this.#a}\`);
+			} catch (s) {
+				throw await this.actionError(s, "setChecked", \`locator.setChecked(\${t}) failed for selector \${this.#a}\`);
 			}
 		}
 		async check(t = {}) {
@@ -5070,8 +5074,9 @@ return (\${e});\`;
 					}),
 					timeoutMs: r.timeout_ms
 				});
-			} catch (i) {
-				throw await this.actionError(i, "waitFor", \`locator.waitFor(\${a}) timed out for selector \${this.#a}\`);
+			} catch (s) {
+				const o = s !== null && typeof s == "object" && "message" in s && typeof s.message == "string" && s.message.startsWith("Invalid selector: ");
+				throw await this.actionError(o && !(s instanceof Error) ? s.message : s, "waitFor", \`locator.waitFor(\${a}) \${o ? "failed" : "timed out"} for selector \${this.#a}\`);
 			}
 		}
 		async count() {
@@ -5082,19 +5087,19 @@ return (\${e});\`;
 			}) })).count;
 		}
 		async all() {
-			const t = await this.count(), a = new Ym({
+			const t = await this.count(), a = new Xm({
 				browserId: this.#e,
 				tabId: this.#t,
 				selector: this.#a,
 				transport: this.#r
 			});
-			return Array.from({ length: t }, (r, i) => new A({
+			return Array.from({ length: t }, (r, s) => new A({
 				browserId: this.#e,
 				tabId: this.#t,
-				selector: \`\${this.#a} >> nth=\${i}\`,
+				selector: \`\${this.#a} >> nth=\${s}\`,
 				transport: this.#r,
 				collectionReadCache: a,
-				collectionReadIndex: i
+				collectionReadIndex: s
 			}));
 		}
 		async textContent(t) {
@@ -5124,8 +5129,8 @@ return (\${e});\`;
 		async getAttribute(t, a) {
 			const r = I(a);
 			if (!t) throw new Error("locator.getAttribute requires a name");
-			const i = await this.cachedRead(r);
-			return i ? Object.prototype.hasOwnProperty.call(i.attributes, t) ? i.attributes[t] ?? null : null : (await this.#r.send({
+			const s = await this.cachedRead(r);
+			return s ? Object.prototype.hasOwnProperty.call(s.attributes, t) ? s.attributes[t] ?? null : null : (await this.#r.send({
 				command: Cn({
 					browser_id: this.#e,
 					tab_id: this.#t,
@@ -5144,7 +5149,7 @@ return (\${e});\`;
 			}) })).value;
 		}
 		async isEnabled() {
-			return (await this.#r.send({ command: yn({
+			return (await this.#r.send({ command: _n({
 				browser_id: this.#e,
 				tab_id: this.#t,
 				selector: this.#a
@@ -5163,30 +5168,30 @@ return (\${e});\`;
 			})).values;
 		}
 		async evaluate(t, a, r) {
-			const i = I(r);
+			const s = I(r);
 			return (await this.#r.send({
 				command: Le({
 					browser_id: this.#e,
-					script: _o(t, a),
+					script: yo(t, a),
 					selector: this.#a,
 					tab_id: this.#t,
-					...i
+					...s
 				}),
-				timeoutMs: i.timeout_ms
+				timeoutMs: s.timeout_ms
 			})).value;
 		}
 		async evaluateAll(t, a, r) {
-			const i = I(r);
+			const s = I(r);
 			return (await this.#r.send({
 				command: Le({
 					browser_id: this.#e,
-					script: _o(t, a, "all"),
+					script: yo(t, a, "all"),
 					selector: this.#a,
 					selector_mode: "all",
 					tab_id: this.#t,
-					...i
+					...s
 				}),
-				timeoutMs: i.timeout_ms
+				timeoutMs: s.timeout_ms
 			})).value;
 		}
 		async actionError(t, a, r) {
@@ -5201,21 +5206,21 @@ return (\${e});\`;
 					}),
 					timeoutMs: 1e3
 				});
-				if (!c) return ye(t, r);
+				if (!c) return _e(t, r);
 				const l = {
 					matchCount: o,
 					...c
 				};
-				return ye(t, \`\${r}
+				return _e(t, \`\${r}
 Locator diagnostics: \${JSON.stringify({
-					kind: Gm(t, l),
+					kind: Jm(t, l),
 					action: a,
 					locator: this.#a,
 					...l,
 					truncated: l.matchCount > l.matches.length
 				})}\`);
 			} catch {
-				return ye(t, r);
+				return _e(t, r);
 			}
 		}
 		async downloadMedia(t) {
@@ -5310,15 +5315,15 @@ Locator diagnostics: \${JSON.stringify({
 				if (typeof t.visible != "boolean") throw new Error("locator.filter visible must be a boolean");
 				a.push(\`visible=\${t.visible}\`);
 			}
-			const r = a.slice(1).join(" >> "), i = this.#s && this.#i !== void 0 && (!r || this.#n !== void 0);
+			const r = a.slice(1).join(" >> "), s = this.#s && this.#i !== void 0 && (!r || this.#n !== void 0);
 			return new A({
 				browserId: this.#e,
 				tabId: this.#t,
 				selector: a.join(" >> "),
 				transport: this.#r,
-				collectionReadCache: i ? this.#s : void 0,
-				collectionReadIndex: i ? this.#i : void 0,
-				collectionRelativeSelector: i ? V(this.#n, r) : void 0
+				collectionReadCache: s ? this.#s : void 0,
+				collectionReadIndex: s ? this.#i : void 0,
+				collectionRelativeSelector: s ? V(this.#n, r) : void 0
 			});
 		}
 		getByRole(t, a = {}) {
@@ -5392,7 +5397,7 @@ Locator diagnostics: \${JSON.stringify({
 			if (!(t instanceof A)) throw new Error(\`\${a} requires a PlaywrightLocator\`);
 			if (t.#e !== this.#e || t.#t !== this.#t) throw new Error("Locators must belong to the same tab");
 		}
-	}, Ym = class {
+	}, Xm = class {
 		#e;
 		#t;
 		#a;
@@ -5406,10 +5411,10 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		async read({ index: e, relativeSelector: t, timeout: a }) {
 			const r = t ?? "";
-			let i = this.#s.get(r);
-			return i || (i = this.#i(t, a).catch((o) => {
+			let s = this.#s.get(r);
+			return s || (s = this.#i(t, a).catch((o) => {
 				throw this.#s.delete(r), o;
-			}), this.#s.set(r, i)), (await i)[e] ?? null;
+			}), this.#s.set(r, s)), (await s)[e] ?? null;
 		}
 		async #i(e, t) {
 			return (await this.#r.send({
@@ -5457,18 +5462,18 @@ Locator diagnostics: \${JSON.stringify({
 		if (!e || typeof e != "string" && !fe(e)) throw new Error("getByTestId requires a non-empty string or RegExp");
 		return \`internal:testid=[data-testid=\${$t(e, !0)}]\`;
 	}
-	var So = class Fd {
+	var So = class Vd {
 		#e;
 		#t;
 		#a;
 		#r;
-		constructor({ browserId: t, tabId: a, frameSelector: r, transport: i }) {
-			this.#e = t, this.#t = a, this.#a = r, this.#r = i;
+		constructor({ browserId: t, tabId: a, frameSelector: r, transport: s }) {
+			this.#e = t, this.#t = a, this.#a = r, this.#r = s;
 		}
 		locator(t) {
 			if (!t) throw new Error("frameLocator.locator requires a selector");
 			const a = \`\${this.#a} >> internal:control=enter-frame >> \${t}\`;
-			return new _e({
+			return new ye({
 				browserId: this.#e,
 				tabId: this.#t,
 				selector: a,
@@ -5477,7 +5482,7 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		frameLocator(t) {
 			if (!t) throw new Error("frameLocator.frameLocator requires a selector");
-			return new Fd({
+			return new Vd({
 				browserId: this.#e,
 				tabId: this.#t,
 				frameSelector: \`\${this.#a} >> internal:control=enter-frame >> \${t}\`,
@@ -5525,8 +5530,8 @@ Locator diagnostics: \${JSON.stringify({
 		#a;
 		#r;
 		#s;
-		constructor({ browserId: e, tabId: t, fileChooserId: a, isMultiple: r, transport: i }) {
-			this.#e = e, this.#t = t, this.#a = a, this.#r = r, this.#s = i;
+		constructor({ browserId: e, tabId: t, fileChooserId: a, isMultiple: r, transport: s }) {
+			this.#e = e, this.#t = t, this.#a = a, this.#r = r, this.#s = s;
 		}
 		isMultiple() {
 			return this.#r;
@@ -5547,8 +5552,8 @@ Locator diagnostics: \${JSON.stringify({
 					}),
 					timeoutMs: a.timeout_ms
 				});
-			} catch (i) {
-				throw ye(i, "fileChooser.setFiles failed");
+			} catch (s) {
+				throw _e(s, "fileChooser.setFiles failed");
 			}
 		}
 	}, $o = class {
@@ -5559,7 +5564,7 @@ Locator diagnostics: \${JSON.stringify({
 			this.#e = e, this.#t = t, this.#a = a;
 		}
 		async goBack() {
-			await this.#a.send({ command: _t({
+			await this.#a.send({ command: yt({
 				browser_id: this.#e,
 				tab_id: this.#t
 			}) });
@@ -5575,7 +5580,7 @@ Locator diagnostics: \${JSON.stringify({
 			return (await this.#a.send({
 				command: Le({
 					browser_id: this.#e,
-					script: Jm(e, t),
+					script: Km(e, t),
 					tab_id: this.#t,
 					...r
 				}),
@@ -5584,7 +5589,7 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		locator(e) {
 			if (!e) throw new Error("playwright.locator requires a selector");
-			return new _e({
+			return new ye({
 				browserId: this.#e,
 				tabId: this.#t,
 				selector: e,
@@ -5705,8 +5710,8 @@ Locator diagnostics: \${JSON.stringify({
 					...o && { [o]: c }
 				});
 			}
-			const r = Promise.resolve().then(e), [i] = await Promise.all([r, a]);
-			return i;
+			const r = Promise.resolve().then(e), [s] = await Promise.all([r, a]);
+			return s;
 		}
 		async elementInfo(e) {
 			const t = wo("playwright.elementInfo", e);
@@ -5749,7 +5754,7 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		async click(e) {
 			const t = Et(e?.node_id, "dom_cua.click");
-			await this.#a.send({ command: yi({
+			await this.#a.send({ command: _i({
 				browser_id: this.#e,
 				tab_id: this.#t,
 				node_id: t
@@ -5923,6 +5928,14 @@ Locator diagnostics: \${JSON.stringify({
 				};
 			}
 		}
+		async snapshot() {
+			const e = await this.#r("state", { disableDiffing: !0 });
+			if (e.mode !== "state" || e.snapshotId == null) throw new Error("ax capture returned no snapshot identifier");
+			return {
+				state: e.state,
+				snapshotId: e.snapshotId
+			};
+		}
 		async write(e = "state", t) {
 			const a = await this.#r(e, t);
 			a.mode !== "screenshot" && await this.#a.display(a.state), a.mode !== "state" && a.screenshot !== void 0 && await this.#a.display(a.screenshot);
@@ -6016,7 +6029,8 @@ Locator diagnostics: \${JSON.stringify({
 				if (typeof a.state != "string") throw new Error("ax capture returned no accessibility state");
 				return {
 					mode: e,
-					state: a.state
+					state: a.state,
+					snapshotId: a.snapshotId
 				};
 			}
 			if (typeof a.data != "string") {
@@ -6059,7 +6073,7 @@ Locator diagnostics: \${JSON.stringify({
 			}) })).path;
 		}
 		async exportGsuite(e) {
-			return (await this.#a.send({ command: _s({
+			return (await this.#a.send({ command: ys({
 				browser_id: this.#e,
 				tab_id: this.#t,
 				format: e
@@ -6129,22 +6143,22 @@ Locator diagnostics: \${JSON.stringify({
 			this.#e = e, this.#t = t, this.#a = a;
 		}
 		async logs(e = {}) {
-			const t = Xm(e.filter), a = Qm(e.levels), r = ep(e.limit), i = {
+			const t = Qm(e.filter), a = ep(e.levels), r = tp(e.limit), s = {
 				browser_id: this.#e,
 				tab_id: this.#t,
 				...t !== void 0 ? { filter: t } : {},
 				...a !== void 0 ? { levels: a } : {},
 				...r !== void 0 ? { limit: r } : {}
 			};
-			return (await this.#a.send({ command: rs(i) })).logs;
+			return (await this.#a.send({ command: rs(s) })).logs;
 		}
 	};
-	const Xm = (e) => {
+	const Qm = (e) => {
 		if (e != null) {
 			if (typeof e != "string") throw new Error("tab.dev.logs received an invalid filter");
 			return e;
 		}
-	}, Qm = (e) => {
+	}, ep = (e) => {
 		if (e != null) {
 			if (!Array.isArray(e) || e.length === 0) throw new Error("tab.dev.logs received invalid levels");
 			return e.map((t) => {
@@ -6153,7 +6167,7 @@ Locator diagnostics: \${JSON.stringify({
 				throw new Error(\`tab.dev.logs received invalid level "\${String(t)}"\`);
 			});
 		}
-	}, ep = (e) => {
+	}, tp = (e) => {
 		if (e != null) {
 			if (!Number.isInteger(e) || e <= 0) throw new Error("tab.dev.logs received an invalid limit");
 			return e;
@@ -6170,8 +6184,8 @@ Locator diagnostics: \${JSON.stringify({
 			return await this.documentationApi.get(\`capabilities/browser/\${this.id}\`);
 		}
 	}, te = class {
-		constructor(e, t, a, r, i) {
-			this.transport = e, this.browserId = t, this.tabId = a, this.documentationApi = r, this.info = i;
+		constructor(e, t, a, r, s) {
+			this.transport = e, this.browserId = t, this.tabId = a, this.documentationApi = r, this.info = s;
 		}
 		get id() {
 			return this.info.id;
@@ -6223,7 +6237,7 @@ Locator diagnostics: \${JSON.stringify({
 		"bot_access_denied",
 		"challenge_loop",
 		"unexpected_bot_error"
-	]), tp = b([
+	]), ap = b([
 		...Mt.options,
 		"access_denied",
 		"sign_in_blocked",
@@ -6249,10 +6263,10 @@ Locator diagnostics: \${JSON.stringify({
 		captcha_unsolved_after_retries: S().optional(),
 		human_intervention_needed: S().optional(),
 		hard_block: S().optional(),
-		mobile_app_name: s().max(80).optional()
-	}), ap = n({
-		reason: tp,
-		issue_id: s().uuid().optional(),
+		mobile_app_name: i().max(80).optional()
+	}), No = n({
+		reason: ap,
+		issue_id: i().uuid().optional(),
 		action: b([
 			"navigate",
 			"sign_in",
@@ -6263,7 +6277,7 @@ Locator diagnostics: \${JSON.stringify({
 			"verify",
 			"other"
 		]).optional(),
-		error_excerpt: s().min(1).max(256).optional(),
+		error_excerpt: i().min(1).max(256).optional(),
 		observations: Mo.optional()
 	}).extend({
 		action: b([
@@ -6283,13 +6297,13 @@ Locator diagnostics: \${JSON.stringify({
 			"data_error",
 			"other"
 		]).default("other"),
-		observations: Mo.refine((e) => Object.values(e).some((t) => t !== void 0 && (typeof t != "string" || t.trim().length > 0)), "Include at least one observation checked on this page or task.")
-	}), No = n({
-		browser_user_agent: s().max(256).optional().catch(void 0),
-		browser_platform: s().max(256).optional().catch(void 0),
-		browser_language: s().max(256).optional().catch(void 0),
-		browser_languages: s().max(256).optional().catch(void 0),
-		browser_timezone: s().max(256).optional().catch(void 0),
+		observations: Mo
+	}), Do = n({
+		browser_user_agent: i().max(256).optional().catch(void 0),
+		browser_platform: i().max(256).optional().catch(void 0),
+		browser_language: i().max(256).optional().catch(void 0),
+		browser_languages: i().max(256).optional().catch(void 0),
+		browser_timezone: i().max(256).optional().catch(void 0),
 		browser_timezone_offset_minutes: d().optional().catch(void 0),
 		navigator_webdriver: S().optional().catch(void 0),
 		hardware_concurrency: d().optional().catch(void 0),
@@ -6304,63 +6318,74 @@ Locator diagnostics: \${JSON.stringify({
 		screen_color_depth: d().optional().catch(void 0),
 		document_age_ms: d().optional().catch(void 0),
 		first_party_cookie_count: d().int().nonnegative().optional().catch(void 0),
-		web_mcp_exposed_apis: s().max(128).optional().catch(void 0),
+		web_mcp_exposed_apis: i().max(128).optional().catch(void 0),
 		web_mcp_form_active: S().optional().catch(void 0),
 		document_http_status: d().int().min(100).max(599).optional(),
 		observed_failed_requests: g(n({
-			request_url: s().url().max(2048),
+			request_url: i().url().max(2048),
 			http_status: d().int().min(400).max(599),
 			age_ms: d().nonnegative()
 		})).max(5),
-		error_excerpt: s().min(1).max(256).optional()
+		error_excerpt: i().min(1).max(256).optional()
 	});
 	var rp = u({
 		PayloadSchema: () => Nt,
-		ResultSchema: () => Bo,
-		commandType: () => Do,
-		create: () => jo,
-		send: () => Lo
+		ResultSchema: () => jo,
+		commandType: () => Bo,
+		create: () => Lo,
+		send: () => qo
 	});
-	const Do = "tab_browsing_issue_report", Nt = ap.extend({
-		browser_id: s(),
-		tab_id: s()
-	}), Bo = n({
+	const Bo = "tab_browsing_issue_report", Nt = No.partial({
+		action: !0,
+		observations: !0
+	}).extend({
+		error_excerpt: No.shape.error_excerpt.catch(void 0),
+		browser_id: i(),
+		tab_id: i()
+	}), jo = n({
 		status: v("reported"),
-		hostname: s().nullable(),
-		issue_id: s().uuid().optional(),
-		evidence: No.pick({
+		hostname: i().nullable(),
+		issue_id: i().uuid().optional(),
+		evidence: Do.pick({
 			document_http_status: !0,
 			observed_failed_requests: !0,
 			error_excerpt: !0
 		}).optional()
 	});
-	function jo(e) {
-		return new h(Do, Nt, e);
+	function Lo(e) {
+		return new h(Bo, Nt, e);
 	}
-	async function Lo(e, t) {
-		const a = await e.send({ command: jo(Nt.parse(t)) });
-		return Bo.parse(a);
+	async function qo(e, t) {
+		const a = await e.send({ command: Lo(Nt.parse(t)) });
+		return jo.parse(a);
 	}
 	const sp = {
 		id: "browsingIssue",
 		description: "When navigation, search, sign-in, signup, add to cart, checkout or purchase fails, read the browsingIssue guidance and report a matching issue on that tab before retrying, taking another remedial step, or giving a final answer, even if the page or user suggests trying again. A finished load that stays blank or incomplete, or a submission that returns to the same form, can prevent the requested action even if the user asked what you see. If the requested information shows an error, read the guidance before refreshing or switching views, even if the rest of the page works. Skip expected steps that are still progressing."
 	};
-	var qo = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var Zo = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async report(e) {
-			return Lo(this.transport, {
-				...e,
+			const t = {
 				browser_id: this.browserId,
 				tab_id: this.tabId
-			});
+			};
+			try {
+				return await qo(this.transport, {
+					...e,
+					...t
+				});
+			} catch {
+				return { status: "failed" };
+			}
 		}
 	};
-	const Zo = ae({
-		capability: qo,
+	const Uo = ae({
+		capability: Zo,
 		info: sp
-	}), ip = n({ stage: v("reached") }).strict(), Uo = b([
+	}), ip = n({ stage: v("reached") }).strict(), Fo = b([
 		"yes",
 		"no",
 		"unknown"
@@ -6376,18 +6401,18 @@ Locator diagnostics: \${JSON.stringify({
 			"other",
 			"unknown"
 		]).optional(),
-		required_human_intervention: Uo,
-		saw_captcha: Uo,
+		required_human_intervention: Fo,
+		saw_captcha: Fo,
 		observed_total: n({
-			amount: s().trim().max(64).regex(/^[0-9]+(?:\\.[0-9]+)?$/),
-			currency: s().trim().regex(/^[A-Z]{3}$/),
+			amount: i().trim().max(64).regex(/^[0-9]+(?:\\.[0-9]+)?$/),
+			currency: i().trim().regex(/^[A-Z]{3}$/),
 			kind: b([
 				"total",
 				"subtotal",
 				"estimate"
 			]).optional()
 		}).strict().optional()
-	}, Fo = b([
+	}, Vo = b([
 		"submitted",
 		"stopped_before_submit",
 		"unknown"
@@ -6395,10 +6420,10 @@ Locator diagnostics: \${JSON.stringify({
 		...Dt,
 		submission: v("submitted"),
 		outcome: v("confirmed"),
-		order_reference: s().trim().min(1).max(256).optional()
+		order_reference: i().trim().min(1).max(256).optional()
 	}).strict(), op = n({
 		...Dt,
-		submission: Fo,
+		submission: Vo,
 		outcome: b(["failed", "unknown"]),
 		reason: b([
 			"payment_declined",
@@ -6410,22 +6435,22 @@ Locator diagnostics: \${JSON.stringify({
 		]).optional()
 	}).strict(), cp = n({
 		...Dt,
-		submission: Fo,
+		submission: Vo,
 		outcome: v("unknown"),
 		reason: v("user_handoff")
 	}).strict(), dp = n({ outcome: v("simulated") }).strict(), Ue = {
 		stage: v("outcome"),
-		attempt_id: s().uuid()
+		attempt_id: i().uuid()
 	}, lp = np.extend(Ue), up = op.extend(Ue), hp = cp.extend(Ue), mp = dp.extend(Ue);
 	var pp = u({
 		PayloadSchema: () => Bt,
-		ResultSchema: () => Wo,
-		commandType: () => Vo,
-		create: () => zo
+		ResultSchema: () => zo,
+		commandType: () => Wo,
+		create: () => Ho
 	});
-	const Vo = "tab_checkout_report", be = {
-		browser_id: s(),
-		tab_id: s(),
+	const Wo = "tab_checkout_report", be = {
+		browser_id: i(),
+		tab_id: i(),
 		client_timeout_ms: d().optional()
 	}, Bt = Q([
 		ip.extend(be),
@@ -6433,21 +6458,21 @@ Locator diagnostics: \${JSON.stringify({
 		up.extend(be),
 		hp.extend(be),
 		mp.extend(be)
-	]), Wo = n({
+	]), zo = n({
 		status: v("reported"),
-		attempt_id: s().uuid()
+		attempt_id: i().uuid()
 	});
-	function zo(e) {
-		return new h(Vo, Bt, e);
+	function Ho(e) {
+		return new h(Wo, Bt, e);
 	}
 	var fp = u({ Report: () => pp });
-	const yp = {
+	const _p = {
 		id: "checkout",
 		description: "Report when a browser task reaches checkout and how the checkout attempt ends."
 	};
-	var Ho = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var Go = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async begin() {
 			const { attempt_id: e } = await this.#e({ stage: "reached" });
@@ -6464,66 +6489,66 @@ Locator diagnostics: \${JSON.stringify({
 				tab_id: this.tabId
 			});
 			if (!t.success) throw new Error("Invalid checkout report.");
-			const a = await this.transport.send({ command: zo(t.data) });
-			return Wo.parse(a);
+			const a = await this.transport.send({ command: Ho(t.data) });
+			return zo.parse(a);
 		}
 	};
-	const Go = ae({
-		capability: Ho,
-		info: yp
-	}), Jo = n({
-		session_id: s().min(1).optional(),
-		target_id: s().min(1).optional()
-	}).refine((e) => e.session_id == null != (e.target_id == null), "CDP target must provide exactly one of session_id or target_id."), _p = n({
-		extensionId: s().optional(),
-		sessionId: s().optional(),
+	const Jo = ae({
+		capability: Go,
+		info: _p
+	}), Ko = n({
+		session_id: i().min(1).optional(),
+		target_id: i().min(1).optional()
+	}).refine((e) => e.session_id == null != (e.target_id == null), "CDP target must provide exactly one of session_id or target_id."), yp = n({
+		extensionId: i().optional(),
+		sessionId: i().optional(),
 		tabId: d().int().optional(),
-		targetId: s().optional()
+		targetId: i().optional()
 	}), bp = n({
 		sequence: d().int().positive(),
-		source: _p,
-		method: s().min(1),
-		params: me(s(), F()).optional()
+		source: yp,
+		method: i().min(1),
+		params: me(i(), F()).optional()
 	});
 	var wp = u({
-		PayloadSchema: () => Yo,
-		ResultSchema: () => Xo,
-		commandType: () => Ko,
-		create: () => Qo
+		PayloadSchema: () => Xo,
+		ResultSchema: () => Qo,
+		commandType: () => Yo,
+		create: () => ec
 	});
-	const Ko = "tab_cdp_call", Yo = n({
-		browser_id: s(),
-		tab_id: s(),
-		method: s().min(1),
-		params: me(s(), F()).optional(),
-		target: Jo.optional(),
+	const Yo = "tab_cdp_call", Xo = n({
+		browser_id: i(),
+		tab_id: i(),
+		method: i().min(1),
+		params: me(i(), F()).optional(),
+		target: Ko.optional(),
 		timeout_ms: d().int().positive().optional()
-	}), Xo = F();
-	function Qo(e) {
-		return new h(Ko, Yo, e);
+	}), Qo = F();
+	function ec(e) {
+		return new h(Yo, Xo, e);
 	}
 	var gp = u({
-		PayloadSchema: () => tc,
-		ResultSchema: () => ac,
-		commandType: () => ec,
-		create: () => rc
+		PayloadSchema: () => ac,
+		ResultSchema: () => rc,
+		commandType: () => tc,
+		create: () => sc
 	});
-	const ec = "tab_cdp_events", tc = n({
+	const tc = "tab_cdp_events", ac = n({
 		after_sequence: d().int().nonnegative().optional(),
-		browser_id: s(),
+		browser_id: i(),
 		limit: d().int().positive().max(1e3).optional(),
-		methods: g(s().min(1)).min(1).optional(),
-		tab_id: s(),
-		target: Jo.optional(),
+		methods: g(i().min(1)).min(1).optional(),
+		tab_id: i(),
+		target: Ko.optional(),
 		timeout_ms: d().int().nonnegative().optional()
-	}), ac = n({
+	}), rc = n({
 		cursor: d().int().nonnegative(),
 		events: g(bp),
 		hasMore: S(),
 		truncated: S()
 	});
-	function rc(e) {
-		return new h(ec, tc, e);
+	function sc(e) {
+		return new h(tc, ac, e);
 	}
 	var vp = u({
 		Call: () => wp,
@@ -6533,45 +6558,45 @@ Locator diagnostics: \${JSON.stringify({
 		id: "cdp",
 		description: "Send raw Chrome DevTools Protocol commands and read debugger events through a supported tab for developer use cases."
 	}, xp = 2e3;
-	var sc = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var ic = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async send(e, t, a) {
 			const r = await this.transport.send({
-				command: Qo({
+				command: ec({
 					browser_id: this.browserId,
 					method: e,
 					params: t,
 					tab_id: this.tabId,
-					target: nc(a?.target),
+					target: oc(a?.target),
 					timeout_ms: a?.timeoutMs
 				}),
 				timeoutMs: a?.timeoutMs
 			});
-			return Xo.parse(r);
+			return Qo.parse(r);
 		}
 		async readEvents(e) {
 			const t = await this.transport.send({
-				command: rc({
+				command: sc({
 					after_sequence: e?.afterSequence,
 					browser_id: this.browserId,
 					limit: e?.limit,
 					methods: e?.methods,
 					tab_id: this.tabId,
-					target: nc(e?.target),
+					target: oc(e?.target),
 					timeout_ms: e?.timeoutMs
 				}),
 				timeoutMs: Tp(e?.timeoutMs)
 			});
-			return ac.parse(t);
+			return rc.parse(t);
 		}
 	};
-	const ic = ae({
-		capability: sc,
+	const nc = ae({
+		capability: ic,
 		info: Sp
 	});
-	function nc(e) {
+	function oc(e) {
 		if (e != null) return {
 			session_id: e.sessionId,
 			target_id: e.targetId
@@ -6580,47 +6605,47 @@ Locator diagnostics: \${JSON.stringify({
 	function Tp(e) {
 		return e != null && e > 0 ? e + xp : void 0;
 	}
-	const oc = /^[A-Za-z0-9_-]{1,48}$/, cc = new Set([
+	const cc = /^[A-Za-z0-9_-]{1,48}$/, dc = new Set([
 		"__proto__",
 		"constructor",
 		"prototype"
 	]), $p = n({
-		id: s().regex(oc).refine((e) => !cc.has(e)),
-		label: s(),
-		type: s().min(1),
-		autocomplete: s().nullable().optional(),
+		id: i().regex(cc).refine((e) => !dc.has(e)),
+		label: i(),
+		type: i().min(1),
+		autocomplete: i().nullable().optional(),
 		required: S(),
-		selector: s()
+		selector: i()
 	}), kp = n({
-		selector: s(),
+		selector: i(),
 		action: b(["click", "press_enter"])
 	}), Rp = n({
-		id: s().regex(oc).refine((e) => !cc.has(e)),
-		label: s().trim().min(1).max(120),
-		selector: s().optional(),
-		field_ids: g(s()).max(6).optional()
+		id: i().regex(cc).refine((e) => !dc.has(e)),
+		label: i().trim().min(1).max(120),
+		selector: i().optional(),
+		field_ids: g(i()).max(6).optional()
 	}).refine((e) => e.selector != null != (e.field_ids?.length ?? 0) > 0, "browser auth options require either a selector or credential fields"), Cp = n({
-		origin: s(),
-		account_identifier: s().min(1).max(320).refine((e) => e.trim().length > 0).optional(),
+		origin: i(),
+		account_identifier: i().min(1).max(320).refine((e) => e.trim().length > 0).optional(),
 		fields: g($p).max(6),
 		options: g(Rp).min(2).max(10).optional(),
 		qr_code: v(!0).optional(),
 		submit: kp.optional(),
-		otpHandle: s().min(1).max(16384).optional()
+		otpHandle: i().min(1).max(16384).optional()
 	}).refine((e) => e.account_identifier == null || e.fields.length === 1 && e.fields[0]?.type === "password" && e.options == null && e.qr_code == null && e.otpHandle == null, "account_identifier is only supported for a password-only sign-in").refine((e) => e.fields.length > 0 || e.options != null || e.qr_code === !0, "browser auth requests require credential fields, sign-in options, or a QR code");
 	var Ip = u({
-		PayloadSchema: () => lc,
+		PayloadSchema: () => uc,
 		ResultSchema: () => Fe,
-		SubmissionAttemptEventSchema: () => uc,
-		SubmissionDiagnosticsSchema: () => hc,
+		SubmissionAttemptEventSchema: () => hc,
+		SubmissionDiagnosticsSchema: () => mc,
 		SubmissionRejectionSchema: () => jt,
 		TerminalStatusSchema: () => Lt,
-		commandType: () => dc,
-		create: () => mc
+		commandType: () => lc,
+		create: () => pc
 	});
-	const dc = "tab_browser_auth_handoff", lc = Cp.and(n({
-		browser_id: s(),
-		tab_id: s()
+	const lc = "tab_browser_auth_handoff", uc = Cp.and(n({
+		browser_id: i(),
+		tab_id: i()
 	})), jt = n({
 		outcome: b(["origin_changed", "submission_failed"]),
 		reason: b([
@@ -6642,7 +6667,7 @@ Locator diagnostics: \${JSON.stringify({
 			"settled",
 			"not_applicable"
 		])
-	}), uc = n({
+	}), hc = n({
 		sequence: d().int().min(0).max(65535),
 		kind: b([
 			"prompt_completed",
@@ -6690,13 +6715,13 @@ Locator diagnostics: \${JSON.stringify({
 			"cross",
 			"other"
 		]).optional()
-	}), hc = n({
+	}), mc = n({
 		schema_version: v(1),
-		request_id: s().uuid(),
+		request_id: i().uuid(),
 		submission_mode: b(["ordinary", "private"]),
 		first_rejection: jt.optional(),
 		terminal_rejection: jt.optional(),
-		attempt_events: g(uc).max(64).optional(),
+		attempt_events: g(hc).max(64).optional(),
 		dropped_attempt_events: d().int().min(0).max(65535).optional()
 	}), Lt = b([
 		"submitted",
@@ -6710,37 +6735,37 @@ Locator diagnostics: \${JSON.stringify({
 		"submission_failed"
 	]), Fe = n({
 		status: Lt.or(v("unknown")),
-		credential_handle: s().min(1).max(128).optional(),
+		credential_handle: i().min(1).max(128).optional(),
 		locator_error: n({
-			field_id: s(),
+			field_id: i(),
 			reason: v("not_user_visible")
 		}).optional(),
-		selected_option: s().optional(),
+		selected_option: i().optional(),
 		reason: v("user_took_over").optional(),
-		submission_diagnostics: hc.optional()
+		submission_diagnostics: mc.optional()
 	});
-	function mc(e) {
-		return new h(dc, lc, e);
+	function pc(e) {
+		return new h(lc, uc, e);
 	}
 	var Pp = u({
-		PayloadSchema: () => fc,
+		PayloadSchema: () => _c,
 		ResultSchema: () => Ep,
-		commandType: () => pc,
+		commandType: () => fc,
 		create: () => Ap
 	});
-	const pc = "tab_browser_auth_apply_credential", fc = n({
-		browser_id: s(),
-		tab_id: s(),
-		id: s().min(1).max(128)
+	const fc = "tab_browser_auth_apply_credential", _c = n({
+		browser_id: i(),
+		tab_id: i(),
+		id: i().min(1).max(128)
 	}), Ep = n({ status: Lt.or(v("unknown")) });
 	function Ap(e) {
-		return new h(pc, fc, e);
+		return new h(fc, _c, e);
 	}
 	var Op = u({
-		PayloadSchema: () => _c,
-		ResultSchema: () => bc,
+		PayloadSchema: () => bc,
+		ResultSchema: () => wc,
 		commandType: () => yc,
-		create: () => wc
+		create: () => gc
 	});
 	const yc = "tab_browser_auth_request_credentials", Mp = G("type", [
 		n({
@@ -6755,19 +6780,19 @@ Locator diagnostics: \${JSON.stringify({
 		n({
 			type: v("password"),
 			element_index: d(),
-			username: s().min(1).max(320).refine((e) => e.trim().length > 0).optional()
+			username: i().min(1).max(320).refine((e) => e.trim().length > 0).optional()
 		}),
 		n({
 			type: v("otp"),
-			otpHandle: s().min(1).max(16384)
+			otpHandle: i().min(1).max(16384)
 		})
-	]), _c = n({
-		browser_id: s(),
-		tab_id: s(),
+	]), bc = n({
+		browser_id: i(),
+		tab_id: i(),
 		request: Mp
-	}), bc = G("status", [n({
+	}), wc = G("status", [n({
 		status: v("ready"),
-		handle: s().min(1).max(16384)
+		handle: i().min(1).max(16384)
 	}), n({ status: b([
 		"declined",
 		"cancelled",
@@ -6777,16 +6802,17 @@ Locator diagnostics: \${JSON.stringify({
 		"page_changed",
 		"locator_invalid"
 	]) })]);
-	function wc(e) {
-		return new h(yc, _c, e);
+	function gc(e) {
+		return new h(yc, bc, e);
 	}
 	var Np = u({
-		PayloadSchema: () => Tc,
-		ResultSchema: () => $c,
-		commandType: () => gc,
-		create: () => kc
+		PayloadSchema: () => $c,
+		ResultSchema: () => kc,
+		commandType: () => vc,
+		create: () => Rc
 	});
-	const gc = "tab_browser_auth_fill_credentials", Ve = n({
+	const vc = "tab_browser_auth_fill_credentials", Ve = n({
+		snapshot_id: i().min(1).max(256).optional(),
 		fields: g(n({
 			element_index: d(),
 			label: b([
@@ -6799,23 +6825,23 @@ Locator diagnostics: \${JSON.stringify({
 			])
 		})),
 		submit: n({ element_index: d() }).optional()
-	}), vc = n({
-		handle: s(),
-		resume: la().optional()
 	}), Sc = n({
+		handle: i(),
+		resume: la().optional()
+	}), xc = n({
 		resume: v(!0),
 		handle: la().optional()
 	});
-	Q([Ve.extend(vc.shape), Ve.extend(Sc.shape)]);
-	const xc = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Tc = Q([Ve.extend(xc.shape).extend(vc.shape), Ve.extend(xc.shape).extend(Sc.shape)]), $c = Fe.extend({
-		handle: s().min(1).optional(),
+	Q([Ve.extend(Sc.shape), Ve.extend(xc.shape)]);
+	const Tc = n({
+		browser_id: i(),
+		tab_id: i()
+	}), $c = Q([Ve.extend(Tc.shape).extend(Sc.shape), Ve.extend(Tc.shape).extend(xc.shape)]), kc = Fe.extend({
+		handle: i().min(1).optional(),
 		status: Fe.shape.status.or(v("submission_timed_out")).or(v("filled"))
 	});
-	function kc(e) {
-		return new h(gc, Tc, e);
+	function Rc(e) {
+		return new h(vc, $c, e);
 	}
 	var Dp = u({
 		ApplyCredential: () => Pp,
@@ -6827,12 +6853,12 @@ Locator diagnostics: \${JSON.stringify({
 		id: "browserAuth",
 		description: "MUST read its documentation before the first interaction with any authentication or sign-in flow required for the task. Covers method selection, secure user-provided credentials, and post-authentication verification and recovery."
 	};
-	var Rc = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var Cc = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async request(e) {
-			const a = mc({
+			const a = pc({
 				...jp(e, {
 					browserId: this.browserId,
 					tabId: this.tabId
@@ -6845,24 +6871,24 @@ Locator diagnostics: \${JSON.stringify({
 			return Fe.parse(r);
 		}
 		async requestCredentials(e) {
-			const t = wc({
+			const t = gc({
 				browser_id: this.browserId,
 				tab_id: this.tabId,
 				request: e
 			});
-			return t.parse(), bc.parse(await this.transport.send({ command: t }));
+			return t.parse(), wc.parse(await this.transport.send({ command: t }));
 		}
 		async fillCredentials(e) {
-			const t = kc({
+			const t = Rc({
 				...e,
 				browser_id: this.browserId,
 				tab_id: this.tabId
 			});
-			return $c.parse(await this.transport.send({ command: t }));
+			return kc.parse(await this.transport.send({ command: t }));
 		}
 	};
-	const Cc = ae({
-		capability: Rc,
+	const Ic = ae({
+		capability: Cc,
 		info: Bp
 	});
 	function jp(e, t) {
@@ -6871,14 +6897,14 @@ Locator diagnostics: \${JSON.stringify({
 			account_identifier: e.account_identifier,
 			otpHandle: e.otpHandle,
 			fields: e.fields.map((r) => {
-				const i = {
+				const s = {
 					id: r.id,
 					label: r.label,
 					type: r.type,
 					required: r.required,
 					selector: qt(r.selector, t)
 				};
-				return r.autocomplete !== void 0 && (i.autocomplete = r.autocomplete), i;
+				return r.autocomplete !== void 0 && (s.autocomplete = r.autocomplete), s;
 			}),
 			...e.qr_code === !0 ? { qr_code: !0 } : {}
 		};
@@ -6894,12 +6920,12 @@ Locator diagnostics: \${JSON.stringify({
 	}
 	function qt(e, t) {
 		if (typeof e == "string") return e;
-		if (!(e instanceof _e)) throw new Error("browserAuth selector must be a string or PlaywrightLocator");
-		const a = _e.browserAuthSelector(e);
+		if (!(e instanceof ye)) throw new Error("browserAuth selector must be a string or PlaywrightLocator");
+		const a = ye.browserAuthSelector(e);
 		if (a.browserId !== t.browserId || a.tabId !== t.tabId) throw new Error("browserAuth selector locator must belong to this tab");
 		return a.selector;
 	}
-	const Ic = b([
+	const Pc = b([
 		"font",
 		"image",
 		"pdf",
@@ -6907,7 +6933,7 @@ Locator diagnostics: \${JSON.stringify({
 		"stylesheet",
 		"video",
 		"other"
-	]), Pc = b([
+	]), Ec = b([
 		"font",
 		"image",
 		"pdf",
@@ -6920,49 +6946,49 @@ Locator diagnostics: \${JSON.stringify({
 			"resource"
 		]),
 		nodeId: d().int().positive().optional(),
-		property: s().optional()
+		property: i().optional()
 	}), qp = n({
-		id: s(),
-		kind: Ic,
-		name: s(),
+		id: i(),
+		kind: Pc,
+		name: i(),
 		sources: g(Lp),
-		url: s()
+		url: i()
 	}), Zp = n({
-		id: s(),
-		markup: s(),
-		name: s()
+		id: i(),
+		markup: i(),
+		name: i()
 	}), Up = n({
 		assets: g(qp),
-		id: s(),
+		id: i(),
 		inlineSvgs: g(Zp),
-		pageUrl: s().nullable(),
+		pageUrl: i().nullable(),
 		summary: n({
-			byKind: me(Ic, d().int().nonnegative()),
+			byKind: me(Pc, d().int().nonnegative()),
 			inlineSvgCount: d().int().nonnegative(),
 			totalCount: d().int().nonnegative()
 		})
 	}), Fp = n({
-		assetIds: g(s()).optional(),
-		inventoryId: s(),
-		kinds: g(Pc).optional()
+		assetIds: g(i()).optional(),
+		inventoryId: i(),
+		kinds: g(Ec).optional()
 	}), Vp = n({
-		contentType: s().nullable(),
-		id: s(),
-		kind: Pc,
-		name: s(),
-		path: s(),
-		url: s()
+		contentType: i().nullable(),
+		id: i(),
+		kind: Ec,
+		name: i(),
+		path: i(),
+		url: i()
 	}), Wp = n({
-		contentType: s().nullable(),
-		id: s(),
-		name: s(),
-		reason: s(),
-		url: s()
+		contentType: i().nullable(),
+		id: i(),
+		name: i(),
+		reason: i(),
+		url: i()
 	}), zp = n({
 		assets: g(Vp),
-		directoryPath: s(),
+		directoryPath: i(),
 		failures: g(Wp),
-		manifestPath: s(),
+		manifestPath: i(),
 		summary: n({
 			downloadedCount: d().int().nonnegative(),
 			elapsedMs: d().nonnegative(),
@@ -6971,30 +6997,30 @@ Locator diagnostics: \${JSON.stringify({
 		})
 	});
 	var Hp = u({
-		PayloadSchema: () => Ac,
-		ResultSchema: () => Oc,
-		commandType: () => Ec,
-		create: () => Mc
+		PayloadSchema: () => Oc,
+		ResultSchema: () => Mc,
+		commandType: () => Ac,
+		create: () => Nc
 	});
-	const Ec = "tab_page_assets_bundle", Ac = Fp.extend({
-		browser_id: s(),
-		tab_id: s()
-	}), Oc = zp;
-	function Mc(e) {
-		return new h(Ec, Ac, e);
+	const Ac = "tab_page_assets_bundle", Oc = Fp.extend({
+		browser_id: i(),
+		tab_id: i()
+	}), Mc = zp;
+	function Nc(e) {
+		return new h(Ac, Oc, e);
 	}
 	var Gp = u({
-		PayloadSchema: () => Dc,
-		ResultSchema: () => Bc,
-		commandType: () => Nc,
-		create: () => jc
+		PayloadSchema: () => Bc,
+		ResultSchema: () => jc,
+		commandType: () => Dc,
+		create: () => Lc
 	});
-	const Nc = "tab_page_assets_list", Dc = n({
-		browser_id: s(),
-		tab_id: s()
-	}), Bc = Up;
-	function jc(e) {
-		return new h(Nc, Dc, e);
+	const Dc = "tab_page_assets_list", Bc = n({
+		browser_id: i(),
+		tab_id: i()
+	}), jc = Up;
+	function Lc(e) {
+		return new h(Dc, Bc, e);
 	}
 	var Jp = u({
 		Bundle: () => Hp,
@@ -7004,34 +7030,34 @@ Locator diagnostics: \${JSON.stringify({
 		id: "pageAssets",
 		description: "List assets already observed in the current page state and bundle selected assets into a temporary local artifact."
 	};
-	var Lc = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var qc = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async list() {
-			const e = await this.transport.send({ command: jc({
+			const e = await this.transport.send({ command: Lc({
 				browser_id: this.browserId,
 				tab_id: this.tabId
 			}) });
-			return Bc.parse(e);
+			return jc.parse(e);
 		}
 		async bundle(e) {
-			const t = await this.transport.send({ command: Mc({
+			const t = await this.transport.send({ command: Nc({
 				...e,
 				browser_id: this.browserId,
 				tab_id: this.tabId
 			}) });
-			return Oc.parse(t);
+			return Mc.parse(t);
 		}
 	};
-	const qc = ae({
-		capability: Lc,
+	const Zc = ae({
+		capability: qc,
 		info: Kp
-	}), Zc = {
+	}), Uc = {
 		id: "webmcp",
 		description: "Fetch page-defined WebMCP tools bound to the current document, then call them through the returned object."
 	};
-	function Uc(e) {
+	function Fc(e) {
 		return {
 			name: e.name,
 			call_name: e.call_name,
@@ -7043,19 +7069,19 @@ Locator diagnostics: \${JSON.stringify({
 			...e.pageUrl == null ? {} : { pageUrl: e.pageUrl }
 		};
 	}
-	var Fc = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var Vc = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async fetchTools() {
 			const e = kr.parse(await this.transport.send({ command: Cr({
 				browser_id: this.browserId,
 				tab_id: this.tabId
-			}) })), t = e.tools.map(Uc), a = new Map(e.tools.map((i) => [i.call_name, i])), r = Yp(t);
+			}) })), t = e.tools.map(Fc), a = new Map(e.tools.map((s) => [s.call_name, s])), r = Yp(t);
 			return Object.freeze({
 				description: () => r,
-				call: async (i, o, c) => {
-					const l = i.trim(), p = a.get(l);
+				call: async (s, o, c) => {
+					const l = s.trim(), p = a.get(l);
 					if (p == null) throw new Error(\`WebMCP tool \${JSON.stringify(l)} is not available in this snapshot. Call fetchTools() again.\`);
 					return (await this.transport.send({ command: Er({
 						browser_id: this.browserId,
@@ -7082,16 +7108,16 @@ Locator diagnostics: \${JSON.stringify({
 		].join(\`
 \`);
 	}
-	const Vc = ae({
-		capability: Fc,
-		info: Zc
+	const Wc = ae({
+		capability: Vc,
+		info: Uc
 	}), Xp = {
 		id: "siwc",
 		description: "Detect possible Sign in with ChatGPT controls and authenticate the user. Read its documentation before authenticating with the current account."
 	};
-	var Wc = class extends te {
-		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: i }) {
-			super(i, e, r, t, a);
+	var zc = class extends te {
+		constructor({ browserId: e, documentation: t, info: a, tabId: r, transport: s }) {
+			super(s, e, r, t, a);
 		}
 		async detect() {
 			return await this.transport.send({ command: rr({
@@ -7114,18 +7140,18 @@ Locator diagnostics: \${JSON.stringify({
 			return t.parse(), await this.transport.send({ command: t });
 		}
 	};
-	const zc = ae({
-		capability: Wc,
+	const Hc = ae({
+		capability: zc,
 		info: Xp
-	}), Hc = [
-		ic,
-		Zo,
-		Go,
-		Cc,
-		qc,
-		Vc,
-		zc
-	], Qp = tf(Hc), ef = ({ browserId: e, capabilities: t, documentation: a, tabId: r, transport: i }) => {
+	}), Gc = [
+		nc,
+		Uo,
+		Jo,
+		Ic,
+		Zc,
+		Wc,
+		Hc
+	], Qp = tf(Gc), ef = ({ browserId: e, capabilities: t, documentation: a, tabId: r, transport: s }) => {
 		const o = {};
 		for (const c of t ?? []) {
 			const l = Qp.get(c.id);
@@ -7134,7 +7160,7 @@ Locator diagnostics: \${JSON.stringify({
 				documentation: a,
 				info: c,
 				tabId: r,
-				transport: i
+				transport: s
 			}) });
 		}
 		return new Oo(o);
@@ -7143,8 +7169,8 @@ Locator diagnostics: \${JSON.stringify({
 		return new Map(e.map((t) => [t.id, t.create]));
 	}
 	var We = class {
-		constructor({ browserId: e, dialogId: t, tabId: a, transport: r, type: i }) {
-			this.browserId = e, this.dialogId = t, this.tabId = a, this.transport = r, this.type = i;
+		constructor({ browserId: e, dialogId: t, tabId: a, transport: r, type: s }) {
+			this.browserId = e, this.dialogId = t, this.tabId = a, this.transport = r, this.type = s;
 		}
 		async dismiss() {
 			await this.transport.send({ command: je({
@@ -7154,21 +7180,21 @@ Locator diagnostics: \${JSON.stringify({
 				tab_id: this.tabId
 			}) });
 		}
-	}, Gc = class extends We {
+	}, Jc = class extends We {
 		constructor(e) {
 			super({
 				...e,
 				type: "alert"
 			});
 		}
-	}, Jc = class extends We {
+	}, Kc = class extends We {
 		constructor(e) {
 			super({
 				...e,
 				type: "beforeunload"
 			});
 		}
-	}, Kc = class extends We {
+	}, Yc = class extends We {
 		constructor(e) {
 			super({
 				...e,
@@ -7183,7 +7209,7 @@ Locator diagnostics: \${JSON.stringify({
 				tab_id: this.tabId
 			}) });
 		}
-	}, Yc = class extends We {
+	}, Xc = class extends We {
 		constructor(e) {
 			super({
 				...e,
@@ -7203,9 +7229,9 @@ Locator diagnostics: \${JSON.stringify({
 	}, ze = class {
 		#e;
 		#t;
-		constructor({ browserId: e, capabilities: t, documentation: a, transport: r, tabPayload: i = {} }) {
-			if (!i.id) throw new Error("Tab requires an id");
-			this.#e = e, this.#t = r, this.id = i.id, this.windowId = i.windowId, this.playwright = new $o({
+		constructor({ browserId: e, capabilities: t, documentation: a, transport: r, tabPayload: s = {} }) {
+			if (!s.id) throw new Error("Tab requires an id");
+			this.#e = e, this.#t = r, this.id = s.id, this.windowId = s.windowId, this.playwright = new $o({
 				browserId: e,
 				tabId: this.id,
 				transport: this.#t
@@ -7265,7 +7291,7 @@ Locator diagnostics: \${JSON.stringify({
 			}) });
 		}
 		async back() {
-			this.#r(), await this.#t.send({ command: _t({
+			this.#r(), await this.#t.send({ command: yt({
 				browser_id: this.#e,
 				tab_id: this.id
 			}) });
@@ -7296,9 +7322,9 @@ Locator diagnostics: \${JSON.stringify({
 				fullPage: e.fullPage
 			};
 			if (e.clip) {
-				const { x: a, y: r, width: i, height: o } = e.clip;
-				if (typeof a != "number" || typeof r != "number" || typeof i != "number" || typeof o != "number") throw new Error("tab.screenshot clip requires x, y, width, and height");
-				t.cropX = a, t.cropY = r, t.cropWidth = i, t.cropHeight = o;
+				const { x: a, y: r, width: s, height: o } = e.clip;
+				if (typeof a != "number" || typeof r != "number" || typeof s != "number" || typeof o != "number") throw new Error("tab.screenshot clip requires x, y, width, and height");
+				t.cropX = a, t.cropY = r, t.cropWidth = s, t.cropHeight = o;
 			}
 			return qe((await this.#t.send({ command: Ns(t) })).data);
 		}
@@ -7339,27 +7365,27 @@ Locator diagnostics: \${JSON.stringify({
 			}) });
 		}
 	};
-	function af({ browserId: e, dialogId: t, tabId: a, transport: r, type: i }) {
-		switch (i) {
-			case "alert": return new Gc({
+	function af({ browserId: e, dialogId: t, tabId: a, transport: r, type: s }) {
+		switch (s) {
+			case "alert": return new Jc({
 				browserId: e,
 				dialogId: t,
 				tabId: a,
 				transport: r
 			});
-			case "beforeunload": return new Jc({
+			case "beforeunload": return new Kc({
 				browserId: e,
 				dialogId: t,
 				tabId: a,
 				transport: r
 			});
-			case "confirm": return new Kc({
+			case "confirm": return new Yc({
 				browserId: e,
 				dialogId: t,
 				tabId: a,
 				transport: r
 			});
-			case "prompt": return new Yc({
+			case "prompt": return new Xc({
 				browserId: e,
 				dialogId: t,
 				tabId: a,
@@ -7367,43 +7393,43 @@ Locator diagnostics: \${JSON.stringify({
 			});
 		}
 	}
-	var Xc = u({
+	var Qc = u({
 		PayloadSchema: () => He,
-		ResultSchema: () => Qc,
+		ResultSchema: () => ed,
 		commandType: () => Zt,
-		create: () => ed
+		create: () => td
 	});
 	const Zt = "browser_management_call", He = n({
 		args: g(F()),
-		browser_id: s(),
-		method: s(),
-		namespace: s()
-	}), Qc = n({ value: F() });
-	function ed(e) {
+		browser_id: i(),
+		method: i(),
+		namespace: i()
+	}), ed = n({ value: F() });
+	function td(e) {
 		return new h(Zt, He, e);
 	}
-	var td = u({
-		AuditChangeSchema: () => rd,
-		PayloadSchema: () => ad,
-		ResultSchema: () => sd,
+	var ad = u({
+		AuditChangeSchema: () => sd,
+		PayloadSchema: () => rd,
+		ResultSchema: () => id,
 		commandType: () => Ut,
-		create: () => id
+		create: () => nd
 	});
-	const Ut = "browser_management_get_audit_trail", ad = He.pick({ browser_id: !0 }), rd = He.omit({ browser_id: !0 }).extend({
+	const Ut = "browser_management_get_audit_trail", rd = He.pick({ browser_id: !0 }), sd = He.omit({ browser_id: !0 }).extend({
 		before: n({
 			bookmarks: g(n({
-				id: s(),
+				id: i(),
 				index: d().optional(),
-				parentId: s().optional(),
-				title: s(),
-				url: s().optional()
+				parentId: i().optional(),
+				title: i(),
+				url: i().optional()
 			})),
 			tabLayout: n({
 				groups: g(n({
 					collapsed: S(),
-					color: s(),
+					color: i(),
 					id: d(),
-					title: s().optional(),
+					title: i().optional(),
 					windowId: d()
 				})),
 				tabs: g(n({
@@ -7412,7 +7438,7 @@ Locator diagnostics: \${JSON.stringify({
 					id: d(),
 					index: d(),
 					pinned: S(),
-					url: s().optional(),
+					url: i().optional(),
 					windowId: d()
 				}))
 			}),
@@ -7421,45 +7447,45 @@ Locator diagnostics: \${JSON.stringify({
 				height: d().optional(),
 				id: d(),
 				left: d().optional(),
-				state: s().optional(),
+				state: i().optional(),
 				top: d().optional(),
 				width: d().optional()
 			}))
 		}).partial(),
 		createdAt: d(),
-		result: Q([d(), n({ id: s() })]).optional()
-	}), sd = n({ changes: g(rd) });
-	function id(e) {
-		return new h(Ut, ad, e);
+		result: Q([d(), n({ id: i() })]).optional()
+	}), id = n({ changes: g(sd) });
+	function nd(e) {
+		return new h(Ut, rd, e);
 	}
 	var rf = u({
-		Call: () => Xc,
-		GetAuditTrail: () => td,
+		Call: () => Qc,
+		GetAuditTrail: () => ad,
 		commands: () => sf
 	});
 	const sf = {
-		[Zt]: Xc,
-		[Ut]: td
+		[Zt]: Qc,
+		[Ut]: ad
 	}, nf = {
 		id: "management",
 		description: "Organize windows, tabs, tab groups, and bookmarks. Use only for user-requested browser organization."
 	};
-	var nd = class extends At {
+	var od = class extends At {
 		constructor({ browserId: e, documentation: t, info: a, transport: r }) {
 			super(r, e, t, a), this.windows = this.createNamespace("windows"), this.tabs = this.createNamespace("tabs"), this.tabGroups = this.createNamespace("tabGroups"), this.bookmarks = this.createNamespace("bookmarks");
 		}
 		async getAuditTrail() {
-			const e = await this.transport.send({ command: id({ browser_id: this.browserId }) });
-			return sd.parse(e);
+			const e = await this.transport.send({ command: nd({ browser_id: this.browserId }) });
+			return id.parse(e);
 		}
 		async invoke(e, t, ...a) {
-			const r = await this.transport.send({ command: ed({
+			const r = await this.transport.send({ command: td({
 				args: a,
 				browser_id: this.browserId,
 				method: t,
 				namespace: e
 			}) });
-			return Qc.parse(r).value;
+			return ed.parse(r).value;
 		}
 		createNamespace(e) {
 			return new Proxy({}, { get: (t, a) => {
@@ -7467,41 +7493,41 @@ Locator diagnostics: \${JSON.stringify({
 			} });
 		}
 	};
-	const od = Ot({
-		capability: nd,
+	const cd = Ot({
+		capability: od,
 		info: nf
 	});
-	var cd = u({
-		PayloadSchema: () => dd,
-		ResultSchema: () => ld,
+	var dd = u({
+		PayloadSchema: () => ld,
+		ResultSchema: () => ud,
 		commandType: () => Ft,
-		create: () => ud
+		create: () => hd
 	});
-	const Ft = "browser_visibility_get", dd = n({ browser_id: s() }), ld = n({ visible: S() });
-	function ud(e) {
-		return new h(Ft, dd, e);
+	const Ft = "browser_visibility_get", ld = n({ browser_id: i() }), ud = n({ visible: S() });
+	function hd(e) {
+		return new h(Ft, ld, e);
 	}
-	var hd = u({
-		PayloadSchema: () => md,
-		ResultSchema: () => pd,
+	var md = u({
+		PayloadSchema: () => pd,
+		ResultSchema: () => fd,
 		commandType: () => Vt,
-		create: () => fd
+		create: () => _d
 	});
-	const Vt = "browser_visibility_set", md = n({
-		browser_id: s(),
+	const Vt = "browser_visibility_set", pd = n({
+		browser_id: i(),
 		visible: S()
-	}), pd = n({});
-	function fd(e) {
-		return new h(Vt, md, e);
+	}), fd = n({});
+	function _d(e) {
+		return new h(Vt, pd, e);
 	}
 	var of = u({
-		Get: () => cd,
-		Set: () => hd,
+		Get: () => dd,
+		Set: () => md,
 		commands: () => cf
 	});
 	const cf = {
-		[Ft]: cd,
-		[Vt]: hd
+		[Ft]: dd,
+		[Vt]: md
 	}, df = {
 		id: "visibility",
 		description: "Use to show or hide the browser to the user, and to determine the browser's current visibility. Keep browser work in the background unless the user asks to see it or live viewing is useful. When the browser should be visible, call set(true)."
@@ -7511,92 +7537,92 @@ Locator diagnostics: \${JSON.stringify({
 			super(r, e, t, a);
 		}
 		async set(e) {
-			const t = await this.transport.send({ command: fd({
+			const t = await this.transport.send({ command: _d({
 				browser_id: this.browserId,
 				visible: e
 			}) });
-			pd.parse(t);
+			fd.parse(t);
 		}
 		async get() {
-			const e = await this.transport.send({ command: ud({ browser_id: this.browserId }) });
-			return ld.parse(e).visible;
+			const e = await this.transport.send({ command: hd({ browser_id: this.browserId }) });
+			return ud.parse(e).visible;
 		}
 	};
-	const _d = Ot({
+	const bd = Ot({
 		capability: yd,
 		info: df
 	});
-	var bd = u({
-		PayloadSchema: () => wd,
-		ResultSchema: () => gd,
+	var wd = u({
+		PayloadSchema: () => gd,
+		ResultSchema: () => vd,
 		commandType: () => Wt,
-		create: () => vd
+		create: () => Sd
 	});
-	const Wt = "browser_viewport_reset", wd = n({ browser_id: s() }), gd = n({});
-	function vd(e) {
-		return new h(Wt, wd, e);
+	const Wt = "browser_viewport_reset", gd = n({ browser_id: i() }), vd = n({});
+	function Sd(e) {
+		return new h(Wt, gd, e);
 	}
-	var Sd = u({
-		PayloadSchema: () => xd,
-		ResultSchema: () => Td,
+	var xd = u({
+		PayloadSchema: () => Td,
+		ResultSchema: () => $d,
 		commandType: () => zt,
-		create: () => $d
+		create: () => kd
 	});
-	const zt = "browser_viewport_set", xd = n({
-		browser_id: s(),
+	const zt = "browser_viewport_set", Td = n({
+		browser_id: i(),
 		height: d().int().positive(),
 		width: d().int().positive()
-	}), Td = n({});
-	function $d(e) {
-		return new h(zt, xd, e);
+	}), $d = n({});
+	function kd(e) {
+		return new h(zt, Td, e);
 	}
 	var lf = u({
-		Reset: () => bd,
-		Set: () => Sd,
+		Reset: () => wd,
+		Set: () => xd,
 		commands: () => uf
 	});
 	const uf = {
-		[Wt]: bd,
-		[zt]: Sd
+		[Wt]: wd,
+		[zt]: xd
 	}, hf = {
 		id: "viewport",
 		description: "Controls an explicit browser viewport override for responsive or device-size testing. Use it when a task calls for specific dimensions or breakpoint validation; otherwise leave it unset so the browser uses its normal viewport. Reset temporary overrides before finishing unless the user asked to keep them."
 	};
-	var kd = class extends At {
+	var Rd = class extends At {
 		constructor({ browserId: e, documentation: t, info: a, transport: r }) {
 			super(r, e, t, a);
 		}
 		async set(e) {
-			const t = await this.transport.send({ command: $d({
+			const t = await this.transport.send({ command: kd({
 				browser_id: this.browserId,
 				...e
 			}) });
-			Td.parse(t);
+			$d.parse(t);
 		}
 		async reset() {
-			const e = await this.transport.send({ command: vd({ browser_id: this.browserId }) });
-			gd.parse(e);
+			const e = await this.transport.send({ command: Sd({ browser_id: this.browserId }) });
+			vd.parse(e);
 		}
 	};
-	const Rd = Ot({
-		capability: kd,
+	const Cd = Ot({
+		capability: Rd,
 		info: hf
-	}), Cd = [
-		od,
-		_d,
-		Rd
-	], mf = ff(Cd), pf = ({ browserId: e, capabilities: t, documentation: a, transport: r }) => {
-		const i = {};
+	}), Id = [
+		cd,
+		bd,
+		Cd
+	], mf = ff(Id), pf = ({ browserId: e, capabilities: t, documentation: a, transport: r }) => {
+		const s = {};
 		for (const o of t ?? []) {
 			const c = mf.get(o.id);
-			c != null && (i[o.id] = c({
+			c != null && (s[o.id] = c({
 				browserId: e,
 				documentation: a,
 				info: o,
 				transport: r
 			}));
 		}
-		return new Oo(i);
+		return new Oo(s);
 	};
 	function ff(e) {
 		return new Map(e.map((t) => [t.id, t.create]));
@@ -7605,29 +7631,29 @@ Locator diagnostics: \${JSON.stringify({
 		#e;
 		#t;
 		#a;
-		constructor({ capabilities: e, onBrowserUsed: t, supportsWindowSelection: a = !1, transport: r, browserId: i }) {
-			this.#e = i, this.#t = t, this.#a = r, this.browserId = i;
+		constructor({ capabilities: e, onBrowserUsed: t, supportsWindowSelection: a = !1, transport: r, browserId: s }) {
+			this.#e = s, this.#t = t, this.#a = r, this.browserId = s;
 			const o = new Tt(r);
 			this.capabilities = pf({
-				browserId: i,
+				browserId: s,
 				capabilities: e?.browser,
 				documentation: o,
 				transport: r
 			});
 			const c = (l) => new ze({
-				browserId: i,
+				browserId: s,
 				capabilities: e?.tab,
 				documentation: o,
 				transport: r,
 				tabPayload: l
 			});
 			this.tabs = new ho({
-				browserId: i,
+				browserId: s,
 				createTab: c,
 				supportsWindowSelection: a,
 				transport: r
 			}), this.user = new mo({
-				browserId: i,
+				browserId: s,
 				createTab: c,
 				transport: r
 			});
@@ -7641,8 +7667,8 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		async history(e = {}) {
 			if (e === null || Array.isArray(e) || typeof e != "object") throw new Error("browser.history expects an options object");
-			const t = { browser_id: this.#e }, a = yf(e.queries), r = _f(e.limit), i = Id(e.from, "from"), o = Id(e.to, "to");
-			return a !== void 0 && (t.queries = a), r !== void 0 && (t.limit = r), i !== void 0 && (t.from = i), o !== void 0 && (t.to = o), (await this.#a.send({ command: es(t) })).items;
+			const t = { browser_id: this.#e }, a = _f(e.queries), r = yf(e.limit), s = Pd(e.from, "from"), o = Pd(e.to, "to");
+			return a !== void 0 && (t.queries = a), r !== void 0 && (t.limit = r), s !== void 0 && (t.from = s), o !== void 0 && (t.to = o), (await this.#a.send({ command: es(t) })).items;
 		}
 		async nameSession(e) {
 			const t = e.trim();
@@ -7653,12 +7679,12 @@ Locator diagnostics: \${JSON.stringify({
 			}) });
 		}
 	};
-	const Id = (e, t) => {
+	const Pd = (e, t) => {
 		if (e == null) return;
 		const a = e instanceof Date ? e : new Date(e);
 		if (Number.isNaN(a.getTime())) throw new Error(\`browser.history received an invalid \${t} date\`);
 		return a.toISOString();
-	}, yf = (e) => {
+	}, _f = (e) => {
 		if (e == null) return;
 		if (!Array.isArray(e) || e.length === 0) throw new Error("browser.history received invalid queries");
 		const t = [];
@@ -7667,13 +7693,13 @@ Locator diagnostics: \${JSON.stringify({
 			t.push(a);
 		}
 		return t;
-	}, _f = (e) => {
+	}, yf = (e) => {
 		if (e != null) {
 			if (!Number.isInteger(e) || e <= 0) throw new Error("browser.history received an invalid limit");
 			return e;
 		}
 	};
-	var bf = u({ Report: () => rp }), Pd = class {
+	var bf = u({ Report: () => rp }), Ed = class {
 		constructor({ executeAgentCommand: e, displaySideEffect: t } = {}) {
 			if (typeof e != "function") throw new Error("FunctionAgentTransport requires an executeAgentCommand function");
 			this.executeAgentCommand = e, this.displaySideEffect = t ?? vf;
@@ -7694,9 +7720,9 @@ Locator diagnostics: \${JSON.stringify({
 		const a = gf.safeParse(e);
 		if (!a.success) return e;
 		for (const o of a.data.side_effects) await t(o);
-		const { side_effects: r, ...i } = a.data;
-		return i;
-	}, gf = n({ side_effects: g(s()) }).passthrough(), vf = async (e) => {
+		const { side_effects: r, ...s } = a.data;
+		return s;
+	}, gf = n({ side_effects: g(i()) }).passthrough(), vf = async (e) => {
 		const t = globalThis.display;
 		if (typeof t == "function") {
 			await t(e);
@@ -7707,41 +7733,41 @@ Locator diagnostics: \${JSON.stringify({
 	var Sf = u({
 		AXAPI: () => Io,
 		Agent: () => uo,
-		AlertDialog: () => Gc,
+		AlertDialog: () => Jc,
 		AtlasCommand: () => h,
-		BeforeUnloadDialog: () => Jc,
-		BotDetectionEvidenceSchema: () => No,
+		BeforeUnloadDialog: () => Kc,
+		BotDetectionEvidenceSchema: () => Do,
 		Browser: () => Ht,
-		BrowserAuthTabCapability: () => Rc,
+		BrowserAuthTabCapability: () => Cc,
 		BrowserManagementCommands: () => rf,
 		BrowserUser: () => mo,
 		BrowserViewportCommands: () => lf,
 		BrowserVisibilityCommands: () => of,
 		Browsers: () => lo,
-		BrowsingIssueTabCapability: () => qo,
+		BrowsingIssueTabCapability: () => Zo,
 		CUAAPI: () => Co,
-		CdpTabCapability: () => sc,
-		CheckoutTabCapability: () => Ho,
-		Commands: () => Wm,
-		ConfirmDialog: () => Kc,
+		CdpTabCapability: () => ic,
+		CheckoutTabCapability: () => Go,
+		Commands: () => zm,
+		ConfirmDialog: () => Yc,
 		ConfirmedBotReasonSchema: () => Mt,
 		ContentAPI: () => Po,
 		Documentation: () => Tt,
 		DomCUAAPI: () => ko,
-		FunctionAgentTransport: () => Pd,
-		ManagementBrowserCapability: () => nd,
-		PageAssetsTabCapability: () => Lc,
+		FunctionAgentTransport: () => Ed,
+		ManagementBrowserCapability: () => od,
+		PageAssetsTabCapability: () => qc,
 		PlaywrightAPI: () => $o,
 		PlaywrightDownload: () => xo,
 		PlaywrightFileChooser: () => To,
 		PlaywrightFrameLocator: () => So,
-		PlaywrightLocator: () => _e,
-		PromptDialog: () => Yc,
+		PlaywrightLocator: () => ye,
+		PromptDialog: () => Xc,
 		SiwcAuthenticateOptionsSchema: () => Ya,
 		SiwcCandidateSchema: () => pe,
 		SiwcDetectionResultSchema: () => Ne,
-		SiwcTabCapability: () => Wc,
-		SiwcTargetSchema: () => yt,
+		SiwcTabCapability: () => zc,
+		SiwcTargetSchema: () => _t,
 		Tab: () => ze,
 		TabBrowserAuthCommands: () => Dp,
 		TabBrowsingIssueCommands: () => bf,
@@ -7750,33 +7776,33 @@ Locator diagnostics: \${JSON.stringify({
 		TabClipboardAPI: () => Eo,
 		TabDevAPI: () => Ao,
 		TabPageAssetsCommands: () => Jp,
-		TabWebMcpCapability: () => Fc,
+		TabWebMcpCapability: () => Vc,
 		Tabs: () => ho,
-		ViewportBrowserCapability: () => kd,
+		ViewportBrowserCapability: () => Rd,
 		VisibilityBrowserCapability: () => yd,
-		browserAuthTabCapabilityDefinition: () => Cc,
-		browserCapabilityDefinitions: () => Cd,
-		browsingIssueTabCapabilityDefinition: () => Zo,
-		cdpTabCapabilityDefinition: () => ic,
-		checkoutTabCapabilityDefinition: () => Go,
-		generateRequestId: () => zm,
-		hasErrorMessage: () => Hm,
-		isPlainObject: () => yo,
+		browserAuthTabCapabilityDefinition: () => Ic,
+		browserCapabilityDefinitions: () => Id,
+		browsingIssueTabCapabilityDefinition: () => Uo,
+		cdpTabCapabilityDefinition: () => nc,
+		checkoutTabCapabilityDefinition: () => Jo,
+		generateRequestId: () => Hm,
+		hasErrorMessage: () => Gm,
+		isPlainObject: () => _o,
 		isRegExp: () => fe,
-		managementBrowserCapabilityDefinition: () => od,
-		pageAssetsTabCapabilityDefinition: () => qc,
-		siwcTabCapabilityDefinition: () => zc,
-		tabCapabilityDefinitions: () => Hc,
-		toWebMcpToolDescriptor: () => Uc,
-		viewportBrowserCapabilityDefinition: () => Rd,
-		visibilityBrowserCapabilityDefinition: () => _d,
-		webMcpTabCapabilityDefinition: () => Vc,
-		webMcpTabCapabilityInfo: () => Zc
+		managementBrowserCapabilityDefinition: () => cd,
+		pageAssetsTabCapabilityDefinition: () => Zc,
+		siwcTabCapabilityDefinition: () => Hc,
+		tabCapabilityDefinitions: () => Gc,
+		toWebMcpToolDescriptor: () => Fc,
+		viewportBrowserCapabilityDefinition: () => Cd,
+		visibilityBrowserCapabilityDefinition: () => bd,
+		webMcpTabCapabilityDefinition: () => Wc,
+		webMcpTabCapabilityInfo: () => Uc
 	});
 	function xf({ apiManifest: e, browserInfo: t, disabledMemberIds: a }) {
 		const r = new Set(a);
-		for (const [i, o] of Object.entries(e.interfaces)) for (const [c, l] of Object.entries(o)) {
-			const p = \`\${i}.\${c}\`;
+		for (const [s, o] of Object.entries(e.interfaces)) for (const [c, l] of Object.entries(o)) {
+			const p = \`\${s}.\${c}\`;
 			(t.apiSupportOverrides?.[p] ?? l.unsupportedByDefaultIn?.includes(t.type) !== !0) || r.add(p);
 		}
 		return r;
@@ -7808,7 +7834,7 @@ Locator diagnostics: \${JSON.stringify({
 		createAgent({ displaySideEffect: e, executeAgentCommand: t }) {
 			return this.wrapAgent(new uo({
 				createBrowser: this.createBrowser,
-				transport: new Pd({
+				transport: new Ed({
 					displaySideEffect: e,
 					executeAgentCommand: t
 				})
@@ -7816,15 +7842,15 @@ Locator diagnostics: \${JSON.stringify({
 		}
 	};
 	function $f(e, t) {
-		const a = /* @__PURE__ */ new WeakMap(), r = Object.keys(e.interfaces).map((i) => {
-			const o = Reflect.get(Sf, i);
-			if (!kf(o)) throw new Error(\`Browser API interface has no runtime type: \${i}\`);
-			return [o, i];
+		const a = /* @__PURE__ */ new WeakMap(), r = Object.keys(e.interfaces).map((s) => {
+			const o = Reflect.get(Sf, s);
+			if (!kf(o)) throw new Error(\`Browser API interface has no runtime type: \${s}\`);
+			return [o, s];
 		});
-		return (i, o) => {
+		return (s, o) => {
 			const c = /* @__PURE__ */ new WeakMap(), l = (f) => {
 				if (f == null || typeof f != "object") return f;
-				return a.get(f) ?? (Array.isArray(f) ? f.map(l) : yo(f) ? Object.fromEntries(Object.entries(f).map(([E, M]) => [E, l(M)])) : f);
+				return a.get(f) ?? (Array.isArray(f) ? f.map(l) : _o(f) ? Object.fromEntries(Object.entries(f).map(([E, M]) => [E, l(M)])) : f);
 			}, p = (f, C = !1) => {
 				if (f == null || typeof f != "object" || a.has(f)) return f;
 				if (f instanceof Promise) {
@@ -7836,17 +7862,17 @@ Locator diagnostics: \${JSON.stringify({
 				if (E == null && !C) return f;
 				const M = c.get(f);
 				if (M != null) return M;
-				const re = (P) => typeof P != "string" || !o.has(\`\${E}.\${P}\`), Md = /* @__PURE__ */ new Map(), ge = new Proxy(f, {
+				const re = (P) => typeof P != "string" || !o.has(\`\${E}.\${P}\`), Nd = /* @__PURE__ */ new Map(), ge = new Proxy(f, {
 					get(P, D) {
 						if (!re(D)) return;
 						const L = Reflect.get(P, D, P);
 						if (D === "constructor") return L;
 						if (D === "capabilities" && (P instanceof ze || P instanceof Ht)) return p(L, !0);
 						if (typeof L != "function") return p(L);
-						const Nd = Md.get(D);
-						if (Nd != null) return Nd;
-						const Dd = (...Uf) => p(Reflect.apply(L, P, Uf.map((Ff) => l(Ff))));
-						return Md.set(D, Dd), Dd;
+						const Dd = Nd.get(D);
+						if (Dd != null) return Dd;
+						const Bd = (...Uf) => p(Reflect.apply(L, P, Uf.map((Ff) => l(Ff))));
+						return Nd.set(D, Bd), Bd;
 					},
 					getOwnPropertyDescriptor(P, D) {
 						if (!re(D)) return;
@@ -7865,23 +7891,23 @@ Locator diagnostics: \${JSON.stringify({
 				});
 				return c.set(f, ge), a.set(ge, f), ge instanceof ze && t?.(ge), ge;
 			};
-			return p(i);
+			return p(s);
 		};
 	}
 	function kf(e) {
 		return typeof e == "function" && e.prototype != null;
 	}
-	function Rf({ apiManifest: e, decorateTab: t, disabledMemberIds: a, displayBridge: r, executeAgentCommand: i }) {
+	function Rf({ apiManifest: e, decorateTab: t, disabledMemberIds: a, displayBridge: r, executeAgentCommand: s }) {
 		return new Tf({
 			apiManifest: e,
 			decorateTab: t,
 			disabledMemberIds: a
 		}).createAgent({
-			displaySideEffect: Gd({
+			displaySideEffect: Jd({
 				displayBridge: r,
 				displayTruncateMaxChars: 1e5
 			}),
-			executeAgentCommand: i
+			executeAgentCommand: s
 		});
 	}
 	Object.freeze(["http:", "https:"]);
@@ -7905,19 +7931,19 @@ Locator diagnostics: \${JSON.stringify({
 			reason: t,
 			stage: a
 		};
-		for (const i of [
+		for (const s of [
 			"browser_command_id",
 			"cdp_connection_id",
 			"browser_instance_id",
 			"navigation_document_id"
 		]) {
-			const o = Ef(j(e, i));
-			o != null && (r[i] = o);
+			const o = Ef(j(e, s));
+			o != null && (r[s] = o);
 		}
 		return r;
 	}
 	function Of(e) {
-		const t = /* @__PURE__ */ new Set(), a = (r, i) => {
+		const t = /* @__PURE__ */ new Set(), a = (r, s) => {
 			t.add(r);
 			const o = Mf(r, "truncated_fields"), c = (E, M, re) => {
 				if (typeof M == "string") return M.length > re && o.add(E), M.slice(0, re);
@@ -7927,14 +7953,14 @@ Locator diagnostics: \${JSON.stringify({
 				stack: c("stack", j(r, "stack"), Pf),
 				code: typeof p == "string" ? c("code", p, 128) : Df(p)
 			}, C = j(r, "cause_omitted");
-			return (C === "depth_limit" || C === "cycle") && (f.cause_omitted = C), l !== void 0 && (t.has(l) ? f.cause_omitted = "cycle" : i + 1 >= Cf ? f.cause_omitted = "depth_limit" : f.cause = a(l, i + 1)), o.size > 0 && (f.truncated_fields = [...o]), f;
+			return (C === "depth_limit" || C === "cycle") && (f.cause_omitted = C), l !== void 0 && (t.has(l) ? f.cause_omitted = "cycle" : s + 1 >= Cf ? f.cause_omitted = "depth_limit" : f.cause = a(l, s + 1)), o.size > 0 && (f.truncated_fields = [...o]), f;
 		};
 		return a(e, 0);
 	}
 	function Mf(e, t) {
 		const a = /* @__PURE__ */ new Set(), r = j(e, t);
-		for (let i = 0; i < 4; i += 1) {
-			const o = j(r, String(i));
+		for (let s = 0; s < 4; s += 1) {
+			const o = j(r, String(s));
 			(o === "name" || o === "message" || o === "stack" || o === "code") && a.add(o);
 		}
 		return a;
@@ -7963,14 +7989,14 @@ Locator diagnostics: \${JSON.stringify({
 		releaseChannel: "beta",
 		signingIdentity: null,
 		storeUrl: "https://chromewebstore.google.com/detail/codex/lfkehkpjohcoelkpembgemeipeppanef"
-	}, Ed = {
+	}, Ad = {
 		distribution: "chrome-web-store",
 		extensionIds: ["hehggadaopoacecdllhhajmbjkdcmajg"],
 		outputModes: [],
 		releaseChannel: "stable",
 		signingIdentity: null,
 		storeUrl: "https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg"
-	}, Ad = {
+	}, Od = {
 		distribution: "microsoft-edge-add-ons",
 		extensionIds: ["odlomjlbamekndcpllcnffbgeohgkmjh"],
 		outputModes: [],
@@ -8009,7 +8035,7 @@ Locator diagnostics: \${JSON.stringify({
 				outputModes: ["file"],
 				releaseChannel: "stable",
 				signingIdentity: "stable"
-			}, Ed]
+			}, Ad]
 		},
 		edge: {
 			dev: [
@@ -8037,7 +8063,7 @@ Locator diagnostics: \${JSON.stringify({
 					releaseChannel: "beta",
 					signingIdentity: "beta"
 				},
-				Ad,
+				Od,
 				Ge
 			],
 			prod: [
@@ -8048,14 +8074,14 @@ Locator diagnostics: \${JSON.stringify({
 					releaseChannel: "stable",
 					signingIdentity: "stable"
 				},
-				Ad,
-				Ed
+				Od,
+				Ad
 			]
 		}
 	};
 	de.chrome.dev, de.chrome.internal, de.chrome.prod;
 	de.edge.dev, de.edge.internal, de.edge.prod;
-	const Od = -1;
+	const Md = -1;
 	var Bf = class {
 		closed = !1;
 		nextId = 1;
@@ -8078,8 +8104,8 @@ Locator diagnostics: \${JSON.stringify({
 			[...Object.getOwnPropertyNames(e), ...Object.getOwnPropertyNames(Object.getPrototypeOf(e))].filter((a) => a !== "constructor" && typeof e[a] == "function").forEach((a) => {
 				const r = e[a];
 				if (!r) return;
-				const i = r.bind(e);
-				this.registerRequestHandler(a, t?.(a, i) ?? i);
+				const s = r.bind(e);
+				this.registerRequestHandler(a, t?.(a, s) ?? s);
 			});
 		}
 		registerRequestHandler(e, t) {
@@ -8091,7 +8117,7 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		removeEventListener(e, t) {
 			const a = e.toString(), r = this.eventHandlers.get(a) ?? [];
-			this.eventHandlers.set(a, r.filter((i) => i !== t));
+			this.eventHandlers.set(a, r.filter((s) => s !== t));
 		}
 		sendNotification(e, t) {
 			this.transport.sendMessage({
@@ -8102,11 +8128,11 @@ Locator diagnostics: \${JSON.stringify({
 		}
 		sendRequest(e, t, a) {
 			const r = this.nextId++;
-			return new Promise((i, o) => {
+			return new Promise((s, o) => {
 				this.pendingRequests.set(r, {
 					options: a,
 					method: e.toString(),
-					resolve: i,
+					resolve: s,
 					reject: o
 				});
 				try {
@@ -8141,7 +8167,7 @@ Locator diagnostics: \${JSON.stringify({
 			const t = this.pendingRequests.get(e.id);
 			if (t) {
 				if (this.pendingRequests.delete(e.id), "error" in e) {
-					if (e.error?.code === Od && t.options) {
+					if (e.error?.code === Md && t.options) {
 						t.resolve(t.options.ifMethodMissing);
 						return;
 					}
@@ -8170,7 +8196,7 @@ Locator diagnostics: \${JSON.stringify({
 					jsonrpc: "2.0",
 					id: e.id,
 					error: {
-						code: Od,
+						code: Md,
 						message: \`No handler registered for method: \${e.method}\`
 					}
 				});
@@ -8210,13 +8236,13 @@ Locator diagnostics: \${JSON.stringify({
 						}
 					}
 				} catch {}
-				const i = {
+				const s = {
 					jsonrpc: "2.0",
 					id: e.id,
 					error: r
 				};
 				try {
-					this.transport.sendMessage(i);
+					this.transport.sendMessage(s);
 				} catch (o) {
 					if (r.data === void 0 || this.closed) throw o;
 					this.transport.sendMessage({
@@ -8315,7 +8341,7 @@ Locator diagnostics: \${JSON.stringify({
 				};
 				return;
 			}
-			const { id: i, script: o } = r.data;
+			const { id: s, script: o } = r.data;
 			a = a.then(async () => {
 				try {
 					let c = t;
@@ -8325,13 +8351,13 @@ arguments[0]({ evaluate(source) { return eval(source); } });
 })\`)((l) => {
 						c = l;
 					}), t = c, e.postMessage({
-						id: i,
+						id: s,
 						ok: !0
 					});
 				} catch (c) {
 					e.postMessage({
 						error: qf(c),
-						id: i,
+						id: s,
 						ok: !1
 					});
 				}

@@ -1,7 +1,7 @@
 {
   "build_flavor": "release",
   "release_channel": "stable",
-  "sha": "c724bfd647b74d6b66e1f041c4237b28b26d9c48",
+  "sha": "cc64d226f36edd2eb100d3958dd427ae48b2e4a5",
   "target": "chrome-production",
   "store": "chrome-web-store",
   "store_id": "hehggadaopoacecdllhhajmbjkdcmajg",
